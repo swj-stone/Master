@@ -1,0 +1,41 @@
+{
+  "run_id": "20261205T094600Z-setup_reviewer-codex-8032",
+  "status": "failed",
+  "role": "setup_reviewer",
+  "backend": "codex",
+  "model": "Qwen3-4B-Q4_K_M",
+  "protocol": "openai-responses",
+  "endpoint": "127.0.0.1",
+  "headless": true,
+  "permission": "auto",
+  "base_commit": "566f8461f3379d172354ae271315763bbd52702d",
+  "started": "2026-12-05T09:46:00+00:00",
+  "finished": "2026-12-05T09:52:37+00:00",
+  "exit_code": 4294967295,
+  "frozen_violations": [],
+  "reviewed_unit": "single_peer",
+  "reviewed_files": {
+    "domains/single_peer/checkers.py": "d063309d6e08451acf94d7a6bae9962978a7ebc6416bc5ad2852946574ed136d",
+    "domains/single_peer/domain.json": "68d8e9fa6d859e3352e7fa48bffe18e610b8f4ce94f5698ca6ec04f4e36ce2c2",
+    "domains/single_peer/fixtures/forged/.gitkeep": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6",
+    "domains/single_peer/fixtures/forged/pooled_success.json": "9e8340f9139fcf48fa93009a8dd614e5f4eb9b9c07bfea6c0c4675894aa616eb",
+    "domains/single_peer/fixtures/forged/random_dominance.json": "e763f323cbbaed03c6d547e69e57f6d048425cbde5dc638c4bc390f17f776be9",
+    "domains/single_peer/fixtures/valid/.gitkeep": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6",
+    "domains/single_peer/fixtures/valid/paper_counts.json": "b4b2b8afaea8c012a71f074afafb1cbff6ddb094d86f7eb2cef3114e463b8593",
+    "lean/LoopGT/Domains/SinglePeer/Setup.lean": "d831f24909142ac5cc664e58d7b8acb439c003ebf9fb37a4e276c55c504b1064",
+    "lean/LoopGT/Domains/SinglePeer/Statements.lean": "ffd4225c3fd147205c1183ba95bbe813a2b92a798ee4bcd80d8e814b5fd28658"
+  },
+  "identity": null,
+  "identity_violations": [],
+  "parent_run": null,
+  "effort": "low",
+  "user_config_loaded": [
+    "instructions",
+    "skills",
+    "environment"
+  ],
+  "reported_model": "Qwen3-4B-Q4_K_M",
+  "backend_version": "0.171.0-alpha.13.2",
+  "token_usage": null,
+  "stopped_because": null
+}

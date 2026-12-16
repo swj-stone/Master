@@ -1,0 +1,61 @@
+{
+  "backend": "local-qwen-setup-reviewer/2.0",
+  "protocol": "openai-responses",
+  "started_utc": "2026-12-05T10:05:22.432918+00:00",
+  "model": "Qwen3-4B-Q4_K_M",
+  "endpoint": "http://127.0.0.1:18092/v1",
+  "run": "C:\\work\\学校\\A.SPBU\\paper\\ZhaoCHI\\Paper\\MastersThesis\\history\\tmp\\gt-paper-local\\runs\\20261205T100522Z-setup_reviewer-qwen-source-review-3a7b",
+  "requested_effort_label_only": "low",
+  "prompt_sha256": "e9f9fe82a08733de06b4dacc0f8b4b36b1c8c7b6d0da8bb0076994da8510ccb6",
+  "source": "notes/sources/single-peer-original.pdf",
+  "unit_files_in_native_task": [
+    "domains/single_peer/checkers.py",
+    "domains/single_peer/domain.json",
+    "domains/single_peer/fixtures/forged/.gitkeep",
+    "domains/single_peer/fixtures/forged/missing_count.json",
+    "domains/single_peer/fixtures/forged/noninteger_count.json",
+    "domains/single_peer/fixtures/forged/pooled_success.json",
+    "domains/single_peer/fixtures/forged/random_dominance.json",
+    "domains/single_peer/fixtures/valid/.gitkeep",
+    "domains/single_peer/fixtures/valid/paper_counts.json",
+    "lean/LoopGT/Domains/SinglePeer/Setup.lean",
+    "lean/LoopGT/Domains/SinglePeer/Statements.lean"
+  ],
+  "source_sha256": "c183b6414a7d4d7de3c68f5a46ff4fba982457b0c449f2e216f455f7242cee11",
+  "source_bytes": 352883,
+  "source_text_characters": 33759,
+  "extracted_nonempty_pages": 9,
+  "paired_section_2": {
+    "archive": "single-peer-paper-56f47fa.zip",
+    "archive_sha256": "bb87ec4ee134da9f260577d681fd9e11bf78f852b1596ffa8344587ef30e0865",
+    "internal_keep_sha256": "4e74d52ced0e4226819d50a9381de0ade2041a5c6eaaf36ca03cbb159949fa09",
+    "pdf_entry": "paper/minpi-lowdim/main.pdf",
+    "archived_pdf_sha256": "c183b6414a7d4d7de3c68f5a46ff4fba982457b0c449f2e216f455f7242cee11",
+    "tex_entry": "paper/minpi-lowdim/main.tex",
+    "original_tex_sha256": "cc06c6111cf54b14fb9a7537e2e44e28495a08ff286ea87157b587ee29ed5d65",
+    "pdf_pages": [
+      1,
+      3
+    ],
+    "section_verbatim_sha256": "c8eaa060c55728674bca7bbdf3a231c6a62fd5ec61036ed65dcf4654735d74c4",
+    "tex_first_line": 46,
+    "tex_last_line": 96
+  },
+  "unit_sha256": {
+    "domains/single_peer/checkers.py": "0eacb013feb010ec28219a8e1d28d950246c9cf0e36de7f94c3506c944e32b95",
+    "domains/single_peer/domain.json": "68d8e9fa6d859e3352e7fa48bffe18e610b8f4ce94f5698ca6ec04f4e36ce2c2",
+    "domains/single_peer/fixtures/forged/.gitkeep": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6",
+    "domains/single_peer/fixtures/forged/missing_count.json": "f8818d7b4c3aafc3607816c71a7ed17cbfb059190918e8a8c30f65131804712d",
+    "domains/single_peer/fixtures/forged/noninteger_count.json": "48c148af8e66a14720c7822a3945d17d011e04ad4f782d08b3a29ff254d05e6a",
+    "domains/single_peer/fixtures/forged/pooled_success.json": "9e8340f9139fcf48fa93009a8dd614e5f4eb9b9c07bfea6c0c4675894aa616eb",
+    "domains/single_peer/fixtures/forged/random_dominance.json": "e763f323cbbaed03c6d547e69e57f6d048425cbde5dc638c4bc390f17f776be9",
+    "domains/single_peer/fixtures/valid/.gitkeep": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6",
+    "domains/single_peer/fixtures/valid/paper_counts.json": "b4b2b8afaea8c012a71f074afafb1cbff6ddb094d86f7eb2cef3114e463b8593",
+    "lean/LoopGT/Domains/SinglePeer/Setup.lean": "d831f24909142ac5cc664e58d7b8acb439c003ebf9fb37a4e276c55c504b1064",
+    "lean/LoopGT/Domains/SinglePeer/Statements.lean": "ffd4225c3fd147205c1183ba95bbe813a2b92a798ee4bcd80d8e814b5fd28658",
+    "domains/single_peer/sources.json": "cd780598cec2ad7b9cb09aab91bffa40634ba745522247cfef670bc2604d3285",
+    "domains/single_peer/setup_review.md": "ca77aaed690960824414ade3badc477074259ae27f94c171430ecb0a34ead1d9",
+    "docs/source_records.md": "31bfd0203ad03f64f0ba29c8a116ba22494d9463f3a767d2b2287fc1894af375"
+  },
+  "sources_verified": true
+}

@@ -1,0 +1,44 @@
+{
+  "sources": {
+    "musk2": {
+      "file": "musk.csv",
+      "download": "https://archive.ics.uci.edu/static/public/75/data.csv",
+      "sha256": "029e743e24b4e58f35338021def28e12da9b0aeb866bbf86751b7b0d58f5232e",
+      "doi": "10.24432/C51608"
+    },
+    "dry_bean": {
+      "file": "bean.zip",
+      "download": "https://archive.ics.uci.edu/static/public/602/dry+bean+dataset.zip",
+      "sha256": "0a64eff5be87f48c3dbbfc0a12a56c5d5b5167ef8e61cd45d69b3e7c7130c06f",
+      "doi": "10.24432/C50S4B"
+    },
+    "uji_longitude": {
+      "file": "uji.zip",
+      "download": "https://archive.ics.uci.edu/static/public/310/ujiindoorloc.zip",
+      "sha256": "893512b82dfd7a7c345d84195b1c8019fbca0fa0d7820ce491ce5aa45ec3782f",
+      "doi": "10.24432/C5MS59"
+    }
+  },
+  "seeds": [
+    1129,
+    2027,
+    3469
+  ],
+  "timed_arms": [
+    "fast",
+    "marginal_fixed",
+    "marginal_own",
+    "stable",
+    "full",
+    "F_fast",
+    "random_fast",
+    "F_stable",
+    "random_stable"
+  ],
+  "musk2": "166 conformation features. Stratified 75/25 molecule split. Train on conformations. In the timed region pool test decisions by molecule maximum and threshold at zero. Score balanced accuracy with equal weight per molecule within class.",
+  "dry_bean": "16 numeric features. 75/25 split of distinct feature vectors, stratified by class (group majority, smallest encoded class on ties). All original rows stay in their group's fold. Score balanced accuracy on held-out rows.",
+  "uji_longitude": "Official training/validation files. WAP001..WAP520 only; replace the undetected sentinel 100 with -110. Predict LONGITUDE, scored by R2. Seeds change selector sampling only. Official row order is preserved.",
+  "predictor": "All arms use the main benchmark's standardized LSQR ridge classifier or ridge regressor and its pinned penalty, tolerance and iteration limit.",
+  "clock": "Supplied widths determined from training features and labels before timing. Two sequential independent processes, per-method warmup and three rotated timed repetitions each; reversed order in the second process. Include selection, slicing, preprocessing, fitting and batch prediction; scoring outside timer.",
+  "development_registry": "Checked the original 405 sources and the 4 previous transfer sources. UCI Multiple Features was already present and was excluded before evaluating any new scores."
+}

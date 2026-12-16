@@ -1,0 +1,106 @@
+\section{Results}
+\label{sec:results}
+
+\subsection{Time and predictive loss}
+
+\begin{table}[htbp]
+\centering\small
+\caption{Development results across 426 configurations. Times are in milliseconds. The last four columns count configurations.}
+\label{tab:overall}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrrrr@{}}
+\toprule
+Method & Kept (\%) & Select & Total & Ratio & Within & Faster & Joint & Strict\\
+\midrule
+\rowsfile{development}
+\bottomrule
+\end{tabular*}
+\fignote{Kept is the median percentage of columns retained. Select and Total sum the representative selection and end-to-end times, respectively. Ratio is the median paired time ratio to Full. Within requires a strict reduction and $\Delta\le0.02$. Faster requires a shorter time in both processes. Joint requires both conditions. Strict also requires savings above 10\% in both processes.}
+\end{table}
+
+\input{primary}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{figures/timing.pdf}
+\caption{Column retention and elapsed time for single-peer selection across the development configurations. Each point uses one configuration. The dotted line marks 32 columns. In (b) points below the dashed line indicate a smaller mean of the two process medians than the full model. The joint criterion compares the processes separately.}
+\label{fig:time}
+\end{figure}
+
+\begin{table}[tb]
+\centering\small
+\caption{Mean test scores within each metric. Own denotes the marginal filter with its own width. Given denotes the marginal filter with the single-peer width. The $F$ and random filters also use that width.}
+\label{tab:scores}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrrr@{}}
+\toprule
+Score & Cases & Single-peer & Own & Given & $F$ & Random & Full\\
+\midrule
+\rowsfile{scores}
+\bottomrule
+\end{tabular*}
+\end{table}
+
+\subsection{Ranking and exchange at a fixed width}
+
+\begin{table}[htbp]
+\centering\small
+\caption{Paired comparisons from the perspective of single-peer selection. Higher and Lower refer to the test score. Faster and Slower require agreement between processes. The last column counts cases with both a higher score and a shorter time in each process.}
+\label{tab:pairs}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrrr@{}}
+\toprule
+Comparator & Same set & Higher & Tied & Lower & Faster & Slower & Both\\
+\midrule
+\rowsfile{pairs}
+\bottomrule
+\end{tabular*}
+\end{table}
+
+\input{paired}
+
+\begin{figure}[tb]
+\centering
+\includegraphics[width=\linewidth]{figures/curves.pdf}
+\caption{Share of all configurations in each width range meeting a loss threshold. At abscissa $x$, the top row counts configurations faster than Full in both processes with $\Delta\le x$. The lower row also requires fewer columns and enlarges the shaded interval $[0,0.10]$. The gray dashed line marks 0.02. The three controls receive the single-peer width. Because this width fell below $p$ throughout the collection, the two rows agree on the shared interval.}
+\label{fig:curves}
+\end{figure}
+
+\begin{table}[tb]
+\centering\small
+\caption{Joint counts in overlapping subsets of the development collection. Here $n$ is the number of training rows and $p$ is the original number of columns. Column labels follow Table~\ref{tab:scores}.}
+\label{tab:groups}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrr@{}}
+\toprule
+Subset & Cases & Single-peer & Own & Given & $F$ & Random\\
+\midrule
+\rowsfile{groups}
+\bottomrule
+\end{tabular*}
+\end{table}
+
+\input{diagnostics}
+\input{mechanisms}
+\subsection{Evaluation on additional data}
+\begin{table}[htbp]
+\centering\small
+\caption{Results on the 24 configurations from seven additional sources. Definitions and units follow Table~\ref{tab:overall}.}
+\label{tab:additional}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrrrr@{}}
+\toprule
+Method & Kept (\%) & Select & Total & Ratio & Within & Faster & Joint & Strict\\
+\midrule
+\rowsfile{additional}
+\bottomrule
+\end{tabular*}
+\end{table}
+\begin{table}[htbp]
+\centering\small
+\caption{Results by additional task, each with three seeds. Scores are means of BA for classification and $R^2$ for regression. The ratio and $K$ are medians. Joint and Given count joint successes for single-peer and width-matched marginal selection.}
+\label{tab:extra}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrrrr@{}}
+\toprule
+Task & $p$ & $K$ & Single-peer & Full & Loss & Ratio & Joint & Given\\
+\midrule
+\rowsfile{extra}
+\bottomrule
+\end{tabular*}
+\end{table}
+\input{additional}

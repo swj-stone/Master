@@ -1,0 +1,108 @@
+\section{Single-peer selection}
+\label{sec:method}
+
+Let $X$ have $n$ training rows and $p$ columns. We select columns on a training sample and fit the final predictor on all training rows. Algorithm~1 summarizes the procedure. All ranking ties, including those in the residual update, favor the smaller original column index.
+
+\begin{center}
+\begin{minipage}{\linewidth}
+\small
+\hrule\smallskip
+\textbf{Algorithm 1}\quad Single-peer ridge selection\par
+\smallskip\hrule\smallskip
+\textit{Input}\quad Training matrix $X$, response, task type and random seed.\par
+\textit{Output}\quad Selected column indices in their original order.\par\smallskip
+\begin{tabularx}{\linewidth}{@{}r@{\quad}X@{}}
+1 & Sample rows and standardize the design. If $m=1$, return all columns.\\
+2 & Form the peer set $H$ and compute the response and peer cross-products.\\
+3 & Compute $s_j$ by~\eqref{eq:vote} and the weights in Section~\ref{sec:width}. If all weights vanish, return all columns.\\
+4 & Compute $K$ by~\eqref{eq:width}. Let $S$ be the top $K$ columns by $s_j$.\\
+5 & If $p\le32$, $K<3$, $K=p$ or $B=S\cap H$ is empty, return $S$.\\
+6 & Set $L=\min\{\lfloor K/2\rfloor,p-K,K-|B|\}$. If $L=0$ or~\eqref{eq:gate} fails, return $S$.\\
+7 & Protect the set $A$, fit ridge on $B$ and return $A$ together with the $L$ highest scoring columns outside $A$ under~\eqref{eq:swap}.\\
+\end{tabularx}
+\smallskip\hrule
+\end{minipage}
+\end{center}
+
+\subsection{Training sample and ridge objective}
+Divide the row indices, in their stored order, into $m$ consecutive intervals with endpoints $\lfloor in/m\rfloor$, $0\le i\le m$. Draw one row uniformly from each interval, using the configuration seed. Take $m=\min(n,768)$ for $p\le32$ and $m=\min(n,384)$ otherwise. Classification requires at least two training classes, though the sample may miss a rare class.
+
+Write $Z$ for the standardized design. Center the sampled columns and scale each nonconstant column $z_j$ to squared norm $m$. Set constant columns to zero. Center the one-hot class indicators or standardize the regression response to unit population variance. Write $Y$ for the resulting $m\times c$ matrix, with $c=1$ for regression. A constant response gives zero gains. For a set $A$, define
+\[
+ Q(A)=\min_M\left\{\|Y-Z_A M\|_F^2+\lambda\|M\|_F^2\right\},
+ \qquad \lambda=\sqrt m,\qquad D=m+\lambda.
+\]
+The penalty makes the two-column system invertible even for duplicate columns. Relative to the diagonal $m$ of the unpenalized Gram matrix, its size is $1/\sqrt m$. The final predictor uses a separate penalty of 1.
+
+\subsection{Marginal and conditional ridge gains}
+Write $b_j=z_j^\top Y$ and $d_{ja}=z_j^\top z_a$. The reduction in $Q$ from adding column $j$ to an empty set is $g_j=\|b_j\|_2^2/D$. For $a\ne j$, the reduction after fitting column $a$ is
+\begin{equation}
+ g_{j\mid a}=Q(\{a\})-Q(\{a,j\})
+ =\frac{\|b_j-d_{ja}b_a/D\|_2^2}{D-d_{ja}^2/D}.
+ \label{eq:conditional}
+\end{equation}
+Eliminating the coefficient of $a$ in the two-column normal equations gives the Schur complement in the denominator. This is the usual block inversion calculation for regularized least squares~\cite{pahikkala,rlscore}. A zero column contributes no gain. If the peer is zero, the conditional gain equals $g_j$.
+
+For $p\le32$, let $H$ contain all columns. Otherwise draw eight distinct columns uniformly without replacement once and reuse this set for every $j$. With $H_j=H\setminus\{j\}$, the vote for $j$ is
+\begin{equation}
+ s_j=\min\left\{g_j,\ \frac{1}{|H_j|}\sum_{a\in H_j}g_{j\mid a}\right\}.
+ \label{eq:vote}
+\end{equation}
+Use $s_j=g_j$ for an empty $H_j$. A strong marginal association can lose weight when a peer explains the same signal. For example, if $z_a=z_j\ne0$ and $g_j>0$, then $g_{j\mid a}/g_j=\lambda/(2m+\lambda)$. Other peers dilute this effect in the average. Conversely, a feature with zero marginal gain receives a zero initial vote, even if it would help in a joint fit.
+
+\subsection{From ridge gains to a subset size}
+\label{sec:width}
+For $p>32$ and $m>1$, define the reference gain
+\begin{equation}
+ \eta=\frac{m\|Y\|_F^2}{(m-1)D},\qquad
+ w_j=\frac{s_j^2}{s_j+\eta}.
+ \label{eq:noise}
+\end{equation}
+Set $w_j=0$ when $s_j=0$. To obtain the scale in~\eqref{eq:noise}, uniformly permute the rows of a fixed centered $Y$ using a permutation matrix $P$. By symmetry and centering,
+$\mathbb E[PYY^\top P^\top]=\|Y\|_F^2(I-\mathbf1\mathbf1^\top/m)/(m-1)$.
+Thus $\mathbb E\|z_j^\top PY\|_2^2/D=\eta$ for any nonconstant column. We use this expectation to discount small votes. It does not calibrate a test of the conditional gain. For $p\le32$ use $w_j=s_j$. When all weights vanish or $m=1$, return all columns.
+
+For positive total weight let $r$ be the number of positive weights, $\pi_j=w_j/\sum_i w_i$, and $D_2=1/\sum_j\pi_j^2$. The inverse concentration $D_2$ is the effective number of equally weighted features in the sense of Hill~\cite{hill}. A few large weights can make this number small even when many individually weak columns have appreciable total weight. To count that tail, consider $T=\lceil 3r/2\rceil$ independent draws from $\pi$. The probability that column $j$ appears at least once is $q_j=1-(1-\pi_j)^T$. The expected number of distinct columns is $U=\sum_j q_j$~\cite{urn}. We evaluate the sum directly. The draws define a count only. The ranking determines which columns enter the initial set.
+
+\begin{figure}[tb]
+\centering
+\includegraphics[width=\linewidth]{figures/width.pdf}
+\caption{Expected occupancy and concentration. Panel (a) gives the probability of observing a feature at least once in $T$ draws. In (b) one feature receives the indicated share and 99 share the rest equally. At a leading share of 0.20, the unrounded counts are $U=70.69$ and $D_2=21.52$ for $T=150$.}
+\label{fig:width}
+\end{figure}
+
+Let $S$ contain the $K$ highest votes, breaking exact ties by the original column index. The transformation in~\eqref{eq:noise} preserves the ranking. Choose
+\begin{equation}
+ K=\lceil W\rceil,\qquad
+ W=\begin{cases}
+ D_2 & p\le32,\\
+ U & 32<p<m,\\
+ \min(D_2,U) & p>32,\ p\ge m .
+ \end{cases}
+ \label{eq:width}
+\end{equation}
+For a centered design, $p\ge m$ rules out full column rank. In this regime we limit how far weak votes can expand the subset. This cap need not imply $K<m$. At $p<m$ the columns can still be dependent. The multiplier $3/2$ sets a reference point. For $r$ equally weighted features the expected fraction observed tends to $1-e^{-3/2}\approx0.777$ as $r$ grows. Concentration can change the count considerably (Figure~\ref{fig:width}). The cutoff at 32, the sample sizes, the peer count and the multiplier were chosen during development. Section~\ref{sec:checks} examines sensitivity to the multiplier.
+
+\subsection{One residual update at fixed width}
+For $p>32$ and $3\le K<p$, let $B=S\cap H$. If $B$ is nonempty, measure how strongly a selected peer correlates with the other selected columns. Reconsider the choice only if
+\begin{equation}
+ \max_{a\in B}\sum_{j\in S\setminus\{a\}}(d_{ja}/m)^2>
+ \max\{1,(K-1)/4\}.
+ \label{eq:gate}
+\end{equation}
+The threshold requires a root mean square correlation above $1/2$ and a sum of squared correlations exceeding the contribution of one exact duplicate. Set $L=\min\{\lfloor K/2\rfloor,p-K,K-|B|\}$. With $L=0$, an empty $B$, or a failed check, return $S$. Otherwise protect $B$ and enough of the highest remaining votes in $S$ to form a set $A$ of size $K-L$.
+
+Fit ridge coefficients $\widehat M_B$ on $B$ and let $R=Y-Z_B\widehat M_B$. Among all columns outside $A$, take the $L$ largest values of
+\begin{equation}
+ v_j+\eta_R\mathbf1_{\{j\in S\}},\qquad
+ v_j=\|z_j^\top R\|_2^2/D,\qquad
+ \eta_R=\frac{m\|R\|_F^2}{(m-1)D}.
+ \label{eq:swap}
+\end{equation}
+Return these columns together with $A$. The bonus gives the incumbent a margin of one residual reference gain over a replacement. A column excluded from $S$ can enter at this step. The update uses the stored products with $H$ and the identities
+\[
+ Z^\top R=Z^\top Y-Z^\top Z_B\widehat M_B,\qquad
+ \|R\|_F^2=\|Y\|_F^2-\langle\widehat M_B,Z_B^\top Y\rangle_F
+                 -\lambda\|\widehat M_B\|_F^2 .
+\]
+No further pass over the sampled matrix is needed.

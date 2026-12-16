@@ -1,0 +1,32 @@
+{
+  "selftest": {
+    "command": [
+      "C:\\work\\学校\\A.SPBU\\paper\\ZhaoCHI\\Paper\\venv\\Scripts\\python.exe",
+      "-B",
+      "-m",
+      "loopgt",
+      "selftest",
+      "single_peer"
+    ],
+    "working_directory": "C:\\work\\学校\\A.SPBU\\paper\\ZhaoCHI\\Paper\\MastersThesis\\history\\tmp\\gt-paper-local",
+    "exit": 0,
+    "stdout": "single_peer: checkers pass their fixtures\n",
+    "stderr": "",
+    "elapsed_seconds": 1.55
+  },
+  "lake_build": {
+    "command": [
+      "lake",
+      "--no-cache",
+      "build",
+      "LoopGT.Domains.SinglePeer"
+    ],
+    "working_directory": "C:\\work\\学校\\A.SPBU\\paper\\ZhaoCHI\\Paper\\MastersThesis\\history\\tmp\\gt-paper-local\\runs\\20261205T100522Z-setup_reviewer-qwen-source-review-3a7b\\lake-workspace",
+    "exit": 0,
+    "stdout": "✔ [2/11] Built LoopGT.Core (18s)\n✔ [4/11] Built LoopGT.Domains.SinglePeer.Setup (44s)\n✔ [6/11] Built LoopGT.Domains.SinglePeer.Statements (6.0s)\n✔ [8/11] Built LoopGT.Domains.SinglePeer.Proofs (12s)\n✔ [10/11] Built LoopGT.Domains.SinglePeer (5.5s)\nBuild completed successfully (11 jobs).\n",
+    "stderr": "info: LoopGT: no previous manifest, creating one from scratch\ninfo: toolchain not updated; already up-to-date\n",
+    "elapsed_seconds": 88.64
+  },
+  "dependency_cache": "C:\\work\\学校\\A.SPBU\\paper\\ZhaoCHI\\Paper\\MastersThesis\\history\\tmp\\gt-local",
+  "build_scope": "Native Lean sources copied byte-for-byte to private Lake workspace; compiled libraries from pinned packages exposed by filesystem links."
+}

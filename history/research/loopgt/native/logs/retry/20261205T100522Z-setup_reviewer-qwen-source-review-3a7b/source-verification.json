@@ -1,0 +1,19 @@
+[
+  {
+    "title": "Feature selection with sampled single-peer ridge gains",
+    "links": [
+      {
+        "url": "http://127.0.0.1:8764/single-peer-original.pdf",
+        "status": 200,
+        "bytes": 352883,
+        "sha256": "c183b6414a7d4d7de3c68f5a46ff4fba982457b0c449f2e216f455f7242cee11",
+        "identical_to_read_PDF": true,
+        "redirect": null
+      }
+    ],
+    "pins_in_record": [
+      "c183b6414a7d4d7de3c68f5a46ff4fba982457b0c449f2e216f455f7242cee11"
+    ],
+    "record_pin_matches_read_source": true
+  }
+]

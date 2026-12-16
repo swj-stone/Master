@@ -1,0 +1,21 @@
+{
+  "run_id": "20261205T094600Z-setup_reviewer-codex-8032",
+  "raw_events_sha256": "5a57c8f1e080577c7e4eaa78865c5f7f5289c06c4d0164770c4cd08394acdc05",
+  "native_event_counts": {
+    "thread.started": 1,
+    "item.completed": 5,
+    "turn.started": 1,
+    "item.started": 2
+  },
+  "completed_shell_actions": [
+    {
+      "exit_code": 0,
+      "status": "completed"
+    },
+    {
+      "exit_code": 0,
+      "status": "completed"
+    }
+  ],
+  "recognized_provider_errors": []
+}

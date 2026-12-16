@@ -1,0 +1,12 @@
+{
+  "command": [
+    "python",
+    "-m",
+    "loopgt",
+    "freeze",
+    "check"
+  ],
+  "exit_code": 0,
+  "stdout": "frozen files OK\n",
+  "stderr": ""
+}

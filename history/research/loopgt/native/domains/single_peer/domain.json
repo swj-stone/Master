@@ -1,0 +1,26 @@
+{
+  "name": "single_peer",
+  "title": "Sampled single-peer ridge gains for feature selection",
+  "lean_module": "LoopGT.Domains.SinglePeer",
+  "result_classes": [
+    "bound",
+    "property"
+  ],
+  "targets": [
+    {
+      "theorem": "LoopGT.SinglePeer.familyNonempty",
+      "statement": "LoopGT.SinglePeer.Stmt_nonempty",
+      "kind": "nonempty"
+    },
+    {
+      "theorem": "LoopGT.SinglePeer.schurGain_proof",
+      "statement": "LoopGT.SinglePeer.Stmt_schurGain",
+      "kind": "calibration"
+    },
+    {
+      "theorem": "LoopGT.SinglePeer.peerBound_proof",
+      "statement": "LoopGT.SinglePeer.Stmt_peerBound",
+      "kind": "calibration"
+    }
+  ]
+}

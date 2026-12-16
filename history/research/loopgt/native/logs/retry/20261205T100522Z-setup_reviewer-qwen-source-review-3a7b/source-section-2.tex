@@ -1,0 +1,51 @@
+\section{Sampled single-peer feature selection}\label{sec:method}
+Let the training matrix have $n$ rows and $p$ columns. A \emph{peer} is a feature already in the ridge model when we evaluate candidate $j$. The sampled single-peer rule uses up to 768 training rows when $p\le32$ and up to 384 when $p>32$. Let $m$ be the smaller of $n$ and the applicable limit. If $n>m$, we divide the row indices, in their original order, into $m$ consecutive intervals of nearly equal size and draw one row uniformly from each using the configuration seed. Otherwise we use every row. We center the sampled columns and divide each by its population standard deviation, mapping constant columns to zero. Write $Z$ for this standardized matrix. The response $Y$ contains the standardized target for regression or centered class-indicator columns for classification.
+
+\subsection{Gains with zero or one peer}
+With penalty $\lambda=\sqrt m$, let $L(S)$ be the minimum ridge objective~\cite{ridge} on the sampled rows. The gain from adding feature $j$ is the drop in this objective after refitting the coefficients of all included columns,
+\begin{equation}
+ L(S)=\min_W\bigl\{\|Y-Z_SW\|_F^2+\lambda\|W\|_F^2\bigr\},
+ \qquad \gain_j(S)=L(S)-L(S\cup\{j\}).\label{eq:loss}
+\end{equation}
+Set $A=Z^\top Z+\lambda I$ and $B=Z^\top Y$, and write $B_j$ for row $j$ of $B$. The gains with an empty peer set and with a single peer $k$ are
+\begin{align}
+ \gain_j(\varnothing)&=\frac{\|B_j\|_2^2}{A_{jj}},\label{eq:empty}\\
+ \gain_j(\{k\})&=
+ \frac{\|B_j-(A_{jk}/A_{kk})B_k\|_2^2}
+ {A_{jj}-A_{jk}^2/A_{kk}},\qquad k\ne j.\label{eq:peer}
+\end{align}
+Equation~\eqref{eq:empty} is the scalar ridge solution. Equation~\eqref{eq:peer} uses the standard Schur complement. Eliminating the coefficient of $k$ leaves curvature $A_{jj}-A_{jk}^2/A_{kk}>0$ for $j$, and completing the square gives its gain. Pahikkala et al.~\cite[Eq.~(8)]{pahikkala} used a related rank-one inverse update to score candidate features by leave-one-out error in greedy ridge selection, implemented in RLScore~\cite{rlscore}. Here each conditional gain measures the decrease in the penalized training objective for a particular peer.
+
+\subsection{Sampling peers and ranking columns}
+For $p\le32$ the peer set $H$ contains all $p$ columns. Above 32 columns we draw a single set $H$ of eight distinct column indices uniformly without replacement using a separate pseudorandom stream initialized from the configuration seed. Every candidate uses the same $H$, including candidates outside it. For $p\ge2$, put $H_j=H\setminus\{j\}$ and $h_j=|H_j|$. We rank by the smaller of the gain in isolation and the mean gain conditional on a peer,
+\begin{equation}
+ s_j=\min\left\{\gain_j(\varnothing),\;
+           \frac{1}{h_j}\sum_{k\in H_j}\gain_j(\{k\})\right\}.
+ \label{eq:score}
+\end{equation}
+For $p=1$ we use the empty-set gain. On a wide input, a sampled peer receives seven conditional evaluations and every other column receives eight. Conditional on the sampled rows, the peer average is unbiased for the mean over all $p-1$ eligible peers. Taking the minimum can introduce a downward bias. Since $t\mapsto\min\{\gain_j(\varnothing),t\}$ is concave, Jensen's inequality gives $\mathbb{E}_H[s_j]\le s_j^{\mathrm{all}}$, where $s_j^{\mathrm{all}}$ uses every eligible peer on those same rows.
+
+For regression with a nonconstant response and feature, $\gain_j(\varnothing)=m^2r_j^2/(m+\sqrt m)$, where $r_j$ is their sample correlation. Thus for $m>2$ and finite F statistics, the marginal ranking agrees with univariate regression F on the same rows. The size of the peer correction depends on which columns enter $H_j$. If $d_j$ of those columns have nonzero inner product with column $j$, then
+\begin{equation}
+ \left(1-\frac{d_j}{h_j}\right)\gain_j(\varnothing)
+ \ \le\ s_j\ \le\ \gain_j(\varnothing).\label{eq:bound}
+\end{equation}
+Each orthogonal peer contributes exactly the marginal gain in~\eqref{eq:peer}, and every other conditional gain is nonnegative. If the eight drawn columns miss all correlated peers of $j$, its score equals its marginal gain. A feature with zero marginal gain also receives a zero score, even when it helps predict the response in combination with another feature.
+
+\subsection{Choosing how many columns to retain}
+For $p\le32$ we use $w_j=s_j$ to calculate the width. On wider inputs we give less weight to gains near the level expected under a random permutation of the sampled response. Let $\pi$ be a uniform row permutation of $Y$ and let $z_j$ be a nonconstant standardized column. Centering gives $\sum_i z_{ij}=0$ and $\sum_i z_{ij}^2=m$. Sampling the response rows without replacement gives $\mathbb{E}_\pi\|z_j^\top Y_\pi\|_2^2=m\|Y\|_F^2/(m-1)$ for $m>1$. Dividing by $A_{jj}=m+\sqrt m$ yields the expected marginal gain $b$. We compute it directly and use
+\begin{equation}
+ b=\frac{m\|Y\|_F^2}{(m-1)(m+\sqrt m)},\qquad
+ w_j=\frac{s_j^2}{s_j+b}\quad(p>32).\label{eq:null}
+\end{equation}
+We set $b=0$ when $m=1$ and $w_j=0$ when $s_j=0$. A score $s_j=b>0$ contributes half its value to the width calculation, whereas a score much larger than $b$ receives weight close to $s_j$. When any score is positive, the number retained is
+\begin{equation}
+ K=\left\lceil\frac{(\sum_j w_j)^2}{\sum_j w_j^2}\right\rceil.\label{eq:width}
+\end{equation}
+For example, $r$ equal positive weights and $p-r$ zeros give $K=r$. We retain the $K$ largest scores $s_j$, breaking ties by the smaller original column index. If all scores are zero, we retain all columns. Such cases count as failures to reduce width.
+
+\subsection{Cost of evaluating the peers}
+At $p\le32$ the implementation accumulates the upper triangle of $Z^\top Z$. At the maximum $m=768$ and $p=32$, this takes $768\times528=405{,}504$ product accumulations and supplies $32\times31=992$ ordered gains. On wider inputs only the feature norms, the products with the $h=8$ peer columns, and the products with the $c$ response columns are needed. Computing the dense feature--peer products takes $O(mph)$ operations, and evaluating the gains takes $O(cph)$. The code accumulates one target or one class sum per feature per sampled row. The cross-products and response statistics occupy $O(p(h+c))$ working storage. For sparse matrices the code accumulates products from stored entries in each sampled row, then applies the centering corrections.
+
+The \emph{exhaustive single-peer rule} serves as a reference. At every width it uses up to 768 rows, averages over all eligible peers, and sets $w_j=s_j$. Its dense feature cross-products and pairwise gains cost $O(mp^2)$ and $O(cp^2)$, respectively. For $p\le32$ the two rules are identical. On wider inputs their comparison includes the changes to the row sample, the peer sample, and the weights used to choose $K$.
+

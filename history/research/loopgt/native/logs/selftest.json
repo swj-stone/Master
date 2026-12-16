@@ -1,0 +1,12 @@
+{
+  "command": [
+    "python",
+    "-m",
+    "loopgt",
+    "selftest",
+    "single_peer"
+  ],
+  "exit_code": 0,
+  "stdout": "single_peer: checkers pass their fixtures\n",
+  "stderr": ""
+}

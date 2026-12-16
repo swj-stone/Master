@@ -1,0 +1,57 @@
+{
+  "columns_R_H1_H2_L": [
+    [
+      -1,
+      -1,
+      1,
+      1
+    ],
+    [
+      -2,
+      0,
+      0,
+      2
+    ],
+    [
+      -3,
+      -1,
+      1,
+      3
+    ],
+    [
+      1,
+      -1,
+      -1,
+      1
+    ]
+  ],
+  "y": [
+    2,
+    -16,
+    16,
+    -2
+  ],
+  "repeats_per_block": [
+    1,
+    96
+  ],
+  "blocks": [
+    "A",
+    "C"
+  ],
+  "slopes": [
+    "7",
+    "-1",
+    "1",
+    "0"
+  ],
+  "compressed_gain": 0,
+  "raw_H_coefficients": [
+    -25,
+    16
+  ],
+  "raw_relative_gain": "81/130",
+  "trust": "L5",
+  "review": "draft",
+  "scope": "fixed partition"
+}

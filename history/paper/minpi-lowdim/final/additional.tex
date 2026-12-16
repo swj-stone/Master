@@ -1,0 +1,7 @@
+The method reduced the column count in 21 of the 24 additional configurations. All three Iris runs retained all four columns and counted as failures. Single-peer selection met the joint criterion in 11 cases, one more than the independent marginal filter and two fewer than the matched marginal filter (Table~\ref{tab:additional}). Random selection also met the criterion 11 times. Requiring savings above 10\% left five successes for single-peer selection and seven for random selection.
+
+Landsat and SPECTF Heart each used one fixed split across three seeds. Keeping the first occurrence of each distinct tuple of training and test arrays left 20 configurations. Single-peer, independently sized marginal and random selection each met the joint criterion eight times. The matched marginal filter did so ten times and the $F$ filter four times.
+
+Sonar and Landsat met the joint criterion at all three seeds (Table~\ref{tab:extra}). The mean BA gain on Sonar was 0.030. On California housing the median paired time reduction relative to Full was 53.6\%, but the mean loss in $R^2$ reached 0.116. 
+
+Across the 15 additional classification cases, mean BA was 0.749 for single-peer selection and 0.745 for Full. Across the nine regression cases, mean $R^2$ was 0.243 and 0.284, respectively. These tasks provide little evidence of an advantage over a marginal filter supplied with the same width.

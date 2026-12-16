@@ -1,0 +1,2 @@
+L5, draft. With any strict saving, changed columns account for 1 of 6 net additional successes. With savings above 10%, they account for all 3. Identical marginal controls switch outcomes in 26 and 19 of 343 cases, respectively.
+runs/20261215T184740Z-explorer-local-explorer-6a4d/conjectures.md

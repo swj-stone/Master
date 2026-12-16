@@ -1,0 +1,14 @@
+{
+  "run.json": "95da4dfb6857cace047451923b0ba244c68bef46601a701a188fe86069ea9bd4",
+  "local-review-receipt.json": "2e5ce28985cea968c523d599a86321b721063a19d276e1dad55763dd042f58a9",
+  "source-first-metadata.json": "5e2cab734b811302fdf3744c1493abd1587d657bad89e80db0262272945a3786",
+  "source-first.md": "0ef80773765e1377d8972533aa14802e76a9b0b88a8ac51183d3f28fd17a2120",
+  "source-verification.json": "6e590300bcc6c2d043acfa6ce0113cb9855b994992152652cd4277191a4d5e6c",
+  "source-formula-provenance.json": "7d6132beff44cf51f92a4871cdf0af0c4ba2f3be5ed94d63b79e2143aa719965",
+  "source-section-2.tex": "c8eaa060c55728674bca7bbdf3a231c6a62fd5ec61036ed65dcf4654735d74c4",
+  "commands.json": "5bc2c2ee9ec13939ff92b3f95cfe023fb43148296bdfb6afb1324b50b78f0a2c",
+  "model-review-metadata.json": "3b5206d761fea127a0d574c3f8cf06171304fc4c00e07c222bd8291b6afb275b",
+  "model-review.md": "a57b5a2669ba347b5e43896b1c394df8cff9c21a345898bfeaa5014308777d36",
+  "prompt.md": "8878438559ac852b9ec85417b3e84a303ab781a220f81afeeaf1a886feb49420",
+  "output.txt": "bd170dfd68d4ce720d5ab6744d79dee47f90cf21b7e6ccd62ca7b806897468c1"
+}

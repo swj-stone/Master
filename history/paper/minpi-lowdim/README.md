@@ -1,6 +1,16 @@
-# Feature selection with sampled single-peer ridge gains
+# Choosing the number of features from single-peer ridge gains
 
-[English manuscript (PDF)](main.pdf) · [LaTeX source](main.tex)
+[Current English manuscript](final/main.pdf) · [LaTeX](final/main.tex) · [Tables, figures and underlying records](final/README.md) · [Algorithm and replication](../../research/final_check/README.md)
+
+The current manuscript presents one selector evaluated on 426 development configurations and 24 additional configurations. The earlier manuscripts and their experiment records are preserved below.
+
+[Manuscript archive](final/single-peer-manuscript.zip) · [Replication archive](single-peer-replication.zip) · [Closeout record](revisions/2026-12-16-closeout.md)
+
+## Earlier draft with sampled single-peer ridge gains
+
+[LoopGT revision (PDF)](main-loopgt.pdf) · [Earlier LaTeX source](main-loopgt.tex) · [Original manuscript](main.pdf)
+
+This earlier draft uses the completed 405 main configurations, the 12 supplementary configurations and nine configurations on three further holdout tasks. The [paired comparisons and replay instructions](../../research/peer_validation/README.md) cover the independent marginal controls and Greedy RLS. The [proofs and receipts](../../research/peer_validation/lean/README.md) include the correlation bound and the fixed-width condition for retaining selected columns.
 
 The main experiment covers 405 configurations, including 74 with at most 32 input features and 331 with more. The training data, test data, seed, model and metric are paired across methods within each configuration. The implementation uses all individual peers at up to 32 features and a sampled peer panel above that threshold. [Selector](../../research/fast_single/selector.py) · [Ridge gain kernel](../../research/fast_single/panel_votes.c) · [Experiment protocol and replay commands](../../research/fast_single/README.md)
 

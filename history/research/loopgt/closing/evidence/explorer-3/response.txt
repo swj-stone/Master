@@ -1,0 +1,2 @@
+Retrospective L5 draft. Observational budget had zero losses of 0.02 against V8, leaving no recoverable events. V16 scored 13 wins, 28 ties and 8 losses across 49 observational checks, with three recoveries at 0.005 and two at 0.01. All 28 recoveries at 0.02 came from generated data. No ablation timing inference.
+runs/20261215T184844Z-explorer-local-explorer-5460/conjectures.md

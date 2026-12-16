@@ -1,0 +1,12 @@
+{
+  "run_id": "20261205T094312Z-setup_reviewer-codex-46e8",
+  "raw_events_sha256": "c431e9e37f1dd686d8218e1ca47b0058a48898a7cd37cf7b8ff20ff6a6027209",
+  "native_event_counts": {
+    "thread.started": 1,
+    "item.completed": 2,
+    "turn.started": 1,
+    "turn.completed": 1
+  },
+  "completed_shell_actions": [],
+  "recognized_provider_errors": []
+}

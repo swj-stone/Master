@@ -1,0 +1,43 @@
+{
+  "source": "research/loopgt/lean/LoopGT/Domains/SinglePeer/Proofs.lean",
+  "sha256": "a577dd2568fe497ca8672312e51797a40b1ee57484433714d4070c905538c8c7",
+  "raw_witness": {
+    "candidate": [
+      -1,
+      1,
+      -1,
+      1
+    ],
+    "peer": [
+      -1,
+      -1,
+      1,
+      1
+    ],
+    "response": [
+      -1,
+      1,
+      -1,
+      1
+    ]
+  },
+  "recomputed_statistics": {
+    "n": 4,
+    "lambda": 2,
+    "diag": 6,
+    "peerDiag": 6,
+    "cross": 0,
+    "response": 4,
+    "peerResponse": 0,
+    "curvature": 6
+  },
+  "command_from_history": "./research/loopgt/lean/replay.ps1 -LoopGTRoot tmp/gt-local",
+  "exit_code": 0,
+  "output": [
+    "Lean (version 4.36.0, x86_64-w64-windows-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+    "'LoopGT.SinglePeer.familyNonempty' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'LoopGT.SinglePeer.schurGain_proof' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'LoopGT.SinglePeer.peerBound_proof' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'LoopGT.SinglePeer.WidthShrinkage.widthShrinkage' depends on axioms: [propext, Classical.choice, Quot.sound]"
+  ]
+}

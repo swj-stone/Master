@@ -1,0 +1,12 @@
+{
+  "run.json": "2ee72ec322de3823d5140599cd754258a896776736a45e59a448c9cd829e6b66",
+  "local-review-receipt.json": "4088fb8f6db3d83b5f726492f703b9cda66583c1173f29d0e01df0410a74b5a3",
+  "source-first-metadata.json": "02dffc8d1efe6350c07682aa3a453a4b22fbed5d9b7150888b591aba3d51537f",
+  "source-first.md": "74e6110a970c246da77064ea7910ca6ad3b1ad2d4059ca5bda79f1d1c2026a2e",
+  "source-verification.json": "6e590300bcc6c2d043acfa6ce0113cb9855b994992152652cd4277191a4d5e6c",
+  "commands.json": "3f51366aa66dce3cbec4b69c7732c0471581f3f317e6851f78fd85a11e7c0df0",
+  "model-review-metadata.json": "3bea4c9ebd06c0292b35115522820751fba02e0edfe0925575f6f8f9fe98072e",
+  "model-review.md": "c0f834c1484ef982396213ff1803926946a7f07f2860bd33a5d6e1f2c8b04333",
+  "prompt.md": "8878438559ac852b9ec85417b3e84a303ab781a220f81afeeaf1a886feb49420",
+  "output.txt": "f906b01488d02763bd1e222bf9db0ad35e03b9f4fc68dc121ace37ce8ff6c5f7"
+}

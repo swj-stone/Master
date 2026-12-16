@@ -1,0 +1,16 @@
+{
+  "domain": "single_peer",
+  "type": "benchmark_counts",
+  "claim": "Omits the joint_sampled field while retaining every other correct count.",
+  "data": {
+    "cases": 405,
+    "reduced": 403,
+    "reduced_faster": 320,
+    "joint_exhaustive": 163,
+    "joint_F": 131,
+    "joint_random": 152,
+    "joint_sampled_and_random": 114,
+    "score_wins_over_random": 286,
+    "strict_score_time_wins_over_random": 9
+  }
+}

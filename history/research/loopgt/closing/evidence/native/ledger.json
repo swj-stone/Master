@@ -1,0 +1,7 @@
+{
+  "command": "status",
+  "exit_code": 0,
+  "stdout": "| [benchmark_counts](benchmark_counts/summary.md) | single_peer | property | evidence | - | draft | L5 | Using the original paired timings, 215 configurations met the joint criterion for sampled Single-peer and 152 met it for width-matched random selection. A direct same-width advantage on both score and time occurred in nine configurations. |\n| [middle_window](middle_window/summary.md) | single_peer | property | candidate | - | draft | L1 | For three distinct widths with positive increasing rewards and nonnegative gains, the intermediate branch has an open lower price endpoint and a closed upper one. |\n| [tail_energy](tail_energy/summary.md) | single_peer | property | candidate | - | draft | L1 | For nonzero target and pairwise orthogonal unit or omitted directions, normalized residual increases equal the corresponding fractions of response energy. |\n| [v16_panel](v16_panel/summary.md) | single_peer | property | evidence | - | draft | L5 | Against V8, large losses numbered 38 with V15, 31 after the gate alone and 3 with group assessment. All 28 additional rescues occurred on generated data. |\n| [width_shrinkage](width_shrinkage/summary.md) | single_peer | bound | candidate | - | draft | L1 | At a fixed nonnegative score vector, the permutation-scale transformation cannot increase effective width in exact real arithmetic under the assumptions in the formal statement. |\n",
+  "stderr": "",
+  "excerpt": "Only Single-peer lines shown"
+}

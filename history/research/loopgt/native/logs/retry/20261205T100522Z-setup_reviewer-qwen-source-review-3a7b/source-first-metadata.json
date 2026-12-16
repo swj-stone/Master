@@ -1,0 +1,23 @@
+{
+  "phase": "source-first",
+  "started_utc": "2026-12-05T10:05:22.789387+00:00",
+  "model_requested": "Qwen3-4B-Q4_K_M",
+  "endpoint": "http://127.0.0.1:18092/v1/responses",
+  "request_sha256": "47c2c418162a8e18cfe09d5fb0b0c063495eb66b24c80689040577a4ad79a561",
+  "input_characters": 69093,
+  "max_output_tokens": 1600,
+  "http_status": 200,
+  "ended_utc": "2026-12-05T10:11:30.593301+00:00",
+  "status": "completed",
+  "response_id": "resp_2DDSeGBYd73J0dphV4jS8Ed50OKyAjI9",
+  "model_returned": "Qwen3-4B-Q4_K_M",
+  "usage": {
+    "input_tokens": 16549,
+    "output_tokens": 1600,
+    "total_tokens": 18149,
+    "input_tokens_details": {
+      "cached_tokens": 14562
+    }
+  },
+  "incomplete_details": null
+}

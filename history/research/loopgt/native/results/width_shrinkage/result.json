@@ -1,0 +1,17 @@
+{
+  "id": "width_shrinkage",
+  "title": "Concentration adjustment and effective width at a fixed score vector",
+  "domain": "single_peer",
+  "result_class": "bound",
+  "claim": "At a fixed nonnegative score vector, the permutation-scale transformation cannot increase effective width in exact real arithmetic under the assumptions in the formal statement.",
+  "trust_level": "L1",
+  "status": "candidate",
+  "lean_theorem": "LoopGT.SinglePeer.WidthShrinkage.widthShrinkage",
+  "certificates": [],
+  "review_verdict": null,
+  "review_significance": null,
+  "human_signoff": null,
+  "research_run": null,
+  "review_run": null,
+  "unverified_sources": []
+}

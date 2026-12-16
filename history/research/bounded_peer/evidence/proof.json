@@ -1,0 +1,13 @@
+{
+  "lean": "Lean (version 4.36.0, x86_64-w64-windows-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+  "mathlib_commit": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+  "proof_sha256": "482785ac5aa0b64d9141683a6ea9fd42aae7ea534a2ce12870c3402f1627e9bd",
+  "axioms": [
+    "'AdaptivePeers.weight_mono' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'AdaptivePeers.square_growth' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'AdaptivePeers.enclosure' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'AdaptivePeers.tight_enclosure' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'AdaptivePeers.width_eq' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'AdaptivePeers.exclude_tail' depends on axioms: [propext, Classical.choice, Quot.sound]"
+  ]
+}

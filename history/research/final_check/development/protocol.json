@@ -1,0 +1,104 @@
+{
+  "arms": [
+    "peer",
+    "previous",
+    "matched",
+    "automatic",
+    "F_fixed",
+    "random_fixed",
+    "full"
+  ],
+  "versions": [
+    "3.13.9",
+    "2.4.6",
+    "1.18.0",
+    "1.9.0"
+  ],
+  "files": {
+    "research/final_check/vote.c": "a09a970e28850720aff6644f1600936749dd05098f203cbcf37787659acc43d6",
+    "research/final_check/selector.py": "b8766029f9408a6d6d1c8fb21a237edd1efff0872cfb991d9e42b8a12e9782da",
+    "results/minpi-study/occupied-native/win32-AMD64-557e6c61e25f0ecb.dll": "5f928572a169ebac082bc6d16dbabf3622a2d6d3ccc23345abaa9e1e6f75aef4",
+    "research/final_check/benchmark.py": "07091809adae0baee0e5fc1600356e99a84fc20a03309360e53d55b91d7cc535",
+    "research/group_peer/evidence/paired.csv": "79e765c56b0052be03911339198a65e6682ddb93ade0145f3524206012c77c31"
+  },
+  "confirmation": false,
+  "processes": [
+    {
+      "start": 1797365061.668222,
+      "end": 1797365369.2516718,
+      "count": 426,
+      "threads": [
+        {
+          "user_api": "blas",
+          "internal_api": "openblas",
+          "num_threads": 1,
+          "prefix": "libscipy_openblas",
+          "filepath": "C:\\work\\\u5b66\u6821\\A.SPBU\\paper\\ZhaoCHI\\Paper\\venv\\Lib\\site-packages\\numpy.libs\\libscipy_openblas64_-63c857e738469261263c764a36be9436.dll",
+          "version": "0.3.31.188.0",
+          "threading_layer": "pthreads",
+          "architecture": "Haswell"
+        },
+        {
+          "user_api": "openmp",
+          "internal_api": "openmp",
+          "num_threads": 1,
+          "prefix": "vcomp",
+          "filepath": "C:\\work\\\u5b66\u6821\\A.SPBU\\paper\\ZhaoCHI\\Paper\\venv\\Lib\\site-packages\\sklearn\\.libs\\vcomp140.dll",
+          "version": null
+        },
+        {
+          "user_api": "blas",
+          "internal_api": "openblas",
+          "num_threads": 1,
+          "prefix": "libscipy_openblas",
+          "filepath": "C:\\work\\\u5b66\u6821\\A.SPBU\\paper\\ZhaoCHI\\Paper\\venv\\Lib\\site-packages\\scipy.libs\\libscipy_openblas-197ee2fc9b4d071f7e048078cac74115.dll",
+          "version": "0.3.31.dev",
+          "threading_layer": "pthreads",
+          "architecture": "Haswell"
+        }
+      ],
+      "pid": 60536
+    },
+    {
+      "start": 1797365371.9677453,
+      "end": 1797365679.0289316,
+      "count": 426,
+      "threads": [
+        {
+          "user_api": "blas",
+          "internal_api": "openblas",
+          "num_threads": 1,
+          "prefix": "libscipy_openblas",
+          "filepath": "C:\\work\\\u5b66\u6821\\A.SPBU\\paper\\ZhaoCHI\\Paper\\venv\\Lib\\site-packages\\numpy.libs\\libscipy_openblas64_-63c857e738469261263c764a36be9436.dll",
+          "version": "0.3.31.188.0",
+          "threading_layer": "pthreads",
+          "architecture": "Haswell"
+        },
+        {
+          "user_api": "openmp",
+          "internal_api": "openmp",
+          "num_threads": 1,
+          "prefix": "vcomp",
+          "filepath": "C:\\work\\\u5b66\u6821\\A.SPBU\\paper\\ZhaoCHI\\Paper\\venv\\Lib\\site-packages\\sklearn\\.libs\\vcomp140.dll",
+          "version": null
+        },
+        {
+          "user_api": "blas",
+          "internal_api": "openblas",
+          "num_threads": 1,
+          "prefix": "libscipy_openblas",
+          "filepath": "C:\\work\\\u5b66\u6821\\A.SPBU\\paper\\ZhaoCHI\\Paper\\venv\\Lib\\site-packages\\scipy.libs\\libscipy_openblas-197ee2fc9b4d071f7e048078cac74115.dll",
+          "version": "0.3.31.dev",
+          "threading_layer": "pthreads",
+          "architecture": "Haswell"
+        }
+      ],
+      "pid": 34720
+    }
+  ],
+  "rows": 17892,
+  "digests": {
+    "clocks.csv.gz": "14c4c34262addd36c380264df5bd49d9fb44e6cc53d4bce30ab313b0cb38b633",
+    "paired.csv": "35102bf7545bd9bc71027777a9b136cdd8ba4a4be258e6e7b525e5c7301919f8"
+  }
+}

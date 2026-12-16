@@ -1,0 +1,12 @@
+{
+  "command": [
+    "-B",
+    "-m",
+    "loopgt",
+    "audit",
+    "single_peer"
+  ],
+  "exit_code": 0,
+  "stdout": "{\n  \"domain\": \"single_peer\",\n  \"review_levels\": {\n    \"single_peer\": \"draft\",\n    \"single_peer:width_shrinkage\": \"draft\"\n  },\n  \"targets\": [\n    {\n      \"theorem\": \"LoopGT.SinglePeer.familyNonempty\",\n      \"status\": \"proved\",\n      \"axioms\": [\n        \"propext\",\n        \"Classical.choice\",\n        \"Quot.sound\"\n      ],\n      \"literature_axioms\": [],\n      \"log\": \"\"\n    },\n    {\n      \"theorem\": \"LoopGT.SinglePeer.schurGain_proof\",\n      \"status\": \"proved\",\n      \"axioms\": [\n        \"propext\",\n        \"Classical.choice\",\n        \"Quot.sound\"\n      ],\n      \"literature_axioms\": [],\n      \"log\": \"\"\n    },\n    {\n      \"theorem\": \"LoopGT.SinglePeer.peerBound_proof\",\n      \"status\": \"proved\",\n      \"axioms\": [\n        \"propext\",\n        \"Classical.choice\",\n        \"Quot.sound\"\n      ],\n      \"literature_axioms\": [],\n      \"log\": \"\"\n    },\n    {\n      \"theorem\": \"LoopGT.SinglePeer.WidthShrinkage.widthShrinkage\",\n      \"status\": \"proved\",\n      \"axioms\": [\n        \"propext\",\n        \"Classical.choice\",\n        \"Quot.sound\"\n      ],\n      \"literature_axioms\": [],\n      \"log\": \"\"\n    }\n  ]\n}\n",
+  "stderr": "WARNING: these units are drafts, so their statements can still change and their proofs do not count yet: single_peer, single_peer:width_shrinkage\n"
+}

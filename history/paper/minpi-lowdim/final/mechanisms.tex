@@ -1,0 +1,28 @@
+\subsection{Why equally predictive columns are expensive to remove}
+\label{sec:diffuse}
+
+The two simulation mechanisms in Table~\ref{tab:data} give sharply different outcomes. Each has eight replications for each combination of task and training shape, $(n,p)=(2048,64)$ or $(4096,256)$, with 1,024 fresh test rows. Single-peer selection ran faster than Full in both processes in all 64 cases. All 32 proxy cases met the joint criterion. In the other 32 cases, which spread the signal evenly across features, every single-peer loss exceeded 0.10. None of the five selectors met the joint criterion on any of these 32 cases.
+
+In the proxy design, eight independent standard normal factors each generate four measurements with independent Gaussian noise of standard deviation 0.15. All remaining columns are independent noise. A unit-norm linear combination of the factors, plus independent noise of standard deviation 0.35, defines the response. The classification task thresholds this response at zero. Multiple columns therefore carry information about each factor. The width-matched $F$ and marginal filters also met the criterion in all 32 cases. The independently sized marginal filter did so in 29 and random selection in 11.
+
+In the diffuse design let $X_j$ and $e$ be independent standard normal variables and fix signs $\sigma_j\in\{-1,1\}$ for each replication. The response is
+\[
+ Y_*=\frac{1}{\sqrt p}\sum_{j=1}^p\sigma_jX_j+0.35e ,
+ \qquad C_*=\mathbf1_{\{Y_*>0\}} .
+\]
+Write $u=K/p$ and $V=1+0.35^2$. Conditional on any training-selected set of $K$ columns, the best possible population scores on a fresh row, for known coefficients, are
+\begin{equation}
+ R^2_*(u)=u/V,\qquad
+ \mathrm{BA}_*(u)=1-\frac{1}{\pi}\arccos\sqrt{u/V}.
+ \label{eq:oracle}
+\end{equation}
+Indeed, the retained part of the signal is the conditional mean of $Y_*$ and has variance $u$. Its sign minimizes classification error. The classes are equally probable, so accuracy equals balanced accuracy in the population. The retained signal and $Y_*$ are jointly Gaussian with correlation $\sqrt{u/V}$. After standardization, they are projections of an isotropic Gaussian vector onto two directions separated by angle $\arccos\sqrt{u/V}$. The two sectors in which the signs disagree occupy that angle divided by $\pi$ of the plane.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{figures/mechanisms.pdf}
+\caption{Observed losses for single-peer selection relative to the fitted full model. Each panel contains 16 proxy and 16 diffuse cases. The blue curve gives the difference between the two optimal population scores at retained fractions 1 and $u$ in the diffuse design only. Shading marks fractions above $30/37$.}
+\label{fig:mechanisms}
+\end{figure}
+
+Keeping either population score within 0.02 of its full-information optimum requires $u\ge0.97755$ for regression or $u\gtrsim0.95267$ for classification. Both exceed the maximum retained fraction in Proposition~\ref{prop:width} for positive total vote. This comparison concerns optimal population predictors. The test losses of two estimated ridge models can fall on either side of the curve (Figure~\ref{fig:mechanisms}). At $p=256$ the mean retained fraction in diffuse regression was 0.488. Equation~\eqref{eq:oracle} gives a mean optimal $R^2$ of 0.435 at those widths, close to the observed mean of 0.418. Changing the ranking alone has limited scope in this design.

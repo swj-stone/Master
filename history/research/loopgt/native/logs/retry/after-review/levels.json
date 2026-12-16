@@ -1,0 +1,11 @@
+{
+  "command": [
+    "-B",
+    "-m",
+    "loopgt",
+    "levels"
+  ],
+  "exit_code": 0,
+  "stdout": "affine_congestion\thuman\naffine_congestion:symmetric_max_cost_exact\tagent\naffine_congestion@affine_series_parallel_symmetric\tagent\naffine_congestion@graphic_matroid_symmetric_n_players\tagent\naffine_congestion@k_uniform_symmetric\tagent\naffine_congestion@max_cost_sqrt_constant\tagent\naffine_congestion@max_cost_strategy_size\tagent\naffine_congestion@max_cost_symmetric_n_players\tagent\naffine_congestion@paving_matroid_symmetric\tagent\ndemo_nfg\tdraft\nsingle_peer\tdraft\nsingle_peer:width_shrinkage\tdraft\n",
+  "stderr": ""
+}

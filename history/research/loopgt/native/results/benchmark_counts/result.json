@@ -1,0 +1,17 @@
+{
+  "id": "benchmark_counts",
+  "title": "Matched comparison on the recorded 405 configurations",
+  "domain": "single_peer",
+  "result_class": "property",
+  "claim": "Using the original paired timings, 215 configurations met the joint criterion for sampled Single-peer and 152 met it for width-matched random selection. A direct same-width advantage on both score and time occurred in nine configurations.",
+  "trust_level": "L5",
+  "status": "evidence",
+  "lean_theorem": null,
+  "certificates": [],
+  "review_verdict": null,
+  "review_significance": null,
+  "human_signoff": null,
+  "research_run": null,
+  "review_run": null,
+  "unverified_sources": []
+}

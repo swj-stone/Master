@@ -1,0 +1,16 @@
+{
+  "archive": "single-peer-paper-56f47fa.zip",
+  "archive_sha256": "bb87ec4ee134da9f260577d681fd9e11bf78f852b1596ffa8344587ef30e0865",
+  "internal_keep_sha256": "4e74d52ced0e4226819d50a9381de0ade2041a5c6eaaf36ca03cbb159949fa09",
+  "pdf_entry": "paper/minpi-lowdim/main.pdf",
+  "archived_pdf_sha256": "c183b6414a7d4d7de3c68f5a46ff4fba982457b0c449f2e216f455f7242cee11",
+  "tex_entry": "paper/minpi-lowdim/main.tex",
+  "original_tex_sha256": "cc06c6111cf54b14fb9a7537e2e44e28495a08ff286ea87157b587ee29ed5d65",
+  "pdf_pages": [
+    1,
+    3
+  ],
+  "section_verbatim_sha256": "c8eaa060c55728674bca7bbdf3a231c6a62fd5ec61036ed65dcf4654735d74c4",
+  "tex_first_line": 46,
+  "tex_last_line": 96
+}

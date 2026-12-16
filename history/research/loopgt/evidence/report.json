@@ -1,0 +1,111 @@
+{
+  "input_sha256": {
+    "research/fast_single/evidence-extension/all-405.csv": "7e7592a31b21352f2ac6ddb26fa6d31b8e1b2774410b9ade10568a076481393f",
+    "research/fast_single/evidence/transfer.csv": "d8c2be0ed35b824df9f00367edc859266394a48de093a70980184059f0664fd6",
+    "research/fast_single/evidence/ablation-cases.csv": "a203d5aad1bcac57e8ccc2af6630b4b6c50a759f87485b226da2609421e6014a"
+  },
+  "replayed_score_and_support_coverage": {
+    "main_cases": {
+      "original": 69,
+      "extra": 57,
+      "formal": 40,
+      "dense": 19,
+      "four_stage_ridge": 30,
+      "spectra": 36,
+      "mechanism": 64,
+      "archive_supplement": 33,
+      "conference_fraud": 1,
+      "text": 38
+    },
+    "extension_cases": 18,
+    "wide_ablation_cases": 331,
+    "supplementary_cases": 12,
+    "subset_checks": {
+      "cases": 31,
+      "uniform_draws_per_case": 32,
+      "verified_random_scores": 992,
+      "verified_exhaustive_abalone_scores": 405
+    },
+    "workspace_files": 1024,
+    "environment_data_files": 8
+  },
+  "paired_clock_source": "Archived per-process medians, selection through prediction.",
+  "joint_criterion": "Retains fewer columns, faster than Full in both processes, and score at least Full minus 0.02, with the paper's score tolerance.",
+  "passes_by_method": {
+    "fast": 215,
+    "single": 163,
+    "F_fast": 131,
+    "random_fast": 152
+  },
+  "paired_joint_criterion_against_full_at_sampled_width": {
+    "both_pass": 114,
+    "sampled_only": 101,
+    "random_only": 38,
+    "neither_passes": 152
+  },
+  "sampled_beats_random_in_score_and_both_clocks": 9,
+  "at_fixed_ranking_adjusted_k_vs_unadjusted_k": {
+    "smaller": 315,
+    "same": 16,
+    "larger": 0
+  },
+  "score_change_units": "Sampled score minus control score, on the original task metric. The two 0.02 cutoffs are inclusive.",
+  "score_changes": {
+    "all_wide": {
+      "fixed_width_vs_marginal_ranking": {
+        "configurations": 331,
+        "gained_at_least_0.02": 6,
+        "absolute_change_below_0.02": 320,
+        "lost_at_least_0.02": 5
+      },
+      "fixed_ranking_vs_unadjusted_width": {
+        "configurations": 331,
+        "gained_at_least_0.02": 12,
+        "absolute_change_below_0.02": 260,
+        "lost_at_least_0.02": 59
+      }
+    },
+    "binary": {
+      "fixed_width_vs_marginal_ranking": {
+        "configurations": 160,
+        "gained_at_least_0.02": 2,
+        "absolute_change_below_0.02": 156,
+        "lost_at_least_0.02": 2
+      },
+      "fixed_ranking_vs_unadjusted_width": {
+        "configurations": 160,
+        "gained_at_least_0.02": 8,
+        "absolute_change_below_0.02": 129,
+        "lost_at_least_0.02": 23
+      }
+    },
+    "multiclass": {
+      "fixed_width_vs_marginal_ranking": {
+        "configurations": 56,
+        "gained_at_least_0.02": 0,
+        "absolute_change_below_0.02": 56,
+        "lost_at_least_0.02": 0
+      },
+      "fixed_ranking_vs_unadjusted_width": {
+        "configurations": 56,
+        "gained_at_least_0.02": 0,
+        "absolute_change_below_0.02": 55,
+        "lost_at_least_0.02": 1
+      }
+    },
+    "regression": {
+      "fixed_width_vs_marginal_ranking": {
+        "configurations": 115,
+        "gained_at_least_0.02": 4,
+        "absolute_change_below_0.02": 108,
+        "lost_at_least_0.02": 3
+      },
+      "fixed_ranking_vs_unadjusted_width": {
+        "configurations": 115,
+        "gained_at_least_0.02": 4,
+        "absolute_change_below_0.02": 76,
+        "lost_at_least_0.02": 35
+      }
+    }
+  }
+}

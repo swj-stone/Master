@@ -1,0 +1,13 @@
+{
+  "lean": "Lean (version 4.36.0, x86_64-w64-windows-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+  "mathlib_commit": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+  "exit_code": 0,
+  "proof_sha256": "591fd415cb2fedcdbaa193973c2e091b840c87853e23c7aa4fe21ad9a16530e5",
+  "archived_setup_sha256": "d831f24909142ac5cc664e58d7b8acb439c003ebf9fb37a4e276c55c504b1064",
+  "axioms": [
+    "'SinglePeerValidation.mem_of_interval_gap' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'SinglePeerValidation.certified_mem' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'SinglePeerValidation.certified_eq' depends on axioms: [propext, Classical.choice, Quot.sound]"
+  ],
+  "correlation_bound_sha256": "a7f32e4eebfa9baebd73d19e7a0d2d85d45b4742bb19fdbaaeb92b2f8c2d8d8e"
+}

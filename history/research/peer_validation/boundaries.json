@@ -1,0 +1,123 @@
+{
+  "column_indexing": "zero-based",
+  "base_matrix_rows": [
+    [
+      -1.0,
+      -1.0,
+      1.0
+    ],
+    [
+      -1.0,
+      1.0,
+      -1.0
+    ],
+    [
+      1.0,
+      -1.0,
+      -1.0
+    ],
+    [
+      1.0,
+      1.0,
+      1.0
+    ]
+  ],
+  "response_coefficients": [
+    7,
+    4,
+    4
+  ],
+  "seed": 4,
+  "padding": {
+    "32": {
+      "sampled": {
+        "width": 3,
+        "columns": [
+          0,
+          1,
+          2
+        ]
+      },
+      "representative": {
+        "width": 3,
+        "columns": [
+          0,
+          1,
+          2
+        ],
+        "distinct_nonconstant": 3
+      }
+    },
+    "33": {
+      "sampled": {
+        "width": 2,
+        "columns": [
+          0,
+          1
+        ]
+      },
+      "representative": {
+        "width": 3,
+        "columns": [
+          0,
+          1,
+          2
+        ],
+        "distinct_nonconstant": 3
+      }
+    }
+  },
+  "copies_of_one_signal": {
+    "sampled": 100,
+    "representative": 1
+  },
+  "one_ulp_perturbation": {
+    "sampled": {
+      "width": 3,
+      "columns": [
+        0,
+        1,
+        2
+      ]
+    },
+    "representative": {
+      "width": 2,
+      "columns": [
+        0,
+        2
+      ],
+      "distinct_nonconstant": 2
+    }
+  },
+  "sparse_interior_difference": {
+    "sampled": {
+      "width": 3,
+      "columns": [
+        0,
+        1,
+        2
+      ]
+    },
+    "representative": {
+      "width": 2,
+      "columns": [
+        0,
+        2
+      ],
+      "distinct_nonconstant": 2
+    }
+  },
+  "all_zero_scores_retained_width": 100,
+  "all_constant_features_retained_width": 100,
+  "wide_insertions": "same ranks, peers and support in dense/CSR classification/regression",
+  "dense_score_bound": {
+    "n": 48,
+    "p": 12,
+    "outputs": 3,
+    "seed": 787,
+    "nonzero_peer_products_per_candidate": 11,
+    "count_bound": 0.0,
+    "min_new_bound_over_score": 0.4792796193868643,
+    "max_new_bound_over_score": 0.9262892363316505
+  }
+}

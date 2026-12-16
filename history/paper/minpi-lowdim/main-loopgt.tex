@@ -1,0 +1,330 @@
+% !TeX program = xelatex
+% Primary timings and scores: research/fast_single/evidence-extension/all-405.csv.
+% Wide-input ablations and supplementary data: research/fast_single/evidence/.
+% Fresh paired controls and holdouts: research/peer_validation/.
+% Separate low-dimensional subset experiment: research/lowdim/peer_evidence/.
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm,top=21mm,bottom=21mm]{geometry}
+\usepackage{fontspec}
+\setmainfont{Latin Modern Roman}
+\usepackage{amsmath,amssymb,booktabs,array,tabularx,microtype}
+\usepackage{graphicx,placeins}
+\usepackage[hidelinks]{hyperref}
+\newcommand{\papertitle}{Feature selection with sampled single-peer ridge gains}
+\hypersetup{pdftitle={\papertitle},pdflang={en},pdfauthor={}}
+\setlength{\emergencystretch}{1em}
+\setlength{\tabcolsep}{5pt}
+\renewcommand{\arraystretch}{1.12}
+\renewcommand{\topfraction}{.88}
+\renewcommand{\floatpagefraction}{.75}
+\renewcommand{\textfraction}{.10}
+\setlength{\textfloatsep}{12pt plus 2pt minus 2pt}
+\setlength{\intextsep}{10pt plus 2pt minus 2pt}
+\setlength{\abovecaptionskip}{5pt}
+\setlength{\belowcaptionskip}{6pt}
+\newcommand{\gain}{g}
+\newcommand{\Full}{\textnormal{Full}}
+\newcommand{\Ftest}{\textnormal{F}}
+\newcommand{\tabnote}[1]{\par\smallskip\begin{minipage}{.96\linewidth}\footnotesize #1\end{minipage}}
+\begin{document}
+\begin{center}
+\parbox{.78\linewidth}{\centering\LARGE\bfseries \papertitle\par}
+\end{center}
+\begin{abstract}
+Does conditioning a feature's ridge gain on one other predictor change which columns are worth keeping? We rank features by the smaller of their marginal gain and their mean gain conditional on one peer. Above 32 columns, the rule samples eight peers. We bound the downward bias from sampling peers and give a sufficient condition for a feature to remain among the selected columns at a fixed width. On 405 classification and regression configurations, the sampled rule removed columns, shortened the time from selection through prediction and lost at most 0.02 points against the full model in 215 cases. The exhaustive rule met these criteria in 163 cases and width-matched random selection in 152. In a separate paired comparison on the same configurations, a marginal-only selector met the criteria in 235 cases at the supplied width and in 229 when choosing its own width. At equal width, adding peers raised 86 test scores, left 262 unchanged and lowered 57. Six gains and six losses reached 0.02. Above 2\,048 columns the sampled rule beat the median score of 32 random subsets on 39 of 43 configurations. On those same configurations it never finished sooner than the matched marginal selector in both timing processes.
+\end{abstract}
+\noindent\textbf{Keywords}\quad feature selection, ridge regression, conditional marginal contribution, runtime
+
+\section{Introduction}
+Fitting a ridge model to all ten Diabetes predictors and producing its test predictions takes about a millisecond in our experiments. Selection shortens total runtime only if its cost is smaller than the time saved in fitting and prediction. With thousands of predictors the potential savings are greater, but the number of feature pairs grows quadratically. We measure the cost of selecting columns together with the cost of fitting the final model and producing its predictions.
+
+Cohen et al.~\cite{cohen} measured a feature's contribution by the change in classification performance when it joins a coalition. For a ridge model, the decrease in penalized training loss can be calculated directly when a feature enters alone or joins a model with one other feature, its \emph{peer}. The latter calculation distinguishes features with similar marginal gains when one adds less information in the presence of other predictors.
+
+Our \emph{sampled single-peer rule} draws a common set of eight peers when there are more than 32 columns. We score every feature against the sampled peers, excluding the feature itself if it belongs to the peer set. Gains near the level expected for randomly permuted responses receive less weight when choosing the width. At 32 columns or fewer we examine every peer. This gives two comparisons with different practical implications. Comparing the entire rule with exhaustive selection measures the savings from using fewer rows and peers and choosing a different width. Comparing rankings on identical rows at the same width asks what consulting a peer adds to the marginal gains. We derive a condition under which a column must survive that change of ranking, then measure how often the two selectors change columns, test scores and total time.
+
+Zhao, Liu and Parilina~\cite{zhao} use a graph of feature relationships and a fitted predictor to estimate feature contributions before refitting. Here the ridge objective supplies each conditional gain directly from feature and response cross-products. Kaur et al.~\cite{kaur} study how individuals can change their inputs in response to a decision rule. Our comparisons use the recorded feature values throughout. Greedy RLS~\cite{pahikkala} evaluates each candidate together with every feature already selected and adds the column that minimizes leave-one-out error. We compare the two rankings at matched width where computing the greedy path is feasible.
+
+\section{Sampled single-peer feature selection}\label{sec:method}
+Let the training matrix have $n$ rows and $p$ columns. A \emph{peer} is a feature already in the ridge model when we evaluate candidate $j$. The sampled single-peer rule uses up to 768 training rows when $p\le32$ and up to 384 when $p>32$. Let $m$ be the smaller of $n$ and the applicable limit. If $n>m$, we divide the row indices, in their original order, into $m$ consecutive intervals of nearly equal size and draw one row uniformly from each using the configuration seed. Otherwise we use every row. Using the sampled rows, we center each column and divide each nonconstant column by its population standard deviation. We set constant columns to zero. Write $Z$ for this standardized matrix. The response $Y$ contains the standardized target for regression or centered class-indicator columns for classification.
+
+\subsection{Gains with zero or one peer}
+With penalty $\lambda=\sqrt m$, let $L(S)$ be the minimum value of the ridge objective~\cite{ridge} on the sampled rows. The gain from adding feature $j$ is the drop in this objective after refitting the coefficients of all included columns.
+\begin{equation}
+ L(S)=\min_W\bigl\{\|Y-Z_SW\|_F^2+\lambda\|W\|_F^2\bigr\},
+ \qquad \gain_j(S)=L(S)-L(S\cup\{j\}).\label{eq:loss}
+\end{equation}
+Set $A=Z^\top Z+\lambda I$ and $B=Z^\top Y$, and write $B_j$ for row $j$ of $B$. The gains with an empty peer set and with a single peer $k$ are
+\begin{align}
+ \gain_j(\varnothing)&=\frac{\|B_j\|_2^2}{A_{jj}},\label{eq:empty}\\
+ \gain_j(\{k\})&=
+ \frac{\|B_j-(A_{jk}/A_{kk})B_k\|_2^2}
+ {A_{jj}-A_{jk}^2/A_{kk}},\qquad k\ne j.\label{eq:peer}
+\end{align}
+Equation~\eqref{eq:empty} gives the gain obtained from the scalar ridge solution. Equation~\eqref{eq:peer} uses the standard Schur complement. Since $\lambda>0$, the ridge Gram matrix is positive definite. The two-column principal submatrix has $A_{kk}>0$ and positive determinant, so eliminating the coefficient of $k$ leaves positive curvature $A_{jj}-A_{jk}^2/A_{kk}$ for $j$. Completing the square gives its gain. Pahikkala et al.~\cite[Eq.~(8)]{pahikkala} used a related rank-one inverse update to score candidate features by leave-one-out error in greedy ridge selection, implemented in RLScore~\cite{rlscore}. Here each conditional gain measures the decrease in the penalized training objective for a particular peer.
+
+\subsection{Sampling peers and ranking columns}\label{sec:peers}
+For $p\le32$ the peer set $H$ contains all $p$ columns. Above 32 columns we draw a single set $H$ of eight distinct column indices uniformly without replacement using a separate pseudorandom stream initialized from the configuration seed. Every candidate uses the same $H$, including candidates outside it. For $p\ge2$, put $H_j=H\setminus\{j\}$ and $h_j=|H_j|$. We rank by the smaller of the gain in isolation and the mean gain conditional on a peer,
+\begin{equation}
+ s_j=\min\left\{\gain_j(\varnothing),\;
+           \frac{1}{h_j}\sum_{k\in H_j}\gain_j(\{k\})\right\}.
+ \label{eq:score}
+\end{equation}
+For $p=1$ we use the empty-set gain. On a wide input, a sampled peer receives seven conditional evaluations and every other column receives eight. For a fixed set of sampled rows, consider a uniform draw of the peer panel. Conditional on whether $j$ belongs to $H$, the remaining $h_j$ indices form a uniform subset of the $p-1$ eligible peers. In either case their average gain is unbiased for the full peer mean. Taking the minimum can introduce a downward bias. Since $t\mapsto\min\{\gain_j(\varnothing),t\}$ is concave, Jensen's inequality gives $\mathbb{E}_H[s_j]\le s_j^{\mathrm{all}}$, where $s_j^{\mathrm{all}}$ uses every eligible peer on those same rows. The size of the bias depends on how the conditional gain varies across peers. Let $N=p-1$, let $S_j^2$ be the variance of the $N$ gains $\gain_j(\{k\})$ with denominator $N-1$, and condition on the sampled rows. For $p>32$ and either realized panel size $h\in\{7,8\}$,
+\[
+ 0\le s_j^{\mathrm{all}}-\mathbb E_H[s_j\mid h_j=h]
+ \le \frac{S_j}{2}\sqrt{\frac1h-\frac1N}.
+\]
+To see this, write $\hat\mu$ for the mean of the $h$ sampled gains and $\mu$ for the full mean. A uniform draw has variance $(N-1)S_j^2/N$. Two distinct draws have covariance $-S_j^2/N$, since the deviations from $\mu$ sum to zero. Expanding the variance of their sample mean gives $\operatorname{Var}(\hat\mu\mid h_j=h)=S_j^2(1/h-1/N)$. With $a=\gain_j(\varnothing)$, the identity $\min(a,t)=(a+t-|a-t|)/2$ expresses twice the bias as $\mathbb E|\hat\mu-a|-|\mu-a|$ under the same conditioning. This lies between zero and $\mathbb E|\hat\mu-\mu|$, which is at most the standard deviation of $\hat\mu$.
+
+For regression with a nonconstant response and feature, $\gain_j(\varnothing)=m^2r_j^2/(m+\sqrt m)$, where $r_j$ is their sample correlation. Thus for $m>2$ and finite F statistics, the marginal ranking agrees with univariate regression F on the same rows. The size of the peer correction depends on which columns enter $H_j$. If $d_j$ of those columns have nonzero inner product with column $j$, then
+\begin{equation}
+ \left(1-\frac{d_j}{h_j}\right)\gain_j(\varnothing)
+ \ \le\ s_j\ \le\ \gain_j(\varnothing).\label{eq:bound}
+\end{equation}
+Each orthogonal peer contributes exactly the marginal gain in~\eqref{eq:peer}, and every other conditional gain is nonnegative. If the eight drawn columns miss all correlated peers of $j$, its score equals its marginal gain. A feature with zero marginal gain also receives a zero score, even when it helps predict the response in combination with another feature.
+
+When every cross-product is nonzero, the lower bound in Eq.~\eqref{eq:bound} is zero. A bound that uses the size of each cross-product also applies in this case. Write $u_i=B_i/\sqrt{A_{ii}}$, $g_i=\|u_i\|_2^2$ and $r_{jk}=A_{jk}/\sqrt{A_{jj}A_{kk}}$. Positive ridge curvature gives $|r_{jk}|<1$. Equation~\eqref{eq:peer} becomes $\|u_j-r_{jk}u_k\|_2^2/(1-r_{jk}^2)$. The reverse triangle inequality, followed by averaging over eligible peers, gives
+\[
+  s_j \ \ge\ \min\!\left\{g_j,\;
+       \frac{1}{h_j}\sum_{k\in H_j}
+       \frac{(\sqrt{g_j}-|r_{jk}|\sqrt{g_k})^2}{1-r_{jk}^2}\right\}.
+\]
+Every orthogonal peer contributes $g_j$ to the sum and the remaining terms are nonnegative, so this bound is at least as large as the one in Eq.~\eqref{eq:bound}. In particular, if $|r_{jk}|\sqrt{g_k}\le\eta\sqrt{g_j}$ for every eligible peer and $0\le\eta<1$, then $s_j\ge(1-\eta)^2g_j$. In a dense example with 48 rows, 12 predictors and three responses, every eligible cross-product was nonzero. The first bound was zero for all 12 predictors. The correlation bound ranged from 48\% to 93\% of the observed scores. Both inequalities concern the training objective.
+
+\paragraph{Which selected columns must remain?}
+Fix the sampled rows, the realized peer panel and a common width $1\le K<p$. Let $M$ contain the $K$ largest marginal gains $g_j$, breaking ties by column index. Write $\ell_j$ for the correlation-dependent lower bound above and $u=\max_{k\notin M}g_k$ for the largest marginal gain outside $M$. Then every $j\in M$ with $\ell_j>u$ remains in the peer-based top $K$. Indeed, $s_j\ge\ell_j>u\ge g_k\ge s_k$ for every $k\notin M$, so at most $K-1$ other columns can precede $j$. Consequently, if $\min_{j\in M}\ell_j>u$, the two rankings select exactly the same columns. The strict inequality allows ties elsewhere in either ranking. When it fails, the selected columns can still agree. This comparison holds $K$ fixed; each ranking can give a different width if used to choose $K$ itself.
+
+\subsection{Choosing how many columns to retain}
+For $p\le32$ we use $w_j=s_j$ to calculate the width. On wider inputs we give less weight to gains near the level expected under a random permutation of the sampled response. Let $\pi$ be a uniform row permutation of $Y$ and let $z_j$ be a nonconstant standardized column. Centering gives $\sum_i z_{ij}=0$, and scaling to unit variance gives $\sum_i z_{ij}^2=m$. Sampling the response rows without replacement gives $\mathbb{E}_\pi\|z_j^\top Y_\pi\|_2^2=m\|Y\|_F^2/(m-1)$ for $m>1$. Dividing by $A_{jj}=m+\sqrt m$ yields the expected marginal gain $b$. We compute it directly and use
+\begin{equation}
+ b=\frac{m\|Y\|_F^2}{(m-1)(m+\sqrt m)},\qquad
+ w_j=\frac{s_j^2}{s_j+b}\quad(p>32).\label{eq:null}
+\end{equation}
+We set $b=0$ when $m=1$ and $w_j=0$ when $s_j=0$. A score $s_j=b>0$ contributes half its value to the width calculation, whereas a score much larger than $b$ receives weight close to $s_j$. When any score is positive, the number retained is
+\begin{equation}
+ K=\left\lceil\frac{(\sum_j w_j)^2}{\sum_j w_j^2}\right\rceil.\label{eq:width}
+\end{equation}
+If $r$ weights are positive, nonnegativity and Cauchy--Schwarz give $\sum_j w_j^2\le(\sum_j w_j)^2\le r\sum_j w_j^2$. Thus $1\le K\le r$ in exact arithmetic, with $K=r$ for equal positive weights. We retain the $K$ columns with the highest scores $s_j$, breaking ties in increasing order of the original column index. If all scores are zero, we retain all columns. Such cases count as failures to reduce width. Position-based row sampling can produce this outcome in binary classification if it misses all examples of one class. All centered response indicators then vanish, even though the full training set contains both classes.
+
+\paragraph{Effect of the adjustment at fixed scores.}
+In exact arithmetic the adjustment can only maintain or reduce $K$ for a fixed vector of nonnegative scores. To see this, suppose $b>0$ and at least one score is positive. Write $S=\sum_j s_j$, $W=\sum_j w_j$, $A_2=\sum_j s_j^2$, $B_2=\sum_j w_j^2$ and $C=\sum_j s_jw_j$. The multiplier $w_j/s_j=s_j/(s_j+b)$ increases with $s_j$ on the positive scores. Hence $(s_i-s_j)(s_jw_i-s_iw_j)\ge0$ for each pair, including pairs with a zero score. Summing over $i,j$ gives $SC\ge WA_2$. Cauchy--Schwarz gives $C^2\le A_2B_2$, so
+\[
+   \frac{W^2}{B_2}\le\frac{S^2}{A_2}.
+\]
+Taking ceilings preserves the inequality. If $b=0$ the two weight vectors agree under the zero-score convention. If every score vanishes, both rules retain all columns. The bound compares two widths on the same ranking. It provides no ordering of their test scores.
+
+\subsection{Cost of evaluating the peers}
+At $p\le32$ the implementation accumulates the upper triangle of $Z^\top Z$. At the maximum $m=768$ and $p=32$, this takes $768\times528=405{,}504$ product accumulations and supplies $32\times31=992$ ordered gains. On wider inputs only the feature norms, the products with the $h=8$ peer columns, and the products with the $c$ response columns are needed. Computing the dense feature--peer products takes $O(mph)$ operations, and evaluating the gains takes $O(cph)$. For each feature in a sampled row, the code adds one term to the feature--response cross-product in regression or to the sum for the observed class in classification. The cross-products and response statistics occupy $O(p(h+c))$ working storage. For sparse matrices the code accumulates products from stored entries in each sampled row, then applies the centering corrections. If cancellation makes a centered variance numerically unreliable, the implementation can materialize the sampled matrix as a dense array. That fallback requires $O(mp)$ additional storage. For $p\le32$ the sparse input is converted to a dense $n\times p$ array before row sampling, which requires $O(np)$ additional storage.
+
+The \emph{exhaustive single-peer rule} serves as a reference. At every width it uses up to 768 rows, averages over all eligible peers, and sets $w_j=s_j$. Its dense feature cross-products and pairwise gains cost $O(mp^2)$ and $O(cp^2)$, respectively. For $p\le32$ the two rules are identical. On wider inputs their comparison includes the changes to the row sample, the peer sample, and the weights used to choose $K$.
+
+\paragraph{A variant for repeated and constant columns.}
+We also tested a variant that keeps the first representative of each distinct nonconstant training column. It checks equality over the full training matrix and uses the number of representatives to choose the row and peer budgets. It ranks the representatives by the same single-peer score and uses the unadjusted weights $w_j=s_j$ at every dimension. For positive scores, it caps $K$ at the number of positive scores before taking the top columns. When every score is zero it retains all original columns. This variant addresses two development observations: added constant columns could switch the width formula, and equal positive scores on exact copies could retain an entire group. Its experiments include the cost of finding representatives.
+
+\section{Experimental design}\label{sec:exp}
+\subsection{Data, splits and predictors}
+The main benchmark comprised 405 configurations, including 187 binary classification, 62 multiclass classification and 156 regression comparisons. Each configuration fixes a prediction task, train--test split, seed and modeling protocol. The training sets contained 100 to 182\,276 observations, with 4 to 54\,877 input columns. Table~\ref{tab:cohorts} describes the splits. Some tasks share a test set across selection seeds, and some protocols use the same observations. Comparing the training and test matrices and their responses gave 319 distinct combinations of inputs. All counts below use configurations as the unit of comparison. Configurations that share inputs do not provide independent replications.
+
+\begin{table}[htbp]\centering\small
+\caption{Composition of the 405-configuration benchmark. A seed can change the split, the data generation or the selection sample, depending on the group.}\label{tab:cohorts}
+\begin{tabularx}{\linewidth}{@{}l r >{\raggedright\arraybackslash}X@{}}
+\toprule
+Benchmark group & Count & Sampling or replication scheme \\
+\midrule
+Tabular and sensor data & 69 & Train--test splits from 13 sources, including Abalone, Diabetes, HAR and SECOM.\\
+Additional data and simulations & 57 & Three configurations each for five named sources and 14 simulation settings.\\
+Repeated holdouts & 40 & Five seeded 75/25 splits for each of eight tasks.\\
+Ten-source tabular study & 30 & Three splits per source using a ridge predictor.\\
+Dense features and speech & 19 & Held-out observations or speakers for digit, acoustic and sensor data.\\
+Near-infrared spectroscopy & 36 & Twelve regression tasks with a fixed split and three selection seeds per task.\\
+Redundant and diffuse signals & 64 & Two signal mechanisms, two task types and two widths, with eight draws per combination.\\
+Surveys, ads and simulations & 33 & Twelve survey configurations, six advertising configurations with nested training sets, and 15 simulations.\\
+Sparse text and Farm Ads & 38 & Thirty document splits, two 20 Newsgroups tasks and six Farm Ads configurations.\\
+Credit card fraud & 1 & One holdout with 98 fraudulent transactions in the test set.\\
+UCI grouped folds & 18 & Three folds each for Concrete, HTRU2, MAGIC Gamma, Raisin, Red Wine Quality and Yacht.\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+All methods used the same train--test split, feature encoding and downstream estimator within each configuration. We fitted ridge regression or a ridge classifier on the selected columns, with standardized predictors and penalty 1. The protocol specified either Cholesky or LSQR. Sparse matrices retained their sparse representation during fitting. Where numeric predictors required imputation, we estimated the column means on the training set.
+
+The primary regression score was test $R^2$. Classification scores were balanced accuracy (BA), the mean recall across classes, or area under the receiver operating characteristic curve (ROC AUC). Multiclass AUC used an unweighted mean of one-versus-rest AUCs. Grouped evaluations computed the score by participant, batch or speaker. We also evaluated four datasets outside the main benchmark, using three seeds for each. For the Gasoline spectra, each seed produced a new 75/25 train--test split. The Yarn and Olive spectra and the sparse binary Real-sim data used a fixed split across seeds. We report these twelve configurations separately.
+
+After specifying the representative variant, we reserved three further datasets for evaluation with the same selector settings. On Musk~\cite{musk}, conformations of each molecule stayed together in a stratified split. A molecule was predicted positive if any of its conformations had a positive decision score; BA was calculated across molecules. On Dry Bean~\cite{drybean}, we used the 16 shape descriptors to classify seven bean varieties and kept identical feature vectors in the same split. For both tasks we used three approximately 75/25 splits. On UJIIndoorLoc~\cite{uji}, we predicted longitude from the 520 access-point signals, replacing the undetected-signal code 100 with $-110$. All three seeds used the supplied training and validation files. The repeated UJI scores describe changes in selection on one test set.
+
+\subsection{Comparators and timing}
+Full denotes the predictor fitted on all columns. The exhaustive single-peer rule evaluates every possible single peer on up to 768 training rows and chooses its width from the unadjusted scores. The two single-peer rules coincide at $p\le32$. We evaluated a univariate F filter and uniform random selection at each rule's own width. The F filter ranks all columns on all training rows using the one-way ANOVA F statistic for classification or the single-predictor regression F statistic for regression~\cite{skf}. Random selection takes the first $K$ columns of a seeded uniform permutation. We supply $K$ to the F and random selectors and include each method's selection, fitting and prediction time. Unless qualified, width-matched refers to the width of the sampled single-peer rule.
+
+Timing began with the feature matrices in memory and ended with predictions for the test batch. It covered selection, column slicing, preprocessing, fitting and prediction. Loading the data, extracting shared audio or text features, warming up and scoring the predictions took place outside the timed interval. We used a Windows 11 x86-64 machine with an Intel Core Ultra 9 275HX processor, Python 3.13.9, NumPy 2.4.6 and scikit-learn 1.9.0, with numerical libraries restricted to one thread. Each of two independent processes warmed up each distinct method once and timed it three times. We rotated the order between repetitions and reversed it in the second process. At identical widths, the two single-peer rules shared the corresponding F and random measurements. We checked the selected columns and predictions across runs.
+
+Let $t_{a,b}$ be the median end-to-end time for method $a$ in process $b$, and $q_a$ its primary test score. With $\star$ denoting the sampled single-peer rule, its paired time ratio and score difference against comparator $a$ are
+\begin{equation}
+ \rho_a=\max_{b=1,2}\frac{t_{\star,b}}{t_{a,b}},\qquad
+ \Delta_a=q_{\star}-q_a .\label{eq:pair}
+\end{equation}
+A ratio below one requires a shorter time in both processes. For any method, a configuration meets the joint criterion if it drops at least one column, finishes sooner than Full in both processes and loses at most $\tau$ on the primary test score relative to Full. We report $\tau=0.02$ in Table~\ref{tab:tasks} and vary it in Figure~\ref{fig:matchedcurves}. The tolerance is in the units of the metric on that task. We treat score differences within $10^{-12}$ as ties.
+
+We used LoopGT~\cite{loopgt} with Lean~4.36.0 and Mathlib to check the two-column gain formula, the finite-panel bound in Eq.~\eqref{eq:bound} and the fixed-score width inequality in real arithmetic. The first two proofs start from the entries of $A$ and $B$ for a candidate with at least one peer and one response coordinate. They require positive diagonal entries and Schur complements for each eligible pair, as ensured by the ridge penalty. An independent Lean extension on the same panel definitions also verifies the normalized multi-response gain, the correlation-dependent lower bound, its dominance over the count bound, and the fixed-width column-retention condition. The sampling-bias bound follows from the finite-population variance calculation in Section~\ref{sec:peers}. We checked the implementation separately by recomputing the selected columns and predictions and reconstructing the paired summaries from the two original timing records.
+
+\paragraph{Independent marginal and forward-selection controls.}
+To measure the cost of the peer term, we implemented a marginal-only selector. It draws the same rows and accumulates just the feature norms and feature--response products required by Eq.~\eqref{eq:empty}. In one arm it takes the sampled rule's $K$ as given. In the other it computes $K$ from its own marginal gains using the same width formula as the sampled rule. We repeated the paired timing experiment on the 405 main configurations and the 12 additional configurations, timing these two controls, the sampled rule, the representative variant, Full and the corresponding F and random controls together. We report these new measurements separately from the original timings.
+
+We also implemented Greedy RLS~\cite{pahikkala,rlscore}, which adds the column minimizing the leave-one-out squared error at each step. It uses all training rows, a fixed train-standardized design, a penalized constant and ridge penalty 1. Binary labels are encoded as $-1,+1$ and multiclass labels as one-versus-rest responses. The stopping width is the sampled rule's $K$. We checked every selected column and its error against explicit leave-one-out refits on small regression, binary and multiclass examples. Before timing, we restricted this comparison to $np^2c_{\rm RLS}\le8\times10^6$, a workload proxy for a path of up to $p$ additions, where $c_{\rm RLS}$ is one for regression and binary classification and the number of classes otherwise. The runtime figures for this control describe our implementation of the published algorithm.
+
+\section{Results}\label{sec:res}
+\subsection{Low-dimensional selection and prediction}
+On the 74 configurations with at most 32 input columns, the sampled single-peer rule and the exhaustive rule selected identical columns. The width-matched F filter selected the same columns as the sampled rule in 57 configurations. Relative to F, the sampled rule saved a median of 82.3\% of selection time and 14.6\% of end-to-end time. Relative to random selection, it took a median of 52.2\% longer to select columns and 4.0\% longer end to end (Figure~\ref{fig:runtime}).
+
+\begin{figure}[htbp]\centering
+\includegraphics[width=\linewidth]{figures/lowdim-runtime.pdf}
+\caption{Paired time savings of the sampled single-peer rule relative to the width-matched F and random selectors on 74 low-dimensional configurations. Each dot gives the smaller saving across the two processes for one configuration. Positive values favor the sampled rule. The short vertical bars mark the medians. Panel (a) uses a symmetric logarithmic scale and panel (b) a linear scale.}\label{fig:runtime}
+\end{figure}
+
+Abalone~\cite{abalone} and Diabetes both have ten input columns (Table~\ref{tab:cases}). On Abalone, keeping eight columns changed mean test $R^2$ by less than 0.001. On Diabetes, keeping five to seven columns reduced mean $R^2$ by 0.01673. The sampled rule finished sooner than Full in both processes on seven of the twelve Abalone configurations and four of the eleven Diabetes configurations. Within each configuration on these two datasets, F selected the same columns as the sampled rule.
+
+\begin{table}[htbp]\centering\small
+\caption{Retained columns, mean test $R^2$ and median end-to-end time on two ten-column regression tasks. A range gives the smallest and largest $K$ across configurations.}\label{tab:cases}
+\begin{tabular}{@{}lrrr@{\hspace{1.4em}}rrr@{}}
+\toprule
+ & \multicolumn{3}{c}{Abalone, 12 configurations} & \multicolumn{3}{c}{Diabetes, 11 configurations}\\
+\cmidrule(lr){2-4}\cmidrule(l){5-7}
+Method & $K$ & $R^2$ & Time (ms) & $K$ & $R^2$ & Time (ms)\\
+\midrule
+Sampled single-peer & 8 & 0.52886 & 1.169 & 5--7 & 0.46770 & 1.008\\
+Full & 10 & 0.52870 & 1.107 & 10 & 0.48443 & 1.046\\
+Width-matched F & 8 & 0.52886 & 1.339 & 5--7 & 0.46770 & 1.276\\
+Width-matched random & 8 & 0.51086 & 1.154 & 5--7 & 0.40045 & 1.004\\
+\bottomrule
+\end{tabular}
+\tabnote{For each method we averaged the two within-process median times for a configuration, then took the median across configurations.}
+\end{table}
+
+\subsection{Peer ranking and choice of width}
+A separate fixed-width experiment examined 31 low-dimensional configurations from the tabular and sensor, additional data, and repeated-holdout groups. Within each configuration, we fixed the training rows and $K$ and compared the single-peer ranking with a ranking based only on the empty-peer gains in Eq.~\eqref{eq:empty}. Including the peers changed seven selected sets. Test scores rose in two cases, tied in 28 and fell in one (Figure~\ref{fig:subsets}a). AUC rose by 0.00105 and 0.00084 on two Wisconsin Breast Cancer holdouts. On one US macroeconomic split, test $R^2$ for GDP fell by 0.04662.
+
+\begin{figure}[!htbp]\centering
+\includegraphics[width=\linewidth]{figures/subset-quality.pdf}
+\caption{Subset quality at fixed width. (a) Scores on 31 low-dimensional configurations compared with the median of 32 random subsets and with the empty-peer ranking. (b) Each dot gives the test $R^2$ of one of the 45 eight-column subsets on an original Abalone split. Diamonds mark the subset selected by both rankings. All three seeds agreed within each split.}\label{fig:subsets}
+\end{figure}
+
+In 26 of the 31 configurations, the single-peer subset yielded a higher test score than the median score from 32 random subsets. On Abalone, evaluating all $\binom{10}{8}=45$ eight-column subsets placed the selected subset fourth, first and eleventh in test $R^2$ on the three original splits (Figure~\ref{fig:subsets}b). The empty-peer ranking chose the same subset in each case.
+
+We repeated the fixed-width comparison on all 331 configurations with more than 32 columns, holding the sampled training rows and $K$ fixed. The sampled peer gains changed the selected columns in 152 configurations and left the set unchanged in 179. Among the 152 changed sets, the median number of replacement columns was two. The median fraction replaced, calculated within each set relative to its $K$, was 2.37\%. Relative to the empty-peer ranking, test scores increased in 81 configurations, stayed the same in 197 and decreased in 53. Six increases and five decreases reached 0.02 on the task's primary metric. A second comparison held the sampled peer ranking fixed and changed only the calculation of $K$. Weighting the scores by their strength relative to the permutation reference reduced the median retained fraction from 42.2\% to 37.5\%. The adjustment retained fewer columns in 315 configurations and the same number in 16. Compared with the unadjusted width, test scores rose in 105, stayed the same in 33 and fell in 193. Twelve increases and 59 decreases reached 0.02. Among the 115 wider regression configurations, four gained at least 0.02 in $R^2$ and 35 lost at least that much.
+
+\FloatBarrier
+\subsection{End-to-end results across the benchmark}
+The sampled single-peer rule retained a median of 43.8\% of the input columns and dropped at least one column on 403 of the 405 configurations. It reduced both width and end-to-end time on 320 configurations. Of these 320 configurations, 215 scored no more than 0.02 below Full, including 143 that matched or exceeded Full (Table~\ref{tab:tasks}). The exhaustive rule retained a median of 49.2\% of the columns and met the same 0.02 criterion on 163 configurations. Across the 331 wider configurations, the sampled pipeline ran faster than the exhaustive one in 319 cases. Its test score was higher in 122, equal in nine and lower in 200.
+
+On the 43 configurations with more than 2\,048 columns, median selection time fell from 119.56~ms with exhaustive peers to 2.16~ms with sampled peers. Median time through prediction fell from 127.03 to 10.94~ms. Relative to random selection at the corresponding width, the median time ratio was 7.96 for the exhaustive rule and 1.65 for the sampled rule.
+
+\begin{table}[htbp]\centering\small
+\caption{Outcomes for the sampled single-peer rule by task. Comparisons with Full require fewer columns and lower end-to-end time. The last two columns require both a strictly higher score and a shorter time than the named baseline at the same width. Every time advantage must hold in both processes.}\label{tab:tasks}
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+ & & \multicolumn{2}{c}{Faster than Full} & \multicolumn{2}{c}{Higher score and shorter time}\\
+\cmidrule(lr){3-4}\cmidrule(l){5-6}
+Task & Cases & All & Loss $\le 0.02$ & vs.\ F & vs.\ random\\
+\midrule
+Binary classification & 187 & 161 & 113 & 73 & 1\\
+Multiclass classification & 62 & 41 & 35 & 22 & 1\\
+Regression & 156 & 118 & 67 & 59 & 7\\
+\midrule
+Total & 405 & 320 & 215 & 154 & 9\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+At the sampled width, F met the joint criterion at 0.02 on 131 configurations and random selection on 152. Across the 405 configurations, the sampled rule and width-matched random selection both met the criterion in 114. Only the sampled rule met it in 101, only random selection in 38, and neither in 152. At this tolerance, 25 of 74 low-dimensional configurations qualified for the sampled rule, two for F and 23 for random selection (Figure~\ref{fig:matchedcurves}). Above 32 columns, the counts were 190 of 331 (57.4\%) for the sampled rule and 129 (39.0\%) for each baseline. With no score constraint, 323 wide configurations ran faster than Full with random selection and 291 with the sampled rule.
+
+Two groups accounted for 45 of the 63 additional successes over random selection: the redundant and diffuse signal simulations (29 versus 5 of 64) and the sparse text and Farm Ads group (22 versus 1 of 38). The direction reversed on the original tabular and sensor group (33 versus 40 of 69) and on the spectroscopy group (13 versus 19 of 36).
+
+\begin{figure}[htbp]\centering
+\includegraphics[width=\linewidth]{figures/matched-curves.pdf}
+\caption{Percentage of configurations meeting each loss threshold within each width group. Panels (a, b) require lower end-to-end time than Full in both processes. A negative threshold requires a score gain. Panels (c, d) also require fewer columns and show the interval from 0 to 0.10. The dashed line marks a loss of 0.02.}\label{fig:matchedcurves}
+\end{figure}
+
+Against width-matched random selection, the sampled rule had a higher test score on 286 of 405 configurations, tied on ten and had a lower score on 109. Its median paired end-to-end time ratio to random was 1.11. In 177 configurations it took at most 1.10 times as long as random selection in each process. It was faster in both processes in 16 of those configurations. Against width-matched F, its median time ratio was 0.78 and it had a higher score on 159 configurations.
+
+\subsection{Predictive value and cost of the peer term at matched width}
+Table~\ref{tab:independent} compares selectors timed afresh on the same 405 configurations. Supplying the sampled width to the marginal selector isolates the ranking decision and gives a lower-cost reference for that width. Adding the peer term raised the test score on 86 configurations, left it unchanged on 262 and lowered it on 57. Six gains and six losses reached 0.02. The sampled rule finished sooner than the fixed-width marginal pipeline in both processes in 15 cases, seven of which also had a higher score. Computing the width independently from the marginal gains gave 229 joint successes, compared with 235 when the width was supplied and 215 for the sampled rule. Giving each of the 319 distinct train--test input combinations equal weight yielded success rates of 58.8\% for the supplied-width marginal selector, 57.3\% for its own-width version and 55.2\% for the sampled rule.
+
+\begin{table}[htbp]\centering\small
+\caption{Fresh paired measurements on the 405 main configurations. Score counts compare each row with sampled single-peer. Selection time is the median across configurations of the two-process average. The time ratio compares the entire pipeline with Full, taking the larger ratio across the two processes before the median across configurations. The last column counts configurations with fewer columns, lower time in both processes and a score loss of at most 0.02 against Full.}\label{tab:independent}
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+ & Retained & Score vs.\ sampled & Selection & Time ratio & Joint\\
+Method & (\%) & higher/equal/lower & (ms) & to Full & /405\\
+\midrule
+Sampled single-peer & 43.8 & --- & 0.239 & 0.734 & 215\\
+Marginal, supplied $K$ & 43.8 & 57/262/86 & 0.126 & 0.699 & 235\\
+Marginal, own $K$ & 45.6 & 115/172/118 & 0.142 & 0.718 & 229\\
+Representative variant & 45.5 & 189/107/109 & 0.435 & 0.828 & 176\\
+F, sampled $K$ & 43.8 & 148/98/159 & 1.078 & 1.030 & 126\\
+Random, sampled $K$ & 43.8 & 109/10/286 & 0.048 & 0.657 & 148\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+On the 43 configurations above 2\,048 columns, the sampled and fixed-width marginal rankings produced 15 higher, 18 equal and ten lower scores for the sampled rule. Its median selection time was 2.299~ms against 0.704~ms for the marginal selector. The marginal pipeline met the joint criterion in 25 cases and the sampled pipeline in 23. None of the 43 sampled pipelines finished sooner than its fixed-width marginal counterpart in both processes. As a separate check on the random reference, we fitted 32 uniformly drawn subsets at the sampled width on each of these 43 configurations. The sampled score exceeded the median of the 32 draws on 39 configurations and fell below it on four. These additional fits measured predictive performance only.
+
+Greedy RLS met the prespecified workload limit on 94 main configurations. At the same $K$, Greedy RLS scored higher than sampled single-peer on 35, tied on 25 and scored lower on 34. Thirteen gains and three losses reached 0.02. Sampled single-peer finished sooner in both processes on all 94, with a median paired time ratio of 0.707. On the six eligible supplementary spectroscopy configurations, Greedy RLS scored higher in five. None of the 43 highest-dimensional configurations qualified for this comparison.
+
+\subsection{Changing the width and handling exact copies}
+The representative variant improved prediction on 189 main configurations and reduced it on 109. Fifty-six gains and 13 losses reached 0.02. On the 115 wider regression configurations it raised $R^2$ in 68 and lowered it in 38. The 90th percentile of loss against Full fell from 0.513 to 0.438, while median end-to-end time relative to the sampled rule rose to 1.114. On Mango S3 the median paired gain was 0.243 in $R^2$, at 2.24 times the total time. On the pharmaceutical tablet assay task the median paired change was $-0.050$ at 1.06 times the time. To separate the width change from the other modifications, we compared the variant with the archived ranking using the original peers and unadjusted width. Among 331 wider configurations, the two selected the same columns on 250. The variant improved 31 scores and reduced 45. Finding representatives on the full training set was particularly costly above 2\,048 columns, where median selection time was 7.23~ms versus 2.30~ms for the sampled rule.
+
+\subsection{Four additional datasets}
+Under the original timing protocol, the sampled rule met the joint criterion in four of the twelve configurations, width-matched random selection in five and width-matched F in none. The sampled and random counts were three and two on Olive, one and three on Gasoline and zero for both on Yarn and Real-sim. On Olive the sampled rule retained a median of 163 of 612 wavelengths, with a median $R^2$ loss of 0.0104 and a time ratio of 0.82 relative to Full. On Real-sim it retained a median of 1\,536 of 20\,958 columns. Its median balanced accuracy difference was $+0.139$ against random selection and $-0.059$ against Full. The corresponding median time ratios were 2.16 and 0.18. On re-timing the twelve configurations alongside the independent controls, the sampled rule qualified on five, width-matched random selection on six, and the fixed- and own-width marginal selectors on four and three, respectively.
+
+\subsection{Three further holdout tasks}
+The sampled rule dropped columns and beat Full on end-to-end time in all nine new configurations. Eight of the nine also met the 0.02 score tolerance, compared with six for either marginal selector, seven for F and six for random selection (Table~\ref{tab:holdout}). The representative variant qualified in seven. In the direct fixed-width comparison with the marginal selector, peers improved two scores, tied five and reduced two. Only one sampled pipeline finished sooner in both processes. Against same-width random selection the sampled rule had seven higher scores and two lower scores, and was faster in both processes on three configurations.
+
+\begin{table}[htbp]\centering\small
+\caption{Results on three further tasks. Scores are median test balanced accuracy for Musk and Dry Bean and median test $R^2$ for UJI longitude. The column count and time ratio are medians for sampled single-peer. The last column counts its joint successes relative to Full. Each row covers three seeds.}\label{tab:holdout}
+\begin{tabular}{@{}lrrrrrrr@{}}
+\toprule
+ & Sampled & \multicolumn{4}{c}{Test score} & Time ratio & Joint\\
+\cmidrule(lr){3-6}
+Dataset & $K/p$ & Sampled & Marginal$^*$ & Random$^*$ & Full & to Full & /3\\
+\midrule
+Musk & 75/166 & 0.8563 & 0.7625 & 0.8438 & 0.8125 & 0.443 & 2\\
+Dry Bean & 14/16 & 0.9090 & 0.9090 & 0.9091 & 0.9078 & 0.825 & 3\\
+UJI longitude & 122/520 & 0.8205 & 0.8232 & 0.6907 & 0.7652 & 0.200 & 3\\
+\bottomrule
+\end{tabular}
+\tabnote{$^*$Both controls received the sampled width on each configuration. Counts of joint successes use paired scores and times within the split.}
+\end{table}
+
+On Musk, test sets contained 26 molecules. The sampled rule scored higher than Full on one split and lower on two, with a median paired BA change of $-0.01875$. On Dry Bean, sampled single-peer, fixed-width marginal and F returned identical columns on every split. On UJI longitude, both supervised rankings improved $R^2$ relative to Full and the random subsets, while random selection gave the shortest median pipeline time among those four methods. All three UJI runs shared the official validation set.
+\FloatBarrier
+\section{Discussion and conclusions}
+With 500 columns, a particular near-duplicate has probability $8/500$ of entering the peer sample. On other draws the rule skips the gain of the candidate conditional on that near-duplicate. Above 32 columns the two rules also differ in their training-row limits (384 and 768) and in how they choose $K$. The measured time difference includes the cost of fitting different subsets as well as the cost of evaluating peers.
+
+Two examples separate the scoring and width decisions. With four rows, take three orthogonal centered columns with entries $\pm1$, set $y=7z_1+4z_2+4z_3$ and fill the remaining columns with zeros. At seed 4 the sampled rule retained the three predictors at $p=32$ and only the first two at $p=33$, although all three scores were unchanged. In a second example, 100 copies of the same nonconstant predictor all received equal positive scores, so Eq.~\eqref{eq:width} retained all 100. The representative variant retained the same three columns at both dimensions in the first example and one copy in the second. Collapsing $r$ identical predictors also changes the fitted ridge penalty: for a fixed total coefficient $t$, distributing it equally across the copies gives a squared penalty of $t^2/r$, whereas one column incurs $t^2$. Predictive equivalence therefore needs to be checked after refitting even for exact copies.
+
+Across the 115 regression configurations with more than 32 predictors, the median $R^2$ loss relative to Full was 0.0076, and the 90th percentile was 0.5134. On the Mango S3 dry-matter task, the median loss over three seeds was 0.521 for the sampled rule and 0.103 for the exhaustive rule. With the ranking held fixed on Mango S3, using the unadjusted scores to choose $K$ retained 32--44 columns instead of 23--31 and raised the median test $R^2$ from 0.359 to 0.710. The width calculation uses training scores alone and gives no bound on score loss on a new test set.
+
+Rounding can change $K$ at an integer boundary. Take three copies of $(-1,1,-1,1)^\top$, add 30 zero columns and set $y=(0,0,0,1)^\top$. At seed 4 all eight peers are zero columns. The three positive scores and $b$ each equal $8/9$, so both exact widths are three. In binary64 the unadjusted quotient was 3.0 and the adjusted quotient was 3.0000000000000004. Taking the ceiling admitted a fourth, constant column. None of the 331 benchmark comparisons showed this reversal.
+
+In all 38 sparse text and advertising configurations, the sampled rule selected more nonzero training entries than width-matched random selection (median ratio 3.06). It achieved higher balanced accuracy in all 38, with a median total-time ratio of 1.66. Reading denser submatrices and fitting models to them may take longer. The recorded times combine this cost with selection and solver effects.
+
+Timings used one machine and one numerical thread after warm-up. We reused development splits for paired comparisons. Several configurations share test sets, and some Spambase splits contain identical training and test feature vectors. Of the 215 configurations that dropped columns, ran faster than Full and lost at most 0.02 in test score, 83 also took at most 1.10 times as long as width-matched random selection in each timing process.
+
+On the widest inputs, the sampled pipeline reduced median time through prediction from 127.03 to 10.94~ms relative to exhaustive single-peer selection. The sampled rule also exceeded the median random-subset score on 39 of the 43 widest configurations. The independent marginal selector helps locate that advantage. At the same width, the peer correction left the chosen set unchanged on 238 of 405 configurations, and only seven configurations combined a higher score with a shorter total time than marginal selection. Both marginal selectors met the joint criterion more often than the sampled rule, including when the marginal gains determined the width. The representative variant improved some wider regression scores, but the extra work and the resulting subset choices reduced the number of configurations meeting the joint criterion.
+
+\begin{thebibliography}{99}\small\raggedright
+\enlargethispage{\baselineskip}
+\setlength{\itemsep}{0pt}
+\bibitem{cohen} S. Cohen, G. Dror, and E. Ruppin. Feature selection via coalitional game theory. \emph{Neural Computation}, 19(7), 1939--1961, 2007. \href{https://doi.org/10.1162/neco.2007.19.7.1939}{doi:10.1162/neco.2007.19.7.1939}.
+\bibitem{zhao} C. Zhao, J. Liu, and E. Parilina. Strategic inputs: feature selection from game-theoretic perspective. \emph{arXiv:2510.24982v2}, 2025. \url{https://arxiv.org/abs/2510.24982v2}.
+\bibitem{kaur} J. N. Kaur, P. Patil, D. Shanmugam, E. Pierson, M. I. Jordan, N. Haghtalab, M. Jagadeesan, A. Alaa, and S. Wang. Strategic feature selection. \emph{arXiv:2606.18867v1}, 2026. \url{https://arxiv.org/abs/2606.18867v1}.
+\bibitem{ridge} A. E. Hoerl and R. W. Kennard. Ridge regression: biased estimation for nonorthogonal problems. \emph{Technometrics}, 12(1), 55--67, 1970. \href{https://doi.org/10.1080/00401706.1970.10488634}{doi:10.1080/00401706.1970.10488634}.
+\bibitem{pahikkala} T. Pahikkala, A. Airola, and T. Salakoski. Speeding up greedy forward selection for regularized least-squares. In \emph{Ninth International Conference on Machine Learning and Applications}, 325--330, 2010. \href{https://doi.org/10.1109/ICMLA.2010.55}{doi:10.1109/ICMLA.2010.55}.
+\bibitem{rlscore} T. Pahikkala and A. Airola. RLScore: Regularized least-squares learners. \emph{Journal of Machine Learning Research}, 17(220), 1--5, 2016. \url{https://www.jmlr.org/papers/v17/16-470.html}.
+\bibitem{skf} Scikit-learn developers. Univariate feature selection. \emph{Scikit-learn User Guide}, sec.~1.13.2. \href{https://scikit-learn.org/stable/modules/feature_selection.html}{scikit-learn.org, Feature selection}.
+\bibitem{abalone} W. Nash, T. Sellers, S. Talbot, A. Cawthorn, and W. Ford. Abalone. \emph{UCI Machine Learning Repository}, 1995. \href{https://doi.org/10.24432/C55C7W}{doi:10.24432/C55C7W}.
+\bibitem{loopgt} C. Zhao. \emph{LoopGT: A Discovery Loop for Game Theory Research}. Software, v0.1.0, revision \texttt{95ec5d0}. \href{https://github.com/vectorsss/LoopGT/tree/95ec5d0d4c6f9212e0e62a8c4677a6049d6a2a7a}{github.com/vectorsss/LoopGT}.
+\bibitem{musk} D. Chapman and A. Jain. Musk (Version 2). \emph{UCI Machine Learning Repository}, 1994. \href{https://doi.org/10.24432/C51608}{doi:10.24432/C51608}.
+\bibitem{drybean} Dry Bean. \emph{UCI Machine Learning Repository}, 2020. \href{https://doi.org/10.24432/C50S4B}{doi:10.24432/C50S4B}.
+\bibitem{uji} J. Torres-Sospedra et al. UJIIndoorLoc. \emph{UCI Machine Learning Repository}, 2014. \href{https://doi.org/10.24432/C5MS59}{doi:10.24432/C5MS59}.
+\end{thebibliography}
+\end{document}

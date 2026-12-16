@@ -1,0 +1,26 @@
+{
+  "sources": [
+    {
+      "authors": [
+        "Author not named in the supplied manuscript"
+      ],
+      "title": "Feature selection with sampled single-peer ridge gains",
+      "venue": "Unpublished master's thesis manuscript",
+      "year": 2026,
+      "doi": null,
+      "arxiv": null,
+      "links": [
+        "http://127.0.0.1:8764/single-peer-original.pdf"
+      ],
+      "read": "full",
+      "note": "Local copy supplied by the author. The replay stages the archived PDF for loopback access; it has no public identifier. SHA-256 c183b6414a7d4d7de3c68f5a46ff4fba982457b0c449f2e216f455f7242cee11.",
+      "uses": [
+        {
+          "place": "Section 2.3, Eqs. (6) and (7)",
+          "role": "construction",
+          "value": null
+        }
+      ]
+    }
+  ]
+}

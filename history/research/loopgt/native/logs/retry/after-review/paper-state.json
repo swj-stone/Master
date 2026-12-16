@@ -1,0 +1,19 @@
+{
+  "branch": "paper/single-peer-1205-0922",
+  "domain": "single_peer",
+  "source": "notes/sources/single-peer-original.pdf",
+  "in_progress": {
+    "branch": "seal/single-peer-setup-1205-0922",
+    "stage": "setup single_peer"
+  },
+  "skipped": [],
+  "candidates": [],
+  "left": [],
+  "proved": [],
+  "pushed": null,
+  "pull_request": null,
+  "runs": {},
+  "solved": [],
+  "survey_reviews": [],
+  "uncalibrated": {}
+}

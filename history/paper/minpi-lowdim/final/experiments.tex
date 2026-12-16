@@ -1,0 +1,53 @@
+\section{Evaluation protocol}
+\label{sec:experiments}
+
+\subsection{Data and prediction tasks}
+A configuration fixes the training and test arrays, score, solver and seed. The development collection (Table~\ref{tab:data}) has 426 configurations, comprising 258 classification and 168 regression cases. Training sizes range from 21 to 182,276 rows and input widths from 4 to 54,877 columns. The collection includes 95 dataset or simulation labels. Different seeds sometimes change the split or generate a new problem. For fixed partitions they change only the selector's random choices. Hashing all four arrays (training inputs and targets, test inputs and targets) gives 332 distinct input tuples. We retain the full grid for comparison with the development record and repeat the counts on the first occurrence of each tuple.
+
+\begin{table}[tb]
+\centering\small
+\caption{Composition of the development collection. The last two rows add 21 configurations to the original 405. The separate evaluation uses none of these inputs.}
+\label{tab:data}
+\begin{tabularx}{\linewidth}{@{}l r >{\raggedright\arraybackslash}X@{}}
+\toprule
+Group & Cases & Design \\
+\midrule
+Tabular and sensor data & 69 & Splits from 13 sources, including Abalone and HAR.\\
+Further tasks and simulations & 57 & Five named tasks and 14 simulation settings.\\
+Repeated holdouts & 40 & Five 75/25 splits per task.\\
+Ten tabular sources & 30 & Three splits per source.\\
+Dense inputs and speech & 19 & Held-out observations or speakers.\\
+Spectroscopy & 36 & Twelve prediction tasks, three seeds per task.\\
+Diffuse and redundant signals & 64 & Two mechanisms, two task types and two widths, with eight draws per combination.\\
+Surveys, advertising and simulations & 33 & Survey outcomes, nested training sets and simulations.\\
+Sparse text and Farm Ads & 38 & Document splits, topic comparisons and advertising data.\\
+Credit card fraud & 1 & A single imbalanced holdout.\\
+UCI folds & 18 & Three folds per source across six sources.\\
+Spectra and sparse data & 12 & Gasoline, Yarn, Olive and Real-sim.\\
+Additional holdouts & 9 & Musk 2, Dry Bean and UJIIndoorLoc longitude~\cite{musk,drybean,uji}.\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+The development scores informed the design choices, including width and numerical tie handling. We froze the code before evaluating 24 further configurations from seven sources~\cite{data,uci}. We used the supplied training and test sets for Landsat and SPECTF Heart. For Iris, California housing, Ionosphere, Sonar and Geographical Origin of Music, we held out 25\% of rows, stratifying classification tasks by class. The three seeds were 1129, 2027 and 4099. The two music tasks predicted latitude and longitude separately from the same 68 audio features. Neither coordinate was an input. The split evaluates prediction for held-out tracks and can include locations already observed in training. The extra panel tests widths from 4 to 68.
+
+All methods within a configuration fit the same ridge regression or ridge classification model with penalty 1. Training-set moments determine standardization. The 41 sparse cases omit centering to preserve sparsity. The ten-source tabular group casts standardized values to single precision. Where numeric predictors require imputation, the pipeline uses training means. The development grid specifies Cholesky for 257 cases and LSQR for 169. All additional cases use LSQR. The iterative solver uses tolerance $10^{-3}$ and a maximum of 250 iterations. Each configuration keeps its solver across widths.
+
+We use test $R^2$ for regression. Classification uses balanced accuracy (BA, mean class recall) or area under the receiver operating characteristic curve (ROC AUC). Multiclass AUC averages one-versus-rest AUCs with equal class weights. Some tasks average BA by batch, person or speaker. A device-transfer task takes each person's worst device score before averaging. For Musk 2 we take the maximum decision value over conformations before scoring a molecule. We report means within each score definition.
+
+\subsection{Controls and timing}
+The full model uses all $p$ columns. A marginal filter ranks all columns on the same sampled rows by $g_j$ without a conditional vote or an exchange. For the independently chosen width, it computes $D_2$ from the marginal gains using the same small-vote discount as in Section~\ref{sec:width} and takes its ceiling. A second marginal control receives the single-peer width $K$. Two other controls receive that same $K$. The $F$ filter ranks features on all training rows by the one-way analysis of variance statistic for classification or the univariate regression statistic for regression~\cite{skf}. We use scikit-learn's \texttt{f\_classif} and \texttt{f\_regression} with a stable full sort that favors lower column indices in ties. The dense implementation centers blocks of up to 256 columns in double precision. Sparse classification uses the full sparse matrix directly. Random selection takes the first $K$ indices of one seeded uniform permutation. Giving these controls $K$ without charging for its discovery favors them in the time comparison. It also holds the model dimension fixed for comparing which features they retain.
+
+We used a Windows 11 machine with an Intel Core Ultra 9 275HX and limited numerical thread pools to one thread. The software versions were Python 3.13.9, NumPy 2.4.6, SciPy 1.18.0 and scikit-learn 1.9.0. The selector uses compiled C kernels. Each of two fresh processes made one warm-up call per method and configuration followed by three timed calls. We rotated a seeded method order across repetitions and reversed each order in the second process. The schedule included a seventh method, an earlier implementation used during development. The tables cover the final procedure and five controls. We checked the selected indices, predictions and decision values across repetitions and processes.
+
+Time starts before column selection and ends after prediction on the test batch. It includes subsetting, preprocessing inside the pipeline and fitting. It excludes data loading, compilation, warm-up and computing the test score. For a method $a$, let $t_{ai}$ be the median of the three measurements in process $i$ and $\bar t_a=(t_{a1}+t_{a2})/2$. We report the sum of $\bar t_a$ over configurations and the median of paired ratios $\bar t_a/\bar t_{\rm full}$. The sum describes one pass through the collection at these representative times. Several expensive fits can dominate it.
+
+For a higher-is-better test score $u$, define the loss $\Delta_a=u_{\rm full}-u_a$ in the original units. A negative value means an improvement. We count a joint success if
+\begin{equation}
+ K_a<p,\qquad \Delta_a\le0.02,\qquad
+ t_{a1}<t_{{\rm full},1},\qquad t_{a2}<t_{{\rm full},2}.
+ \label{eq:joint}
+\end{equation}
+The stricter count requires each time to be below $0.9$ times the corresponding full time. We allow $10^{-12}$ for score comparisons and no tolerance for timing. A difference of 0.02 in $R^2$ need not have the same practical importance as 0.02 in BA. The threshold provides a common count alongside the separate scores and loss curves.
+
+For a sensitivity analysis we average the paired differences of the joint indicators within each dataset label, then average equally across labels. We resample the 95 labels with replacement 10,000 times and report the 2.5th and 97.5th percentiles. These ranges describe sensitivity to the composition of the collection. Related labels can share data, and the resampling does not account for choosing the algorithm on the development grid.

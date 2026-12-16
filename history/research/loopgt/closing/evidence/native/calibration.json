@@ -1,0 +1,6 @@
+{
+  "command": "calibrate single_peer --deliver none",
+  "exit_code": 0,
+  "stdout": "# Calibration report\n\nGenerated 2026-12-15 18:36 UTC from the audit and the run records.\n\n**3 of 3 targets proved.**\n\n## single_peer: 3 of 3 proved (review level: draft)\n\n| Target | Kind | Status | Axioms |\n|---|---|---|---|\n| `familyNonempty` | nonempty | proved | propext, Classical.choice, Quot.sound |\n| `schurGain_proof` | calibration | proved | propext, Classical.choice, Quot.sound |\n| `peerBound_proof` | calibration | proved | propext, Classical.choice, Quot.sound |\n\n## Runs\n\n| Run | Role | Status | Minutes | Model |\n|---|---|---|---|---|\n| none | | | | |\n",
+  "stderr": "profile standard: --wait-on-limit 12; LOOPGT_BACKEND_SECOND_REVIEWER=claude-code; LOOPGT_EFFORT_SECOND_REVIEWER=high; LOOPGT_MODEL_SECOND_REVIEWER=claude-fable-5-2 (what the command line gives or the environment sets stays)\n=== single_peer: every Setup target is proved\n{\n  \"level\": \"none\",\n  \"branch\": null,\n  \"commits\": [],\n  \"pushed\": false,\n  \"pull_request\": null\n}\n"
+}

@@ -1,0 +1,53 @@
+{
+  "status": "passed",
+  "scope": "One selection and prediction per arm. No benchmark timings remeasured.",
+  "command": ".\\thesis-python.ps1 -m research.final_check.replay_predictions",
+  "numerical_threads": 1,
+  "release": "paper/minpi-lowdim/final/results.csv",
+  "release_sha256": "b85b5875df1c018d0c7950c6094b30073c58abfc0a3ca9e7b69e1b26f701f25c",
+  "replay_sha256": "c72b5db75c88d77ab45071965a617cfd75213c5cf0807c3eabf0397c045ae5a8",
+  "selector_library_sha256": "d9a1dbe46b0bd68a293abde6707863d9092a0ba3cb5dbf22f4df78f303dc0a59",
+  "versions": {
+    "python": "3.13.9",
+    "numpy": "2.4.6",
+    "scipy": "1.18.0",
+    "sklearn": "1.9.0"
+  },
+  "development": {
+    "cases": 426,
+    "rows_by_arm": {
+      "peer": 426,
+      "automatic": 426,
+      "matched": 426,
+      "F_fixed": 426,
+      "random_fixed": 426,
+      "full": 426
+    },
+    "input_hash_fields": 10224,
+    "column_hashes": 2556,
+    "prediction_hashes": 2556,
+    "decision_hashes": 1194,
+    "absent_decisions": 1362,
+    "exact_scores": 2556,
+    "exact_widths": 2556
+  },
+  "additional": {
+    "cases": 24,
+    "rows_by_arm": {
+      "peer": 24,
+      "automatic": 24,
+      "matched": 24,
+      "F_fixed": 24,
+      "random_fixed": 24,
+      "full": 24
+    },
+    "input_hash_fields": 576,
+    "column_hashes": 144,
+    "prediction_hashes": 144,
+    "decision_hashes": 90,
+    "absent_decisions": 54,
+    "exact_scores": 144,
+    "exact_widths": 144
+  },
+  "verification_seconds": 96.048
+}

@@ -1,0 +1,15 @@
+{
+  "command": [
+    "python",
+    "-m",
+    "loopgt",
+    "verify",
+    "domains/single_peer/fixtures/forged/missing_count.json",
+    "domains/single_peer/fixtures/forged/noninteger_count.json",
+    "domains/single_peer/fixtures/forged/pooled_success.json",
+    "domains/single_peer/fixtures/forged/random_dominance.json"
+  ],
+  "exit_code": 1,
+  "stdout": "{\"path\": \"domains\\\\single_peer\\\\fixtures\\\\forged\\\\missing_count.json\", \"valid\": false, \"reason\": \"Expected exactly the specified statistic names.\", \"domain\": \"single_peer\", \"certificate_type\": \"benchmark_counts\"}\n{\"path\": \"domains\\\\single_peer\\\\fixtures\\\\forged\\\\noninteger_count.json\", \"valid\": false, \"reason\": \"Expected integer counts for all statistics.\", \"domain\": \"single_peer\", \"certificate_type\": \"benchmark_counts\"}\n{\"path\": \"domains\\\\single_peer\\\\fixtures\\\\forged\\\\pooled_success.json\", \"valid\": false, \"reason\": \"Recomputed counts differ: {'joint_sampled': 215}\", \"domain\": \"single_peer\", \"certificate_type\": \"benchmark_counts\"}\n{\"path\": \"domains\\\\single_peer\\\\fixtures\\\\forged\\\\random_dominance.json\", \"valid\": false, \"reason\": \"Recomputed counts differ: {'strict_score_time_wins_over_random': 9}\", \"domain\": \"single_peer\", \"certificate_type\": \"benchmark_counts\"}\n",
+  "stderr": ""
+}

@@ -1,0 +1,431 @@
+{
+  "repeats": 3,
+  "threads": 1,
+  "arms": [
+    "fast",
+    "marginal_fixed",
+    "marginal_own",
+    "stable",
+    "full",
+    "F_fast",
+    "random_fast",
+    "F_stable",
+    "random_stable",
+    "greedy_rls"
+  ],
+  "numpy": "2.4.6",
+  "scipy": "1.18.0",
+  "sklearn": "1.9.0",
+  "python": "3.13.9",
+  "hashes": {
+    "research/peer_crossover/runner.py": "133f70ed362161c25ac08769e299a1c6bb1cbdd272cede8a2d51e34e3e8ff5df",
+    "research/lowdim/evidence/all-cases.csv": "979795ec4532260bef260b827efc1e13e9e24837cf188ebf86a0d706cb93ec95",
+    "results/minpi-study/lowdim-native/votes-win32-amd64-cfce9430ba9fde99.dll": "ead134eaa469706a07b896de9cbcbf2db695391c85d7e62b1ffa0b65cad4273e",
+    "results/minpi-study/peer-crossover-native/single-AMD64-win32-0e3a1d640a5568d7.dll": "4d58ab6b5cd69101ec37b88c05435f852f4d8cbd7b369017e4e16cf167a21ac3",
+    "research/peer_crossover/all_peers.c": "d0b7cbf05ce22d387f04e73d2d8dc2d6a3446af6f31d4c0ebf5dd9327fb56ee5",
+    "research/peer_crossover/single.py": "154259956bf8b8778ccc90c7730d86f78f340911feac0d71472e381a18afc1cd",
+    "research/wide_blocks/panels.py": "cc0732396342891857a41bb5b5c983e0f343918cca4f959b23a203c2cb089696",
+    "research/wide_blocks/benchmark.py": "3176359346060e63573895ef02db475c4bb6056f1a7f8c2183367402a588693b",
+    "research/pair_selection/benchmark.py": "052a8791ed9eb4a4fbf7282b4780d3b7154177af215e9665d28cbbb45691c6fc",
+    "research/lowdim/method.py": "7f67942162c224b485ca3a2d415ecbdd14dd7191b59bf6bb246a122fe27947d7",
+    "research/lowdim/native_votes.c": "01f0fc034b870ee406e9ab8d2b1ef06247e4b34b6f968af5a286aa96025bbde5",
+    "research/lowdim/wide_csr.py": "ea2f9f6c85e419279717da28b9292eb75e790f2417c154ebd87b32430e8ab23d",
+    "research/conditional_dense/original_tasks/regression.py": "10929f1b4a388469427b35b2ce92b7ec524f50c4070789a529e69222132cf316",
+    "research/conditional_dense/vote_width/method.py": "35fca3d8ca96dadf10f90a3d1e014ed93c8f7db6abe6681008f284007268ab2c",
+    "research/conditional_dense/shared_method.py": "722a042d5f59a2676cb1c98c9049e53778f1c75457ddb855a04f5f8bc3f0236c",
+    "research/conditional_dense/original_tasks/paper_splits.py": "6dceeb17ecfc9d1633a127be711076b9ab6335eb4c7ce2919d820c4a9968d8ba",
+    "research/feature_game_eval/panels.py": "9d331ae103856b2de2848b95ecd3797586a0e2916fcda46f585803100070d7cf",
+    "research/four_stage/benchmark.py": "d0b801378112dbe928867356689ecf8503cbf15bed0505ea28b38a37747f1506",
+    "experiments/minpi_study.py": "b9430b1ff434484a88651e50db29be555c26739ba9e4d550a8f673154e2303d3",
+    "research/lowdim/extra_study.py": "d133e58125bb8b77bda1912c7bc562ca58e239b6b42641600e9710f44eaaa20b",
+    "research/lowdim/survey_inputs.py": "cda9c6f7339f02ff5574f6d1168ce9b96f0e6fd6dfbd4f581b5eabb049946bfd",
+    "research/lowdim/text_study.py": "17af64e9b3cdf25efb36347f94b2d877af88ce83b96086c48e4ccb5117ff2e44",
+    "research/fast_single/runner.py": "58407071d659eb82e1577203f306f930224fa76b34431ccc5b370396fb2fad99",
+    "research/fast_single/selector.py": "3aff2da59128d29095a0c06ab6c214cc35e349504a61b48cacab398f7b7bcc85",
+    "research/peer_crossover/evidence/paired-cases.csv": "00db4de50a0599dacce91b335bed4f63152f819bdb50e4ef537876403154f5a4",
+    "research/fast_single/panel_votes.c": "7a0a6cdc8c7030598efbb0725d64d2ab3810fdc3102f3f849feb8ff176feedb3",
+    "results/minpi-study/fast-single-native/panel-AMD64-win32-33024903c7b603eb.dll": "97438ce080432647d74ae80292cc732f729d7ff95d5a9a414932f89de9266895",
+    "research/peer_validation/benchmark.py": "43c90a47e3cdd598c809cdab78b6e1a37332c240e6aa6a8798fe9d14047ad283",
+    "research/fast_single/evidence-extension/all-405.csv": "7e7592a31b21352f2ac6ddb26fa6d31b8e1b2774410b9ade10568a076481393f",
+    "research/fast_single/evidence/ablation-cases.csv": "a203d5aad1bcac57e8ccc2af6630b4b6c50a759f87485b226da2609421e6014a",
+    "research/fast_single/transfer.py": "0d85b88197bb9f56c743b439f136aa42486d97f072b9c4d891122a4319e2e24d",
+    "data/raw/spectral-landmarks/gasoline.json": "869c34dfb1c7b436d8b06a182692c1e5b8b7c3ccd22ea6d0f30f80e50f79406a",
+    "data/raw/spectral-landmarks/yarn.json": "ddbc2040f35272e57dc65752192168ee531285aa885efe150d73f140e0d20203",
+    "data/raw/spectral-landmarks/olive_train.csv": "f3b6302232070f0b80ee9da04d26e37c905d8d6854d4681d7f02a31db1a0f416",
+    "data/raw/spectral-landmarks/olive_test.csv": "71e4b4d578d50646a92ed304c6cafccbdc7e7fd19d26bb8bebf18de49f2c6a6c",
+    "data/raw/full-scale-trials/prepared/real_sim/X.npz": "5dceaecf022492db4f8cef9b8c78b39831e61d01ff30287d5476d0275a19d448",
+    "data/raw/full-scale-trials/prepared/real_sim/Xt.npz": "81c7a764d9fe854bac3d46efb7554297169b96e4119a9e5530e240e46a9ce674",
+    "data/raw/full-scale-trials/prepared/real_sim/labels.npz": "a2db94cb0b3d52f689cba04fb25e47b60c753d332fadd369665688b1e444e15c",
+    "research/peer_validation/marginal.c": "e07d3dd186d1e15e8bcd0a685c37969663a4e9ea8a8e1c9ac8e0adf61dcc41c2",
+    "research/peer_validation/marginal.py": "efb5a409b1ac1c1f6ac196cb975ff3fee149f9a37234a5705a44959a8ca4459b",
+    "research/peer_validation/stable.py": "472617caad63c61155b5f609150bd08127ab217829f7fac7d839fb92e7d1c8f0",
+    "research/peer_validation/greedy.py": "75a984390c12d30940b5d03b1ce7488931b36bdb14b05fccc1bd63bf382f3148"
+  },
+  "repetitions": 3,
+  "greedy_eligibility": "n_train * p**2 * responses <= 8000000",
+  "fixed_width": "Sampled single-peer K supplied before timing to marginal_fixed, greedy_rls, F_fast and random_fast; stable K to F_stable and random_stable.",
+  "timing": "Per-process per-case warm-up for each distinct arm, followed by three rotated orders; reverse each order in process 2. Timer includes selection, slicing, preprocessing, fitting and prediction. Scoring and output checks run outside the timer.",
+  "design": {
+    "sources": {
+      "musk2": {
+        "file": "musk.csv",
+        "download": "https://archive.ics.uci.edu/static/public/75/data.csv",
+        "sha256": "029e743e24b4e58f35338021def28e12da9b0aeb866bbf86751b7b0d58f5232e",
+        "doi": "10.24432/C51608"
+      },
+      "dry_bean": {
+        "file": "bean.zip",
+        "download": "https://archive.ics.uci.edu/static/public/602/dry+bean+dataset.zip",
+        "sha256": "0a64eff5be87f48c3dbbfc0a12a56c5d5b5167ef8e61cd45d69b3e7c7130c06f",
+        "doi": "10.24432/C50S4B"
+      },
+      "uji_longitude": {
+        "file": "uji.zip",
+        "download": "https://archive.ics.uci.edu/static/public/310/ujiindoorloc.zip",
+        "sha256": "893512b82dfd7a7c345d84195b1c8019fbca0fa0d7820ce491ce5aa45ec3782f",
+        "doi": "10.24432/C5MS59"
+      }
+    },
+    "seeds": [
+      1129,
+      2027,
+      3469
+    ],
+    "timed_arms": [
+      "fast",
+      "marginal_fixed",
+      "marginal_own",
+      "stable",
+      "full",
+      "F_fast",
+      "random_fast",
+      "F_stable",
+      "random_stable"
+    ],
+    "musk2": "166 conformation features. Stratified 75/25 molecule split. Train on conformations. In the timed region pool test decisions by molecule maximum and threshold at zero. Score balanced accuracy with equal weight per molecule within class.",
+    "dry_bean": "16 numeric features. 75/25 split of distinct feature vectors, stratified by class (group majority, smallest encoded class on ties). All original rows stay in their group's fold. Score balanced accuracy on held-out rows.",
+    "uji_longitude": "Official training/validation files. WAP001..WAP520 only; replace the undetected sentinel 100 with -110. Predict LONGITUDE, scored by R2. Seeds change selector sampling only. Official row order is preserved.",
+    "predictor": "All arms use the main benchmark's standardized LSQR ridge classifier or ridge regressor and its pinned penalty, tolerance and iteration limit.",
+    "clock": "Supplied widths determined from training features and labels before timing. Two sequential independent processes, per-method warmup and three rotated timed repetitions each; reversed order in the second process. Include selection, slicing, preprocessing, fitting and batch prediction; scoring outside timer.",
+    "development_registry": "Checked the original 405 sources and the 4 previous transfer sources. UCI Multiple Features was already present and was excluded before evaluating any new scores."
+  },
+  "script_sha256": "4a22d77912c587f38b786cf4f0555a20f942bc58375cfbbc906fea740d13a524",
+  "splits": [
+    {
+      "n_train_rows": 4348,
+      "n_test_rows": 2250,
+      "scored_units": 26,
+      "p": 166,
+      "metric": "molecule_balanced_accuracy",
+      "groups_train": 76,
+      "groups_test": 26,
+      "repeated_groups": 100,
+      "rows_beyond_first_group_member": 6496,
+      "conflicting_group_labels": 0,
+      "groups_crossing_split": 0,
+      "train_rows_sha256": "600da7cd07302be49a9557279cedf23cf7367f1795f603c95658d42f848c261b",
+      "test_rows_sha256": "32e59a856192a08542b8f839768734c1a9142b0cd94e91e6ec78fff6dd4d0e96",
+      "test_row_to_molecule_sha256": "8958296fabd11f3f50fe2fb6d6125ee695486f2691437b91c8c87b5fbf709177",
+      "train_sha": "4bdead8340454c40fcfd41ee8f1a2b865e41f7264a9358933a787fc358cac5db",
+      "target_sha": "88c471831ac55ea2906d4a46c057e1201d6341f91e15addae1cf21679149c59c",
+      "test_sha": "11e128a3890740f957158b24878fa293e607677bd7c21f4d90ba7569694ef275",
+      "truth_sha": "f9ea5f86f80aa1d6ea5f15c0f5cc80367616a611209167456e0439b1dad48101",
+      "key": [
+        "new_holdout",
+        "musk2",
+        0,
+        1129
+      ]
+    },
+    {
+      "n_train_rows": 5168,
+      "n_test_rows": 1430,
+      "scored_units": 26,
+      "p": 166,
+      "metric": "molecule_balanced_accuracy",
+      "groups_train": 76,
+      "groups_test": 26,
+      "repeated_groups": 100,
+      "rows_beyond_first_group_member": 6496,
+      "conflicting_group_labels": 0,
+      "groups_crossing_split": 0,
+      "train_rows_sha256": "29e782c745146534f8664a5665772ea52b26936a86ce579c56600f1cfdf4ed0f",
+      "test_rows_sha256": "a37f88efd51f811660ace09fcd3327d791b4b0945955a1a3d3b2757539f0fbad",
+      "test_row_to_molecule_sha256": "0574121b8bd8ac59ba9be17a3c52d6391bbd0c9271377d257a42d3a6c39fb7b0",
+      "train_sha": "b079829e78b7d2abe852ac4689a042e66c0aad29dbe8b6c8df4bd052deb0bdbb",
+      "target_sha": "122e78cefa776eee6809640be746b81ef91c145d85c03e9dae0fe875fd35bff6",
+      "test_sha": "3a3b5c9d659a4ab9fc7cf9c9356ff5ebfdb9a82262f655d4ee7f89f5a57f50cd",
+      "truth_sha": "f9ea5f86f80aa1d6ea5f15c0f5cc80367616a611209167456e0439b1dad48101",
+      "key": [
+        "new_holdout",
+        "musk2",
+        0,
+        2027
+      ]
+    },
+    {
+      "n_train_rows": 5493,
+      "n_test_rows": 1105,
+      "scored_units": 26,
+      "p": 166,
+      "metric": "molecule_balanced_accuracy",
+      "groups_train": 76,
+      "groups_test": 26,
+      "repeated_groups": 100,
+      "rows_beyond_first_group_member": 6496,
+      "conflicting_group_labels": 0,
+      "groups_crossing_split": 0,
+      "train_rows_sha256": "4a96e23c95e97d307860c26cd86e2ae78fa7e7ca62af3206c2c3ec0e2f5e1e87",
+      "test_rows_sha256": "661cd36512d522bdf751e35f746716f181de396d0747a6510e8f7925cf257b3c",
+      "test_row_to_molecule_sha256": "49a62974ac1796e96c99c2d3857a5e71b4c196c1a853608a18f4f31025189cfc",
+      "train_sha": "ffa965e22f9c4a0396286b930c40cdeea37073bdde0543c15f26834536725d95",
+      "target_sha": "6322c559f69031a142ddc14322366dc7352a3d68ee5254a4e56d916c2419d9f5",
+      "test_sha": "7d7e28b954d0916b5077aa6cea767e2d682d2fa37d93e6347eb793cb8cf7871c",
+      "truth_sha": "f9ea5f86f80aa1d6ea5f15c0f5cc80367616a611209167456e0439b1dad48101",
+      "key": [
+        "new_holdout",
+        "musk2",
+        0,
+        3469
+      ]
+    },
+    {
+      "n_train_rows": 10206,
+      "n_test_rows": 3405,
+      "scored_units": 3405,
+      "p": 16,
+      "metric": "balanced_accuracy",
+      "groups_train": 10157,
+      "groups_test": 3386,
+      "repeated_groups": 68,
+      "rows_beyond_first_group_member": 68,
+      "conflicting_group_labels": 0,
+      "groups_crossing_split": 0,
+      "train_rows_sha256": "1216ae124c2c202e2f2a8097fee783a9d6e7993c886aa8cbb5bddf3f692b6645",
+      "test_rows_sha256": "50260763699c87599da2fb90a3e19b70068bec863b68e77171ad5e4b79ba5b59",
+      "train_sha": "a7de37945c09923364c77496712268c1ba2bed02601e0372ac8f55e85f5b698c",
+      "target_sha": "2c28179c4058fccaccafe4ec07071c391c73da24e73bdf98145ba88f63d6695f",
+      "test_sha": "3eb31d29bcf8a71024351825d9f9ef9ddab249f6a60536c0d68c4201937725f9",
+      "truth_sha": "e9733afd21bd1fa53e1aa02404342d72b33211cfa1af527e8e9dc132f1dd2814",
+      "key": [
+        "new_holdout",
+        "dry_bean",
+        0,
+        1129
+      ]
+    },
+    {
+      "n_train_rows": 10212,
+      "n_test_rows": 3399,
+      "scored_units": 3399,
+      "p": 16,
+      "metric": "balanced_accuracy",
+      "groups_train": 10157,
+      "groups_test": 3386,
+      "repeated_groups": 68,
+      "rows_beyond_first_group_member": 68,
+      "conflicting_group_labels": 0,
+      "groups_crossing_split": 0,
+      "train_rows_sha256": "4276068e9e163971bc66087ac26c015e12ed441620c5f495ae87cbf8970f0199",
+      "test_rows_sha256": "8a65c146767a8dfed1fd28756adff69726146514a4f858291689d854beca12f6",
+      "train_sha": "ccab400d06e8180c312eb115388e33fe751a133aa34e65e80fc250d4bec7a06c",
+      "target_sha": "cb94fb2eed25b1246a8bc87a49c8ab77620b0a7c7a0a1c46356f67c9f2ec67f0",
+      "test_sha": "a56b437bf2ec55a86f6db0bcaae9b3c0b2fe91a781d9ed46a0c814d9ea095790",
+      "truth_sha": "b4b482ff89f573fda74b09e573b1eec096cd19c95bd18d12a7b3f00e46fd255a",
+      "key": [
+        "new_holdout",
+        "dry_bean",
+        0,
+        2027
+      ]
+    },
+    {
+      "n_train_rows": 10209,
+      "n_test_rows": 3402,
+      "scored_units": 3402,
+      "p": 16,
+      "metric": "balanced_accuracy",
+      "groups_train": 10157,
+      "groups_test": 3386,
+      "repeated_groups": 68,
+      "rows_beyond_first_group_member": 68,
+      "conflicting_group_labels": 0,
+      "groups_crossing_split": 0,
+      "train_rows_sha256": "6263d3a5dcc861dd182fe4dcbb045a159cd2a6c6d914f70c5b853f3e79139b4c",
+      "test_rows_sha256": "cf4f81b55a47a309e313415435c78b0b1b74ae50a11a1ed63d46aa65f56f3332",
+      "train_sha": "2a8df5c19480ea212f6b62836f870b54459fc343446ff7da83376c85e621294e",
+      "target_sha": "cc27a2b62433c2317522b233f0800c8342bab4735c67658a5ec2849a882dd6a4",
+      "test_sha": "be74e51fa0a3c50b1cbfddd2e05c9fdb6e459dacb4679fd3b8a2f7b349d6a3c6",
+      "truth_sha": "30996bf05c73e7638ad5cdffcef74fceb05a2fa41a890b4d3d93cb82c3771fdb",
+      "key": [
+        "new_holdout",
+        "dry_bean",
+        0,
+        3469
+      ]
+    },
+    {
+      "n_train_rows": 19937,
+      "n_test_rows": 1111,
+      "scored_units": 1111,
+      "p": 520,
+      "metric": "r2",
+      "official_split": true,
+      "test_rows_with_exact_train_fingerprint": 0,
+      "undetected_fraction_train": 0.965394550526466,
+      "undetected_fraction_test": 0.9683168316831683,
+      "train_sha": "6773cbd3e84c20e574d9d9cabcf63d24a05a32317144c8b536889e2ea43fd422",
+      "target_sha": "f8c613b5e2934a6a7430c838cf15dce5ac3aa462ea1c7f548c05c67e729f5715",
+      "test_sha": "73b1bdc883cfa15ddd524ca5a1ab47eeb0268ac82259b661d27a785db13abe96",
+      "truth_sha": "1228bd731c53dc4043594b0f79b1ca6a8ed0cfd4ec6c9cbe7f9355a97f5b2411",
+      "key": [
+        "new_holdout",
+        "uji_longitude",
+        0,
+        1129
+      ]
+    },
+    {
+      "n_train_rows": 19937,
+      "n_test_rows": 1111,
+      "scored_units": 1111,
+      "p": 520,
+      "metric": "r2",
+      "official_split": true,
+      "test_rows_with_exact_train_fingerprint": 0,
+      "undetected_fraction_train": 0.965394550526466,
+      "undetected_fraction_test": 0.9683168316831683,
+      "train_sha": "6773cbd3e84c20e574d9d9cabcf63d24a05a32317144c8b536889e2ea43fd422",
+      "target_sha": "f8c613b5e2934a6a7430c838cf15dce5ac3aa462ea1c7f548c05c67e729f5715",
+      "test_sha": "73b1bdc883cfa15ddd524ca5a1ab47eeb0268ac82259b661d27a785db13abe96",
+      "truth_sha": "1228bd731c53dc4043594b0f79b1ca6a8ed0cfd4ec6c9cbe7f9355a97f5b2411",
+      "key": [
+        "new_holdout",
+        "uji_longitude",
+        0,
+        2027
+      ]
+    },
+    {
+      "n_train_rows": 19937,
+      "n_test_rows": 1111,
+      "scored_units": 1111,
+      "p": 520,
+      "metric": "r2",
+      "official_split": true,
+      "test_rows_with_exact_train_fingerprint": 0,
+      "undetected_fraction_train": 0.965394550526466,
+      "undetected_fraction_test": 0.9683168316831683,
+      "train_sha": "6773cbd3e84c20e574d9d9cabcf63d24a05a32317144c8b536889e2ea43fd422",
+      "target_sha": "f8c613b5e2934a6a7430c838cf15dce5ac3aa462ea1c7f548c05c67e729f5715",
+      "test_sha": "73b1bdc883cfa15ddd524ca5a1ab47eeb0268ac82259b661d27a785db13abe96",
+      "truth_sha": "1228bd731c53dc4043594b0f79b1ca6a8ed0cfd4ec6c9cbe7f9355a97f5b2411",
+      "key": [
+        "new_holdout",
+        "uji_longitude",
+        0,
+        3469
+      ]
+    }
+  ],
+  "processes": [
+    {
+      "pid": 24856,
+      "process": 1,
+      "started": "2026-12-05T16:53:35.710183+00:00",
+      "executable": "C:\\work\\学校\\A.SPBU\\paper\\ZhaoCHI\\Paper\\venv\\Scripts\\python.exe",
+      "threads": [
+        {
+          "user_api": "blas",
+          "internal_api": "openblas",
+          "num_threads": 1,
+          "prefix": "libscipy_openblas",
+          "filepath": "C:\\work\\学校\\A.SPBU\\paper\\ZhaoCHI\\Paper\\venv\\Lib\\site-packages\\numpy.libs\\libscipy_openblas64_-63c857e738469261263c764a36be9436.dll",
+          "version": "0.3.31.188.0",
+          "threading_layer": "pthreads",
+          "architecture": "Haswell"
+        },
+        {
+          "user_api": "openmp",
+          "internal_api": "openmp",
+          "num_threads": 1,
+          "prefix": "vcomp",
+          "filepath": "C:\\work\\学校\\A.SPBU\\paper\\ZhaoCHI\\Paper\\venv\\Lib\\site-packages\\sklearn\\.libs\\vcomp140.dll",
+          "version": null
+        },
+        {
+          "user_api": "blas",
+          "internal_api": "openblas",
+          "num_threads": 1,
+          "prefix": "libscipy_openblas",
+          "filepath": "C:\\work\\学校\\A.SPBU\\paper\\ZhaoCHI\\Paper\\venv\\Lib\\site-packages\\scipy.libs\\libscipy_openblas-197ee2fc9b4d071f7e048078cac74115.dll",
+          "version": "0.3.31.dev",
+          "threading_layer": "pthreads",
+          "architecture": "Haswell"
+        }
+      ],
+      "finished": "2026-12-05T16:53:58.938116+00:00",
+      "measured": [
+        417,
+        418,
+        419,
+        420,
+        421,
+        422,
+        423,
+        424,
+        425
+      ]
+    },
+    {
+      "pid": 2912,
+      "process": 2,
+      "started": "2026-12-05T16:54:02.625629+00:00",
+      "executable": "C:\\work\\学校\\A.SPBU\\paper\\ZhaoCHI\\Paper\\venv\\Scripts\\python.exe",
+      "threads": [
+        {
+          "user_api": "blas",
+          "internal_api": "openblas",
+          "num_threads": 1,
+          "prefix": "libscipy_openblas",
+          "filepath": "C:\\work\\学校\\A.SPBU\\paper\\ZhaoCHI\\Paper\\venv\\Lib\\site-packages\\numpy.libs\\libscipy_openblas64_-63c857e738469261263c764a36be9436.dll",
+          "version": "0.3.31.188.0",
+          "threading_layer": "pthreads",
+          "architecture": "Haswell"
+        },
+        {
+          "user_api": "openmp",
+          "internal_api": "openmp",
+          "num_threads": 1,
+          "prefix": "vcomp",
+          "filepath": "C:\\work\\学校\\A.SPBU\\paper\\ZhaoCHI\\Paper\\venv\\Lib\\site-packages\\sklearn\\.libs\\vcomp140.dll",
+          "version": null
+        },
+        {
+          "user_api": "blas",
+          "internal_api": "openblas",
+          "num_threads": 1,
+          "prefix": "libscipy_openblas",
+          "filepath": "C:\\work\\学校\\A.SPBU\\paper\\ZhaoCHI\\Paper\\venv\\Lib\\site-packages\\scipy.libs\\libscipy_openblas-197ee2fc9b4d071f7e048078cac74115.dll",
+          "version": "0.3.31.dev",
+          "threading_layer": "pthreads",
+          "architecture": "Haswell"
+        }
+      ],
+      "finished": "2026-12-05T16:54:24.554766+00:00",
+      "measured": [
+        417,
+        418,
+        419,
+        420,
+        421,
+        422,
+        423,
+        424,
+        425
+      ]
+    }
+  ],
+  "paired_sha256": "88f1b812d5ca74a0c2fab8e51526303f5bf3762ea212a9679d86122e52d5520f",
+  "raw_sha256": "83d57e310bff1dfbf239ba4b9194d2f16fa3256be625071c3781abfb22d64a33"
+}

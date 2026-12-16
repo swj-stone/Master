@@ -1,0 +1,93 @@
+\section{Width, retained weight and sensitivity}
+\label{sec:bounds}
+
+For the four propositions below, assume $p>32$, $m>1$, $r\ge1$ and exact arithmetic. Write $\pi(E)=\sum_{j\in E}\pi_j$ for the discounted weight of a set of columns $E$. The width results apply before and after the residual update. The weights quantify the selector's preference on the training sample. They need not measure predictive utility on new rows.
+
+\begin{proposition}[Sharp width bound]\label{prop:width}
+Let $F_t(x)=x[1-(1-1/x)^t]$ for $x\ge1$ and $T_p=\lceil3p/2\rceil$. Then
+\[
+ (1-e^{-3/2})D_2\le F_T(D_2)\le W\le U\le F_T(r).
+\]
+At each fixed $p$, the largest possible width is $\lceil F_{T_p}(p)\rceil$. Consequently $K/p\le30/37$, with equality possible at $p=37$.
+\end{proposition}
+\begin{proof}
+The function $f(t)=1-(1-t)^T$ is concave on $[0,1]$. Applying Jensen's inequality to the $r$ positive weights gives $U\le r f(1/r)$. For the lower bound, $g(t)=\sum_{i=0}^{T-1}(1-t)^i$ is convex on the same interval. As $f(t)=tg(t)$,
+\[
+ U=\sum_j\pi_jg(\pi_j)\ge g\Big(\sum_j\pi_j^2\Big)=F_T(D_2).
+\]
+The cap preserves the inequality since $F_T(D_2)\le D_2$. Cauchy--Schwarz gives $D_2\le r$, so $(1-1/D_2)^T\le e^{-T/D_2}\le e^{-3/2}$.
+
+Apply the upper bound over all $p$ columns, including zeros, and use $T\le T_p$. This gives $K\le\lceil F_{T_p}(p)\rceil$. Equal positive votes attain this bound because $D_2=p$. Such votes arise when all columns are copies of a nonconstant predictor correlated with the response. The duplicate calculation following~\eqref{eq:vote} gives the same positive conditional gain for every pair.
+
+For $p\ge43$, the inequality $\log(1-1/p)\ge-1/(p-1)$ gives
+\[
+ \frac Kp\le1-\exp\left(-\frac{3p+1}{2(p-1)}\right)+\frac1p
+ \le 1-e^{-65/42}+\frac1{43}<\frac{30}{37}.
+\]
+For $p=33,\ldots,42$ the integer maxima, computed as $p-\lfloor(p-1)^{T_p}/p^{T_p-1}\rfloor$, are respectively $26,27,28,29,30,30,31,32,33,33$. The largest ratio occurs at $p=37$.
+\end{proof}
+
+\begin{proposition}[Weight of the initial set]\label{prop:mass}
+Let $\alpha=\min(1,K/U)$. The initial set satisfies
+\[
+ \pi(S)\ge\alpha\left(1-\frac{rT^T}{(T+1)^{T+1}}\right)
+ >\alpha\left(1-\frac{2}{3e}\right).
+\]
+\end{proposition}
+\begin{proof}
+The indicator of the $K$ largest weights maximizes $\sum_j\pi_j x_j$ over $0\le x_j\le1$ with $\sum_jx_j\le K$. The vector $\alpha q$ is feasible, and its objective is $\alpha(1-\sum_j\pi_j(1-\pi_j)^T)$. The maximum of $t(1-t)^T$ on $[0,1]$ occurs at $1/(T+1)$. Finally $r\le2T/3$ and $(T/(T+1))^{T+1}<e^{-1}$.
+\end{proof}
+
+If $K\ge U$, the initial set carries more than 75.47\% of the total weight. When an update occurs, let $S'$ be the returned set. The protected part of $S\setminus B$ contains its $K-|B|-L$ largest votes. Its mean weight is at least the mean over $S\setminus B$ whenever that protected part is nonempty. Hence
+\[
+ \pi(S')\ge \pi(B)+\left(1-\frac{L}{K-|B|}\right)(\pi(S)-\pi(B)).
+\]
+For $L=K-|B|$ this reduces to the weight of the protected peers. The update need not preserve the initial weight guarantee.
+
+\subsection{Sensitivity to a new positive vote}
+
+The draw count depends on how many votes are positive. Assigning a negligible weight to a previously inactive feature can therefore affect other columns at the cutoff.
+
+\begin{proposition}[One newly active feature]\label{prop:jump}
+Fix $p,m$ and $r<p$. Give one zero-weight feature mass $\varepsilon>0$ and multiply the previous probabilities by $1-\varepsilon$. For all sufficiently small $\varepsilon$, the new width is either $K$ or $K+1$. Both outcomes occur as the initial support varies.
+\end{proposition}
+\begin{proof}
+Put $d=\lceil3(r+1)/2\rceil-T\in\{1,2\}$. With the sum over the original support,
+\begin{align*}
+ \lim_{\varepsilon\downarrow0}(U_\varepsilon-U)
+ &=\sum_j(1-\pi_j)^T[1-(1-\pi_j)^d]\\
+ &\le2\sum_j\pi_j(1-\pi_j)^T
+ \le\frac{2rT^T}{(T+1)^{T+1}}<\frac4{3e}<1.
+\end{align*}
+For $r>1$ the limit is positive. For $r=1$ the new expected count exceeds one because two distinct outcomes now have positive probability. Since $D_{2,\varepsilon}^{-1}=(1-\varepsilon)^2/D_2+\varepsilon^2<D_2^{-1}$ for sufficiently small $\varepsilon$, the concentration count increases continuously. Taking the minimum where required gives $0\le W_\varepsilon-W<1$ for sufficiently small $\varepsilon$. Rounding up proves the claim.
+\end{proof}
+
+For a concrete example, take $p=33$, $m=64$ and mutually orthogonal centered columns of equal norm. Let the response be proportional to $\sum_{j=1}^6z_j+a z_7$. At $a=0$ the six positive votes are equal, $T=9$ and $U=6[1-(5/6)^9]\approx4.84$. For nonzero $a$ tending to zero, $T=11$ and $U\to6[1-(5/6)^{11}]\approx5.19$. The retained width rises from five to six. The seventh column itself stays outside the selected set. Starting with five equal positive votes instead gives $U=5[1-(4/5)^8]$ and the perturbed limit $5[1-(4/5)^9]$, both between four and five. These examples concern a single change of support with fixed relative weights on the old support. Sampling new rows can change many weights at once.
+
+\subsection{What the residual update optimizes}
+
+\begin{proposition}[Criterion for a simultaneous exchange]\label{prop:exchange}
+Suppose the update is active. For any $J$ disjoint from $A$ with $|J|=L$, let $\gamma=D/(mL+\lambda)$. Then
+\[
+ Q(B)-Q(A\cup J)\ \ge\ \gamma\sum_{j\in J}v_j .
+\]
+Rule~\eqref{eq:swap} maximizes this lower bound less the charge $\gamma\eta_R |J\setminus S|$ over all such $J$.
+\end{proposition}
+\begin{proof}
+Keep the coefficients on $B$ fixed, set those on $A\setminus B$ to zero and assign a coefficient matrix $C$ to $J$. The improvement attainable by refitting all coefficients is at least
+\[
+ 2\langle Z_J^\top R,C\rangle_F-\|Z_J C\|_F^2-\lambda\|C\|_F^2
+ \ge 2\langle Z_J^\top R,C\rangle_F-(mL+\lambda)\|C\|_F^2 ,
+\]
+since $\|Z_J\|_F^2\le mL$. Substitution of $C=Z_J^\top R/(mL+\lambda)$ proves the inequality. As $|J\setminus S|=L-|J\cap S|$, the penalized expression differs from the sum of the scores in~\eqref{eq:swap} only by a positive scale and a constant.
+\end{proof}
+
+Every entering column $j$ must satisfy $v_j\ge v_i+\eta_R$ for every displaced column $i$. The reference fit in Proposition~\ref{prop:exchange} uses $B$ alone. It gives no guarantee that $Q(A\cup J)\le Q(S)$ or that test error will fall.
+
+\subsection{Computation and numerical conventions}
+\label{sec:numerical}
+For $p\le32$ the Gram matrix and conditional gains require $O(mp^2+cp^2)$ operations. For larger inputs write $h=8$. On a prepared dense input the sampled scan accumulates column moments, response products and products with the $h$ peers in $O(mp(h+1)+p(h+c))$ operations including initialization. Each sampled row contributes to one response channel for one-hot labels or a scalar target. The conditional gains cost $O(phc)$ and the occupancy sum costs $O(p)$. The update adds a Cholesky solve and products costing $O(h^3+h^2c+phc)$ in total. The selector stores $O(p(h+c))$ statistics in addition to the input and sampled rows. Sparse scans use stored entries and centering corrections, with extra work when a moment needs recomputation. The timings also include any required format conversion, label encoding and imputation.
+
+Let $\epsilon$ denote binary64 machine precision. We zero votes no larger than $(32m\epsilon)^2\max(1,\|Y\|_F^2)$ for $p>32$, using $m$ in place of the maximum for $p\le32$. We round a continuous width to a nearby integer before applying the ceiling if their relative difference is at most $64\epsilon$. On wider inputs we then round $s_j$ to 30 significant binary bits for ranking, which limits the effect of summation order on near ties. The vote mass bound in Proposition~\ref{prop:mass} concerns the exact ranking. For fixed $K$ and support, if rounding changes each positive vote by at most $0\le\delta<1$ in relative terms, the bound for the rounded initial ranking acquires a factor $((1-\delta)/(1+\delta))^2$. Indeed, a retained vote is at least $(1-\delta)/(1+\delta)$ times any omitted vote, and $w(at)\ge a^2w(t)$ for $0\le a\le1$ and $w(t)=t^2/(t+\eta)$. Pairing displaced and replacement columns gives the claim.
+
+The native partial selection stops after 32 partition steps. On failure during initialization, a separate partition returns $S$ without an update. A failure during the update leaves $S$ unchanged. Neither rounding nor the fallback ensures identical rankings on every machine.

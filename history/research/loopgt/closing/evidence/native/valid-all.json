@@ -1,0 +1,6 @@
+{
+  "command": "verify domains/single_peer/fixtures/valid/paper_counts.json domains/single_peer/fixtures/valid/v16.json",
+  "exit_code": 0,
+  "stdout": "{\"path\": \"domains\\\\single_peer\\\\fixtures\\\\valid\\\\paper_counts.json\", \"valid\": true, \"reason\": \"All counts agree: {'cases': 405, 'reduced': 403, 'reduced_faster': 320, 'joint_sampled': 215, 'joint_exhaustive': 163, 'joint_F': 131, 'joint_random': 152, 'joint_sampled_and_random': 114, 'score_wins_over_random': 286, 'strict_score_time_wins_over_random': 9}\", \"domain\": \"single_peer\", \"certificate_type\": \"benchmark_counts\"}\n{\"path\": \"domains\\\\single_peer\\\\fixtures\\\\valid\\\\v16.json\", \"valid\": true, \"reason\": \"All V16 counts agree\", \"domain\": \"single_peer\", \"certificate_type\": \"panel_counts\"}\n",
+  "stderr": ""
+}

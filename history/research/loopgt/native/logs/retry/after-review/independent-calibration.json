@@ -1,0 +1,18 @@
+{
+  "invocation": "separate native calibration command after the final paper-controller decision",
+  "command": [
+    "python",
+    "-B",
+    "-m",
+    "loopgt",
+    "calibrate",
+    "single_peer",
+    "--deliver",
+    "none"
+  ],
+  "started_utc": "2026-12-05T10:22:56.678909+00:00",
+  "ended_utc": "2026-12-05T10:22:57.229193+00:00",
+  "exit_code": 2,
+  "stdout": "error: the work tree has uncommitted changes; commit or stash them, because the agents will commit\n",
+  "stderr": ""
+}

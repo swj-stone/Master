@@ -1,0 +1,141 @@
+{
+  "command": [
+    "python",
+    "-B",
+    "-m",
+    "loopgt",
+    "auto-paper",
+    "single_peer",
+    "--source",
+    "notes/sources/single-peer-original.pdf",
+    "--until",
+    "calibrate",
+    "--deliver",
+    "commit",
+    "--max-rounds",
+    "<see each attempt>",
+    "--permission",
+    "auto"
+  ],
+  "requested_model": "Qwen3-4B-Q4_K_M",
+  "paper_state": "after-review/paper-state.json",
+  "attempts": [
+    {
+      "attempt": "stock-16k",
+      "configured_local_endpoint": "http://127.0.0.1:18090/v1",
+      "maximum_rounds": 3,
+      "native_controller_exit": 1,
+      "runs": [
+        {
+          "run_id": "20261205T093818Z-setup_reviewer-codex-0a8b",
+          "role": "setup_reviewer",
+          "status": "failed",
+          "exit_code": 1,
+          "backend": "codex",
+          "base_commit": "566f8461f3379d172354ae271315763bbd52702d",
+          "started_utc": "2026-12-05T09:38:18+00:00",
+          "finished_utc": "2026-12-05T09:39:49+00:00",
+          "observation": "HTTP 502 after retries, with no completed shell action."
+        }
+      ]
+    },
+    {
+      "attempt": "stock-16k-no-proxy",
+      "configured_local_endpoint": "http://127.0.0.1:18091/v1 (loopback diagnostic forwarded unchanged to 18090)",
+      "maximum_rounds": 3,
+      "native_controller_exit": 1,
+      "runs": [
+        {
+          "run_id": "20261205T094032Z-setup_reviewer-codex-33a2",
+          "role": "setup_reviewer",
+          "status": "failed",
+          "exit_code": 1,
+          "backend": "codex",
+          "base_commit": "566f8461f3379d172354ae271315763bbd52702d",
+          "started_utc": "2026-12-05T09:40:32+00:00",
+          "finished_utc": "2026-12-05T09:40:58+00:00",
+          "observation": "A shell action read the native prompt. The local model rejected the next 16445-token request at its 16384-token slot limit."
+        }
+      ]
+    },
+    {
+      "attempt": "stock-65k",
+      "configured_local_endpoint": "http://127.0.0.1:18092/v1",
+      "maximum_rounds": 3,
+      "native_controller_exit": 1,
+      "runs": [
+        {
+          "run_id": "20261205T094312Z-setup_reviewer-codex-46e8",
+          "role": "setup_reviewer",
+          "status": "completed",
+          "exit_code": 0,
+          "backend": "codex",
+          "base_commit": "566f8461f3379d172354ae271315763bbd52702d",
+          "started_utc": "2026-12-05T09:43:12+00:00",
+          "finished_utc": "2026-12-05T09:44:28+00:00",
+          "observation": "The model returned shell syntax as prose and wrote no review."
+        },
+        {
+          "run_id": "20261205T094430Z-modeler-codex-3313",
+          "role": "modeler",
+          "status": "completed",
+          "exit_code": 0,
+          "backend": "codex",
+          "base_commit": "566f8461f3379d172354ae271315763bbd52702d",
+          "started_utc": "2026-12-05T09:44:30+00:00",
+          "finished_utc": "2026-12-05T09:46:00+00:00",
+          "observation": "The model described proposed steps as prose and completed without executing a command."
+        },
+        {
+          "run_id": "20261205T094600Z-setup_reviewer-codex-8032",
+          "role": "setup_reviewer",
+          "status": "failed",
+          "exit_code": 4294967295,
+          "backend": "codex",
+          "base_commit": "566f8461f3379d172354ae271315763bbd52702d",
+          "started_utc": "2026-12-05T09:46:00+00:00",
+          "finished_utc": "2026-12-05T09:52:37+00:00",
+          "observation": "The model ran commands to read the native prompt and print the PDF as binary. The operator stopped just this child after it continued generating without reading usable source text; the native controller recorded a failed role."
+        }
+      ]
+    },
+    {
+      "attempt": "source-first-pdf",
+      "configured_local_endpoint": "http://127.0.0.1:18092/v1",
+      "maximum_rounds": 1,
+      "native_controller_exit": 1,
+      "runs": [
+        {
+          "run_id": "20261205T095459Z-setup_reviewer-qwen-source-review-b370",
+          "role": "setup_reviewer",
+          "status": "failed",
+          "exit_code": 1,
+          "backend": "qwen-source-review",
+          "base_commit": "cf835bd708ab99863d2ce3ddd319ca4054b356a6",
+          "started_utc": "2026-12-05T09:54:59+00:00",
+          "finished_utc": "2026-12-05T10:04:41+00:00",
+          "observation": "The model wrote a mandatory change but ended its report with VERDICT: APPROVE. The role adapter rejected the inconsistent report before installation."
+        }
+      ]
+    },
+    {
+      "attempt": "source-first-pdf-with-archived-tex",
+      "configured_local_endpoint": "http://127.0.0.1:18092/v1",
+      "maximum_rounds": 1,
+      "native_controller_exit": 1,
+      "runs": [
+        {
+          "run_id": "20261205T100522Z-setup_reviewer-qwen-source-review-3a7b",
+          "role": "setup_reviewer",
+          "status": "failed",
+          "exit_code": 1,
+          "backend": "qwen-source-review",
+          "base_commit": "cf835bd708ab99863d2ce3ddd319ca4054b356a6",
+          "started_utc": "2026-12-05T10:05:22+00:00",
+          "finished_utc": "2026-12-05T10:19:37+00:00",
+          "observation": "The model wrote a Markdown REVISE heading followed by commentary. It omitted the exact required final verdict line. The role adapter rejected the report before installation."
+        }
+      ]
+    }
+  ]
+}

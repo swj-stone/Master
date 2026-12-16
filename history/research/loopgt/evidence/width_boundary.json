@@ -1,0 +1,58 @@
+{
+  "python": "3.13.9",
+  "numpy": "2.4.6",
+  "platform": [
+    "Windows",
+    "AMD64"
+  ],
+  "input": {
+    "n": 4,
+    "p": 33,
+    "seed": 4,
+    "response": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ],
+    "first_three_columns_each": [
+      -1.0,
+      1.0,
+      -1.0,
+      1.0
+    ],
+    "remaining_columns": "zero"
+  },
+  "zero_based_peers": [
+    21,
+    7,
+    26,
+    8,
+    28,
+    25,
+    32,
+    5
+  ],
+  "exact_positive_scores": "8/9",
+  "exact_adjusted_positive_weights": "4/9",
+  "exact_effective_width_before_and_after": 3,
+  "binary64_positive_score": 0.8888888888888888,
+  "binary64_null_reference": 0.8888888888888891,
+  "binary64_raw_before_ceiling": 3.0,
+  "binary64_adjusted_before_ceiling": 3.0000000000000004,
+  "unadjusted_k": 3,
+  "deployed_k": 4,
+  "deployed_indices_zero_based": [
+    0,
+    1,
+    2,
+    3
+  ],
+  "archived_benchmark_at_fixed_ranking": {
+    "wider_configurations": 331,
+    "smaller": 315,
+    "equal": 16,
+    "larger": 0,
+    "csv_sha256": "a203d5aad1bcac57e8ccc2af6630b4b6c50a759f87485b226da2609421e6014a"
+  }
+}

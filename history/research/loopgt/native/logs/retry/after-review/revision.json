@@ -1,0 +1,15 @@
+{
+  "time_utc": "2026-12-05T10:20:16.481721+00:00",
+  "branch": "seal/single-peer-setup-1205-0922",
+  "commit": "cf835bd708ab99863d2ce3ddd319ca4054b356a6",
+  "auto_paper_calibration_artifact_before_independent_check": false,
+  "source_sha256": "c183b6414a7d4d7de3c68f5a46ff4fba982457b0c449f2e216f455f7242cee11",
+  "source_schema_inputs": {
+    "lean/LoopGT/Domains/SinglePeer/Proofs.lean": "a577dd2568fe497ca8672312e51797a40b1ee57484433714d4070c905538c8c7",
+    "domains/single_peer/checkers.py": "0eacb013feb010ec28219a8e1d28d950246c9cf0e36de7f94c3506c944e32b95",
+    "domains/single_peer/setup_review.md": "ca77aaed690960824414ade3badc477074259ae27f94c171430ecb0a34ead1d9",
+    "notes/sources/benchmark.csv": "7e7592a31b21352f2ac6ddb26fa6d31b8e1b2774410b9ade10568a076481393f",
+    "domains/single_peer/fixtures/forged/missing_count.json": "f8818d7b4c3aafc3607816c71a7ed17cbfb059190918e8a8c30f65131804712d",
+    "domains/single_peer/fixtures/forged/noninteger_count.json": "48c148af8e66a14720c7822a3945d17d011e04ad4f782d08b3a29ff254d05e6a"
+  }
+}

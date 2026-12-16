@@ -1,0 +1,2 @@
+L5 draft. The four-row design gives zero conditional compressed tail gain. Raw OLS loses 81/130 of response energy on deletion. Exact fractions reproduce the gap with 384 rows per block for a fixed partition, without establishing an upstream V15 proposal or contradicting either Lean statement.
+runs/20261215T182508Z-explorer-local-explorer-5839/conjectures.md

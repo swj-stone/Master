@@ -1,0 +1,11 @@
+{
+  "command": [
+    "python",
+    "-m",
+    "loopgt",
+    "status"
+  ],
+  "exit_code": 0,
+  "stdout": "| Result | Domain | Class | Status | Grade | Review level | Trust | Claim |\n|---|---|---|---|---|---|---|---|\n| [symmetric_max_cost_exact](symmetric_max_cost_exact/summary.md) | affine_congestion | bound | verified | INCREMENTAL | agent | L1 | For symmetric congestion games with affine latencies and N players, the pure price of anarchy of the maximum social cost is exactly (5N+1)/(2N+2) for every N >= 3, 5/3 for N = 2 and 1 for N = 1; the upper bound improves 5/2 of Christodoulou and Koutsoupias (STOC 2005), Theorem 7. |\n| [benchmark_counts](benchmark_counts/summary.md) | single_peer | property | evidence | - | draft | L5 | Using the original paired timings, 215 configurations met the joint criterion for sampled Single-peer and 152 met it for width-matched random selection. A direct same-width advantage on both score and time occurred in nine configurations. |\n| [width_shrinkage](width_shrinkage/summary.md) | single_peer | bound | candidate | - | draft | L1 | At a fixed nonnegative score vector, the permutation-scale transformation cannot increase effective width in exact real arithmetic under the assumptions in the formal statement. |\n\n3 result(s), ledger OK\n",
+  "stderr": ""
+}

@@ -1,0 +1,67 @@
+% !TeX program = xelatex
+\documentclass[11pt,a4paper]{article}
+\usepackage[left=25mm,right=25mm,top=22mm,bottom=23mm]{geometry}
+\usepackage{fontspec}
+\setmainfont{Latin Modern Roman}
+\usepackage{amsmath,amssymb,amsthm,booktabs,array,tabularx,microtype}
+\usepackage{graphicx,placeins,xcolor}
+\definecolor{link}{HTML}{135F61}
+\usepackage[colorlinks,allcolors=link]{hyperref}
+\hypersetup{pdftitle={Choosing the number of features from single-peer ridge gains},pdfauthor={}}
+\newtheorem{proposition}{Proposition}
+\makeatletter
+\newcommand{\rowsfile}[1]{\@@input tables/#1.tex }
+\makeatother
+\newcommand{\fignote}[1]{\par\smallskip\begin{minipage}{\linewidth}\footnotesize #1\end{minipage}}
+\setlength{\abovecaptionskip}{6pt}
+\setlength{\belowcaptionskip}{4pt}
+\setlength{\textfloatsep}{13pt plus 3pt minus 2pt}
+\setlength{\intextsep}{12pt plus 3pt minus 2pt}
+\setlength{\floatsep}{12pt plus 3pt minus 2pt}
+\setlength{\emergencystretch}{1em}
+\renewcommand{\topfraction}{0.9}
+\renewcommand{\bottomfraction}{0.8}
+\renewcommand{\textfraction}{0.08}
+\renewcommand{\floatpagefraction}{0.78}
+\raggedbottom
+\clubpenalty=10000
+\widowpenalty=10000
+\brokenpenalty=10000
+\begin{document}
+\begin{center}
+{\LARGE\bfseries Choosing the number of features\\[3pt]from single-peer ridge gains\par}
+\end{center}
+\begin{abstract}
+\input{abstract}
+\end{abstract}
+
+\section{Introduction}
+
+Suppose one of 100 features receives 20\% of the total weight and the other 99 share the rest equally. The inverse sum of squared normalized weights suggests keeping 22 features after rounding. The expected number of distinct features in 150 independent draws from those weights suggests keeping 71. The first count responds strongly to the largest weight. The second also reflects how many small weights share the remaining mass.
+
+We study this choice for ridge predictors fitted once and used to predict one test batch. Selection time enters the comparison with fitting on all columns. A validation search over subset sizes can require several fits. We instead calculate the width, denoted by $K$, from training-sample gains and reuse the same cross-products to reconsider a subset of the selected columns.
+
+\paragraph{Ranking and redundancy.}
+Feature selection can reduce the cost of prediction and change its accuracy~\cite{guyon}. The fast correlation-based filter of Yu and Liu~\cite{yu} screens for relevance and removes redundant features. The minimum-redundancy maximum-relevance criterion of Peng et al.~\cite{peng} uses mutual information to weigh both considerations. For ridge prediction we can measure a feature's contribution directly in units of the fitting objective. Conditional screening evaluates a candidate in the presence of a conditioning set~\cite{barut}. Here a \emph{peer} is one such conditioning feature. For wide inputs we average over a common sample of eight peers, excluding the candidate itself. A second calculation limits the resulting vote to the feature's marginal gain. This restriction can penalize redundancy, but it can also suppress a feature that is useful only in combination.
+
+\paragraph{Computing the width.}
+Efficient greedy selection for regularized least squares reuses matrix updates as a fit grows~\cite{pahikkala,rlscore}. We use the familiar two-column update to obtain the votes. Our focus is the subsequent conversion of those votes to a width. The rule combines an expected distinct count with a limit on expansion when the centered sample cannot have full column rank. We derive an attainable bound on the retained fraction and show how one newly positive vote can change the integer width.
+
+\paragraph{Evaluation.}
+Two marginal controls separate the practical questions. At fixed $K$, which ranking selects the more predictive columns? When neither method receives $K$, how often does the whole procedure save time and preserve accuracy? We report the 426 development configurations separately from 24 cases evaluated after fixing the method.
+
+\clearpage
+\input{method}
+\input{properties}
+\input{experiments}
+\input{results}
+\input{conclusion}
+\clearpage
+\section*{Reproducibility}
+The supplementary files identify each result by collection, configuration and method. The case records in \texttt{results.csv} include input and output hashes. The file \texttt{timings.csv.gz} contains the 16,200 timed calls for the six reported methods. The script \texttt{verify.py} checks the counts and timing summaries. Replaying the selection and prediction steps from the original inputs reproduced all 2,700 scores and prediction hashes. We report the original timings throughout.
+
+Row sampling uses SplitMix64 with rejection sampling. For the common peer panel, NumPy's default generator receives the configuration seed followed by 963221. For each simulation the seed sequence contains 2026111807, a shape index (0 for 64 columns, 1 for 256), a replication index from 1 to 8, a diffuse-signal indicator and a classification indicator. The selection seed is 64063 plus the replication index. The script \texttt{simulations.py} reconstructs all 64 simulated configurations, checks their input hashes and evaluates~\eqref{eq:oracle}.
+
+The replication package includes the selector and a script to refit all six methods on the simulations and three Iris splits. The other configurations require the original data archives. We verified the inequalities and sharpness in Proposition~\ref{prop:width} with Lean~4.36.0 and Mathlib. The proof starts from normalized nonnegative weights and assumes exact arithmetic.
+\input{references}
+\end{document}

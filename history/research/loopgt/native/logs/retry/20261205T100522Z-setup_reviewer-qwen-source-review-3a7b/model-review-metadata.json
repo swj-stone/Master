@@ -1,0 +1,23 @@
+{
+  "phase": "model-review",
+  "started_utc": "2026-12-05T10:13:01.006076+00:00",
+  "model_requested": "Qwen3-4B-Q4_K_M",
+  "endpoint": "http://127.0.0.1:18092/v1/responses",
+  "request_sha256": "6f6ffc3b5511c5f7093f69dda13aa25a725f0b5dcfa660f3e4a996afce982b02",
+  "input_characters": 97293,
+  "max_output_tokens": 4200,
+  "http_status": 200,
+  "ended_utc": "2026-12-05T10:19:37.702188+00:00",
+  "status": "completed",
+  "response_id": "resp_stPSZtjJFgeeh5JFJUAgqpsh0uGgaQVA",
+  "model_returned": "Qwen3-4B-Q4_K_M",
+  "usage": {
+    "input_tokens": 24604,
+    "output_tokens": 1108,
+    "total_tokens": 25712,
+    "input_tokens_details": {
+      "cached_tokens": 14579
+    }
+  },
+  "incomplete_details": null
+}

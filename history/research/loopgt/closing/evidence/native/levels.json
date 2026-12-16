@@ -1,0 +1,7 @@
+{
+  "command": "levels",
+  "exit_code": 0,
+  "stdout": "single_peer\tdraft\nsingle_peer:middle_window\tdraft\nsingle_peer:tail_energy\tdraft\nsingle_peer:width_shrinkage\tdraft\n",
+  "stderr": "",
+  "excerpt": "Only Single-peer lines shown"
+}
