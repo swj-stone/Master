@@ -37,7 +37,6 @@ dist/
 # Scratch outputs and local history
 tmp/
 /_old/
-/paper-v2/
 /packages/
 
 # Keep the manuscript, figures, bibliography, templates and final PDFs.

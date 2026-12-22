@@ -1,24 +1,37 @@
 # Min-Marginal Power Indices for Multi-Objective Feature Selection
 
-[论文及附录](paper/main.pdf) · [LaTeX 主文件](paper/main.tex) · [实验入口](v2/run_v2.py)
+[论文及附录](paper/main.pdf) · [LaTeX 源码](paper/main.tex) · [实验指南](experiment/README.md) · [依赖清单](requirements.txt)
 
-## 定稿
+## 项目结构
 
-当前分支为 `icomp/2026`。论文及附录位于 `paper/`，实验代码位于 `v2/`。本仓库的编译入口为 `paper/main.tex`。
+| 路径 | 作用 |
+| --- | --- |
+| [experiment/](experiment/) | 实验入口、算法、数据处理、基线、仿真和测试 |
+| [configs/](configs/) | 六个原始数据集的路径、目标列和 SHA-256 校验值 |
+| [paper/](paper/) | 论文定稿、图表、参考文献和排版文件 |
+| `data/` | 本地原始数据，不提交到 Git |
+| `result/` | 本地评分表、决策记录、模拟结果及复算图表，不提交到 Git |
 
-## 实验与复核
+## 运行
 
-`code/` 存放算法依赖和对应测试，`configs/` 提供数据配置。原始数据、实验输出和运行日志均在本地保存。新检出后，按 `configs/` 和 [数据加载脚本](v2/protocol.py) 的路径准备 `data/raw/` 和 `data/statsmodels/`，然后在 Icomp 目录使用上级共享环境。
+在仓库根目录使用 Python 3.11 或更新版本。已有上级共享环境时，可直接使用其中的 Python。
 
-```powershell
-$py = (Resolve-Path ..\venv\Scripts\python.exe).Path
-& $py -B v2/run_v2.py check
-& $py -B -m pytest -q
-& $py -B v2/run_v2.py smoke --workers 1
+```bash
+python -m pip install -r requirements.txt
+python -m experiment --help
+python -m experiment smoke --workers 2
+python -m pytest -q
 ```
 
-实验输出位于本地 `v2/outputs/`。复算配额表和参照表还需在 `v2/outputs/extended/` 下提供 `quota_panels.csv`、`cross_reference_panels.csv` 和 `simA_reference_summary.csv`。论文包已提供上述表格及外部基线表。完整复算需要安装 [v2 依赖](v2/requirements-v2.txt) 和 `loguru`，其中 `shapG` 与 `loguru` 不在基础环境检查范围内。
+冒烟测试采用 scikit-learn 内置数据，结果写入 `result/smoke/`。完整实验另需六个原始 CSV 和四个 statsmodels 数据集，具体路径见[实验指南](experiment/README.md)。
 
-原版脚本 `paper-assets` 将图表生成到 `paper-v2/paper/`。先运行该步骤可为 `external` 准备输出目录。请在副本中使用 `sync-assets`，该命令会向 `paper/` 写入文件。
+```bash
+python -m experiment check
+python -m experiment all --workers 8
+```
 
-编译论文只需 `paper/` 目录内的文件和 LaTeX 环境，无需下载实验数据。
+`python -m experiment package` 将已有正式结果打包到 `result/experiment_results.zip`，排除冒烟测试。复算图表写入 `result/paper_assets/`，不会改动 `paper/` 内的定稿。
+
+## 论文编译
+
+在 `paper/` 目录运行 `latexmk -pdf main.tex`。正文和附录使用同一个入口，编译所需的表格和插图已随论文提供。
