@@ -1,0 +1,166 @@
+% LoopGT preprint style, for pdfLaTeX and the article class.
+%
+% The layout follows the open-access template of Google Research (google.cls,
+% CC BY-SA 4.0): Charter with matching math, a left-aligned title, a bold
+% abstract, grey rules under the header and over the footer. The code here is
+% written anew and carries no logo or notice of theirs.
+%
+% Load it right after \documentclass[11pt]{article} and amsmath, before
+% hyperref. Do not load amssymb: newtxmath has its symbols.
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{loopgt}[2026/12/13 LoopGT preprint style]
+
+% ---------------------------------------------------------------- fonts
+\RequirePackage[T1]{fontenc}
+\RequirePackage{XCharter}
+\RequirePackage[xcharter,bigdelims,vvarbb]{newtxmath}
+\RequirePackage[scaled=1.1]{zlmtt}
+% Figures drawn in TikZ use the sans family.
+\RequirePackage[scaled=0.94]{sourcesanspro}
+
+% ---------------------------------------------------------------- colours
+\RequirePackage{xcolor}
+\definecolor{lgtlink}{RGB}{0,51,204}
+\definecolor{lgtrule}{gray}{0.55}
+
+% ---------------------------------------------------------------- page
+\RequirePackage[a4paper,left=2.2cm,right=2.2cm,top=3cm,bottom=3cm,
+  headheight=30pt,headsep=18pt,footskip=34pt]{geometry}
+
+% Keep \scriptsize and \tiny at 7 and 6 points: the figure is drawn in them.
+\renewcommand{\scriptsize}{\@setfontsize\scriptsize\@viipt{8.5}}
+\renewcommand{\tiny}{\@setfontsize\tiny\@vipt\@viipt}
+
+\setlength{\parskip}{0.5\baselineskip}
+\widowpenalty=10000
+\clubpenalty=10000
+\emergencystretch=1.5em
+\raggedbottom
+
+\renewcommand{\topfraction}{0.85}
+\renewcommand{\bottomfraction}{0.4}
+\renewcommand{\textfraction}{0.1}
+\renewcommand{\floatpagefraction}{0.7}
+% A page of floats starts at the top, not in the middle.
+\setlength{\@fptop}{0\p@}
+\setlength{\@fpsep}{14\p@ \@plus 2fil}
+\setlength{\@fpbot}{0\p@ \@plus 1fil}
+
+\newcommand{\lgt@small}{\normalfont\fontsize{8}{10}\selectfont}
+
+% ---------------------------------------------------------------- headings
+\RequirePackage{titlesec}
+\titleformat{\section}{\normalfont\bfseries\fontsize{13}{15}\selectfont}
+  {\thesection.}{0.5em}{}
+\titleformat{\subsection}{\normalfont\bfseries}{\thesubsection.}{0.5em}{}
+\titleformat{\subsubsection}{\normalfont\bfseries\itshape}
+  {\thesubsubsection.}{0.5em}{}
+\titleformat{\paragraph}[runin]{\normalfont\bfseries}{}{0pt}{}
+\titlespacing*{\section}{0pt}{3ex \@plus 4\p@ \@minus 3\p@}{5\p@}
+\titlespacing*{\subsection}{0pt}{2.5ex \@plus 3\p@ \@minus 2\p@}{2\p@}
+\titlespacing*{\subsubsection}{0pt}{2ex \@plus 2.5\p@ \@minus 1.5\p@}{2\p@}
+\titlespacing*{\paragraph}{0pt}{1ex \@plus 2\p@ \@minus 1\p@}{1em}
+
+% ---------------------------------------------------------------- captions
+\RequirePackage{caption}
+\DeclareCaptionLabelSeparator{lgtpipe}{\enspace$\vert$\enspace}
+\captionsetup{labelfont={},labelsep=lgtpipe,singlelinecheck=off,skip=8pt}
+\captionsetup[table]{position=top}
+
+% ---------------------------------------------------------------- lists
+\RequirePackage{enumitem}
+\setlist[itemize]{noitemsep}
+\setlist[enumerate]{noitemsep}
+
+% ---------------------------------------------------------------- front matter
+% \siteurl{...} goes in the first header, \correspondingauthor{...} in the
+% first footer, \headerlogo{...} at the top left of the first page. Give
+% \headerlogo the whole command that draws the picture: arXiv finds the
+% files of a submission by the names it reads in the source, and would
+% delete a picture named only through a macro.
+% Empty by default; \let, so that \ifx finds them equal to \@empty.
+\let\lgt@siteurl\@empty
+\let\lgt@corresponding\@empty
+\let\lgt@logo\@empty
+\newcommand{\siteurl}[1]{\renewcommand{\lgt@siteurl}{#1}}
+\newcommand{\correspondingauthor}[1]{\renewcommand{\lgt@corresponding}{#1}}
+\newcommand{\headerlogo}[1]{\renewcommand{\lgt@logo}{#1}}
+\newcommand{\authorfont}{\normalfont\bfseries\fontsize{9}{13}\selectfont}
+\newcommand{\affilfont}{\normalfont\fontsize{8}{10}\selectfont}
+\newcommand{\shorttitle}{\@title}
+% The title is set this wide; narrow it to choose where a long title breaks.
+\newcommand{\lgt@titlewidth}{\dimexpr\textwidth-24\p@\relax}
+\newcommand{\settitlewidth}[1]{\renewcommand{\lgt@titlewidth}{#1}}
+
+% ---------------------------------------------------------------- header
+\RequirePackage{fancyhdr}
+\RequirePackage{graphicx}
+\renewcommand{\headrulewidth}{0.8\p@}
+\renewcommand{\footrulewidth}{0.8\p@}
+\let\lgt@headrule\headrule
+\let\lgt@footrule\footrule
+\renewcommand{\headrule}{{\color{lgtrule}\lgt@headrule}}
+\renewcommand{\footrule}{{\color{lgtrule}\lgt@footrule}}
+
+\fancypagestyle{lgt}{%
+  \fancyhf{}%
+  \fancyhead[C]{\lgt@small\shorttitle}%
+  \fancyfoot[R]{\lgt@small\thepage}}
+\fancypagestyle{lgtfirst}{%
+  \fancyhf{}%
+  \fancyhead[L]{\ifx\lgt@logo\@empty\else
+    \raisebox{-1\p@}{\lgt@logo}\fi}%
+  \fancyhead[R]{\lgt@small\itshape
+    \ifx\lgt@siteurl\@empty\else
+      \href{\lgt@siteurl}{\color{lgtlink}\lgt@siteurl}\\\fi
+    \@date}%
+  \fancyfoot[L]{\lgt@small\itshape
+    \ifx\lgt@corresponding\@empty\else
+      Corresponding author: \lgt@corresponding\fi}%
+  \fancyfoot[R]{\lgt@small\thepage}}
+\pagestyle{lgt}
+
+% ---------------------------------------------------------------- title
+\renewcommand{\maketitle}{%
+  \par
+  \begingroup
+    \renewcommand{\thefootnote}{\fnsymbol{footnote}}%
+    \thispagestyle{lgtfirst}%
+    \@maketitle
+    \@thanks
+  \endgroup
+  \setcounter{footnote}{0}%
+  \global\let\maketitle\relax
+  \global\let\thanks\relax}
+
+\renewcommand{\@maketitle}{%
+  \begingroup
+    \raggedright
+    \parskip\z@
+    \leavevmode\vspace*{-\baselineskip}\par
+    {\rightskip\dimexpr\textwidth-\lgt@titlewidth\relax \@plus 1fil
+     \normalfont\bfseries\fontsize{21}{25}\selectfont\@title\par}%
+    \vskip 12\p@
+    {\@author\par}%
+    \vskip 20\p@
+  \endgroup}
+
+% ---------------------------------------------------------------- abstract
+\renewenvironment{abstract}{%
+  \par\noindent
+  \begingroup
+  \bfseries\fontsize{10}{12}\linespread{1.2}\selectfont
+  \ignorespaces}
+  {\par\endgroup}
+
+\def\keywords#1{%
+  \par\vskip 0.6em\noindent
+  {\itshape Keywords: {\def\and{\unskip, }#1}\par}%
+  \vskip 12\p@}
+
+% ---------------------------------------------------------------- links
+\AtBeginDocument{%
+  \@ifpackageloaded{hyperref}{%
+    \hypersetup{colorlinks=true,allcolors=lgtlink}}{}}
+
+\endinput

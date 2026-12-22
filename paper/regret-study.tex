@@ -66,6 +66,7 @@ Rule & $C_i(R_v)\downarrow$ & $C_i(L)\downarrow$ & $C_i(R_v)\downarrow$ & $C_i(L
 \end{tabular*}
 \end{table}
 
+\clearpage
 On attainable performance $C_i(R_v)$, All reduced mean nomination cost relative to Initial by 39\% on Linear, 61\% on CART and 20\% on LightGBM. Resolving ties within $I$ (Restricted) captured nearly all of this reduction on Linear and LightGBM, while searching outside $I$ further lowered CART cost from $2.94$ to $2.34$. Under locked deployment menus $C_i(L)$, All reduced mean cost relative to Initial by 6\% on Linear, 9\% on CART and 7\% on LightGBM ($9.27$ to $8.62$, paired 95\% interval $[-1.35,-0.04]$; Figure~\ref{fig:cohort}b). On CART, All also improved on Center by $-1.22$ ($[-2.51,-0.29]$), while paired intervals against Mean included zero in each family. Lower-cost greedy elimination (SBE) and single-model attributions without subset retraining, namely grouped PFI \citep{breiman2001random} and post-hoc ShapG \citep{zhao2025shapg,zhao2025complete} ($1$ to $16$ fits per panel), incurred higher nomination costs across all three families because single-step drops and fixed-model attributions miss how surviving groups compensate after refitting (Table~\ref{tab:external}; full rules and $r=3$ results in Appendix~\ref{app:extended}).
 
 \subsection{Substitutes and nonlinear responses}
@@ -80,6 +81,7 @@ To vary substitute quality while holding the response mechanism fixed, we paired
 
 At $\rho=0.95$, breaking ties within $I$ reduced mean cost from $62.38$ to $54.89$, and searching outside $I$ reduced it further to $50.59$ (Figure~\ref{fig:sweep}a). Under a nonlinear threshold-and-interaction response at $\rho=0.90$, the full linear fit scored $2.49$ units below the intercept and showed negligible nomination differences, whereas CART and LightGBM gained $69.44$ and $214.37$ units over the intercept and All cut nomination cost relative to Initial by 34\% and 29\%, respectively (Figure~\ref{fig:sweep}b), outperforming Mean by $1.20$ and $1.26$ units.
 
+\clearpage
 \section{Conclusion and Future Research}
 
 Joint deletion and advance nomination solve fundamentally different decision problems. Deleting a set of groups at once preserves a choice of predictors across size budgets, whereas naming one group before an external withdrawal commits the decision maker to a partner across every possible disruption. Conditioning min-marginal power indices on prior withdrawals captures this exposure directly, distinguishing correlated or nonlinear substitutes that optimal pairs, threshold profiles, coalitional averages, greedy wrappers, and single-model attributions treat as interchangeable. Over two-cohort mixtures, the upper-envelope scan evaluates worst-case regret and conditional indices exactly while producing a budget-specific deployment menu, and the loss decomposition shows that once substitute disruption is controlled, surviving-model selection accounts for most remaining deployment risk.

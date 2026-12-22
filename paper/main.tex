@@ -1,13 +1,33 @@
-\documentclass{article}
-\usepackage{icomp2026_conference,times}
-\icompfinalcopy
-\usepackage[T1]{fontenc}
-\usepackage{amsmath,amssymb,booktabs,graphicx,microtype}
-\usepackage{amsthm}
+\pdfoutput=1
+\documentclass[11pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amsthm}
+\usepackage{loopgt}
+\usepackage{booktabs,microtype}
 \usepackage{algorithm,algpseudocode}
-\newtheorem{theorem}{Theorem}
-\usepackage[hidelinks]{hyperref}
+\usepackage[authoryear,round]{natbib}
+\setcitestyle{authoryear,round,citesep={;},aysep={,},yysep={;}}
 \usepackage{placeins}
+\usepackage{hyperref}
+\newtheorem{theorem}{Theorem}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt plus 1pt minus .5pt}
+\setlength{\intextsep}{11pt plus 2pt minus 2pt}
+\setlength{\textfloatsep}{14pt plus 2pt minus 2pt}
+\setlength{\floatsep}{12pt plus 2pt minus 2pt}
+\setlength{\aboverulesep}{.45ex}
+\setlength{\belowrulesep}{.6ex}
+\renewcommand{\arraystretch}{1.10}
+\captionsetup{font=small,labelfont=bf,skip=7pt}
+\captionsetup[algorithm]{labelfont=bf}
+\renewcommand{\shorttitle}{Min-Marginal Power Indices for Multi-Objective Feature Selection}
+\hypersetup{pdftitle={Min-Marginal Power Indices for Multi-Objective Feature Selection},
+  pdfauthor={Wenjie Shi \& Chi Zhao}}
+\renewcommand{\footnoterule}{}
+\siteurl{https://github.com/swj-stone/Master/tree/MinPI}
+\date{}
+
 \makeatletter
 \let\readrows\@@input
 \makeatother
@@ -21,18 +41,18 @@
 
 \title{Min-Marginal Power Indices for \\ Multi-Objective Feature Selection}
 
-\author{Wenjie Shi \& Chi Zhao\thanks{Corresponding author.} \\
-Saint Petersburg State University \\
-7/9 Universitetskaya nab., \\
-Saint Petersburg, 199034, Russia \\
-\texttt{st147487@student.spbu.ru}, \texttt{chi.zhao@spbu.ru}}
+\author{%
+  {\authorfont Wenjie Shi \& Chi Zhao\thanks{Corresponding author.}}\\[2pt]
+  {\affilfont Saint Petersburg State University}\\
+  {\affilfont 7/9 Universitetskaya nab., Saint Petersburg, 199034, Russia}\\
+  {\affilfont\href{mailto:st147487@student.spbu.ru}{\texttt{st147487@student.spbu.ru}},
+  \href{mailto:chi.zhao@spbu.ru}{\texttt{chi.zhao@spbu.ru}}}%
+}
 
 \begin{document}
 \maketitle
-\lhead{}
-\renewcommand{\headrulewidth}{0pt}
-\raggedbottom
 \begin{abstract}
+\noindent\textbf{\abstractname}\par\nobreak
 \input{abstract}
 \end{abstract}
 
@@ -48,13 +68,18 @@ We model feature deletions as restrictions on the surviving predictor class \cit
 
 \input{commitment}
 \input{solvers}
+\begingroup
+\setlength{\intextsep}{18pt plus 2pt minus 3pt}
+\renewcommand{\arraystretch}{1.20}
 \input{regret-study}
+\endgroup
 
 \FloatBarrier
 \input{declarations}
+\clearpage
 \begingroup
 \small
-\setlength{\bibsep}{2pt plus .5pt}
+\setlength{\bibsep}{3pt plus .5pt minus .5pt}
 \bibliographystyle{icomp2026_conference}
 \bibliography{icomp2026_conference,baselines,availability,regret}
 \endgroup
@@ -73,11 +98,19 @@ We model feature deletions as restrictions on the surviving predictor class \cit
 \renewcommand{\theequation}{A\arabic{equation}}
 \renewcommand{\thetable}{A\arabic{table}}
 
+\begingroup
+\fontsize{10.5}{13}\selectfont
+\setlength{\parskip}{3pt plus 1pt minus .5pt}
+\setlength{\abovedisplayskip}{6pt plus 1pt minus 1pt}
+\setlength{\belowdisplayskip}{6pt plus 1pt minus 1pt}
+\setlength{\abovedisplayshortskip}{2pt}
+\setlength{\belowdisplayshortskip}{4pt plus 1pt}
 \input{proofs}
 \input{bounds}
-\clearpage
+\FloatBarrier
 \input{design}
 \clearpage
+\endgroup
 \input{results-extra}
 \FloatBarrier
 \input{mechanisms}

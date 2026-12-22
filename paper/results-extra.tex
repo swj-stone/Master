@@ -1,7 +1,8 @@
 \section{Extended benchmark comparisons}\label{app:extended}
 
 \begin{table}[!htb]
-\centering\footnotesize
+\centering\small
+\renewcommand{\arraystretch}{1.22}
 \caption{Joint deletion across all eleven rules on the eleven benchmark tasks, in $10^{-3}$. Mean and median summarize locked losses $L$. W/T/L counts tasks where Segment has lower, tied or higher loss than the row rule. Fixed uses midpoint models $S_{Bj}(1/2)$ evaluated across $t\in[0,1]$, $R_v$ reselects surviving models on the test table, and Random uses size-matched random cohorts. The final column gives the paired 95\% bootstrap interval for Segment minus the row rule on $L$.}
 \label{tab:alljoint}
 \setlength{\tabcolsep}{2pt}
@@ -15,7 +16,8 @@ Rule & Mean & Median & W/T/L & Fixed & $R_v$ & Random & 95\% interval \\
 
 \clearpage
 \begin{table}[!htb]
-\centering\footnotesize
+\centering\small
+\renewcommand{\arraystretch}{1.22}
 \caption{Advance nomination across all nine strategies on the eleven benchmark tasks, in $10^{-3}$. W/T/L compares All to each row on $C_i(L)$, and the 95\% interval is for All minus the row rule. The deployment columns apply $C_i$ to the indicated matrix of pair losses.}
 \label{tab:allnom}
 \setlength{\tabcolsep}{2pt}
