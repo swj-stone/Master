@@ -38,9 +38,7 @@ dist/
 tmp/
 /_old/
 /paper-v2/
-/packages/*
-!/packages/MinPI-code-v2-final(1).zip
-!/packages/MinPI-paper-final(1).zip
+/packages/
 
 # Keep the manuscript, figures, bibliography, templates and final PDFs.
 /paper/*.aux

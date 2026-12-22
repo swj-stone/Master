@@ -1,10 +1,10 @@
 # Min-Marginal Power Indices for Multi-Objective Feature Selection
 
-[论文及附录](paper/main.pdf) · [LaTeX 主文件](paper/main.tex) · [实验入口](v2/run_v2.py) · [源文件压缩包](packages/)
+[论文及附录](paper/main.pdf) · [LaTeX 主文件](paper/main.tex) · [实验入口](v2/run_v2.py)
 
 ## 定稿
 
-当前分支为 `icomp/2026`。两个原始 ZIP 均保存在 `packages/`。论文包中的 35 个文件位于 `paper/`，代码包中的 14 个文件位于 `v2/`。附录已合并到正文。原包内的说明沿用了早期目录名，本仓库的编译入口为 `paper/main.tex`。
+当前分支为 `icomp/2026`。论文及附录位于 `paper/`，实验代码位于 `v2/`。本仓库的编译入口为 `paper/main.tex`。
 
 ## 实验与复核
 
