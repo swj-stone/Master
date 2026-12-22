@@ -1,0 +1,42 @@
+\section{What threshold profiles and averages determine}\label{app:ident}
+
+\subsection{Proof of Theorem 2}
+Take $n\ge4$ and one table $u$ with $u_N=1$. Then $R^*=0$ and $-P_i^{(0)}$ equals the maximum of $\Phi_C(u)$ over $C\in\mathcal D_r$ minus the maximum over deletions containing $i$. The threshold index $\mip_i(q)$ is the minimum binary insertion gain of $i$ over all sets excluding $i$. We use $w_j=1/n$ for $0\le j<n$, $w_n=0.1$, and $W=\sum_{j=1}^n w_j$. Write $h_i$ for the length of the set where $\mip_i(q)=-1$.
+\begin{proof}
+The intercept at size zero is common to all deletions, giving the bound $W$. For $r=n$ the unique deletion removes every group. For $r\le2$ and $h_i>0$, choose $S$ maximizing $u_S$ among sets with $i\notin S$ and $u_{S+i}<u_S$. All negative crossings for $i$ lie in $(0,u_S]$, so $u_S\ge h_i$. Since $u_N=1$, $|S|\le n-2$. Choose $b\notin S+i$. Deleting $i$ alone or deleting $\{i,b\}$ preserves this same $S$ at every size limit $j\ge n-2$. The loss there is at most $1-h_i$. Those limits have combined weight $2/n+0.1$, giving the upper bound $W-(2/n+0.1)h_i$.
+
+For sharpness choose distinct $a,b\ne i$, let $S=N\setminus\{i,b\}$, and vary $z$ from zero to one. Set
+\[
+ u_{\{i\}}=u_N=1,\qquad u_S=h_i,\qquad
+ u_{\{a\}}=u_{\{b\}}=u_{\{i,a\}}=u_{\{i,b\}}=z
+\]
+with all other scores zero. The unrestricted score is one at every positive size limit. A decrease for $i$ can occur precisely at $S$ for $q\le h_i$ and adding $i$ to $\{a\}$ gives a zero marginal. Every other group has index $-1$ throughout. Adding the group to $\{i\}$ gives a decrease except for $a,b$ when $q\le z$. In that case adding either to the other singleton gives the decrease.
+
+An optimal deletion can retain $\{i\}$ whenever $r<n$. If $i$ must go and $r\le2$, we can preserve both $\{a\}$ and $S$, attaining $z$ for $1\le j<n-2$ and $\max(z,h_i)$ thereafter. Thus the cost is $W(1-z)-(2/n+0.1)(h_i-z)_+$. For $3\le r<n$ the set $S$ no longer fits, and retaining $\{a\}$ gives cost $W(1-z)$. Both expressions vary continuously from the upper bound to zero.
+\end{proof}
+
+\subsection{Proof of Proposition 1}
+
+Fix $r=2$ and $0<\eta<1/2$. Write $ij$ for $\{i,j\}$. In the six-group construction the edge weights are
+\[
+\begin{array}{c|cccc}
+ ij&12,34,56&23,25,46&24,26,35&13,14,15,16,36,45\\ \hline
+ d_{ij}&0&1/2+\eta&1/2-\eta&1/2
+\end{array}\,.
+\]
+Every row sums to two. Row 1 has maximum $1/2$ and the others have maximum $1/2+\eta$.
+
+\paragraph{Constructing the arrays for any $n\ge6$.}
+Assign zero to the matching $\{2k-1,2k\}$ for even $n$ or the cycle $1,2,\ldots,n,1$ for odd $n$. Set all other weights to $1/2$. Alternate $+\eta$ and $-\eta$ along one closed trail.
+
+For even $n$ begin with $2,3,5,2,4$, append the odd labels from 7 to $n-1$ and the even labels from 6 to $n$, then return to 2. At $n=6$ this gives $2,3,5,2,4,6,2$ as above. The two cycles meet only at 2. Edges within each appended list join labels of the same parity and none of the joining edges is matched. For odd $n$, take the even labels from 2 to $n-1$, then the odd labels from 3 to $n$, then 2. Steps of two and the joins $(n-1,3)$ and $(n,2)$ all avoid the zero cycle.
+
+These trails have $n$ and $n-1$ distinct edges, respectively. Both lengths are even, so the two changes at each visit cancel, including at the start. Row sums stay equal since the zero edges form a regular graph. Every label except 1 meets a positive perturbation.
+
+\paragraph{What the summaries retain.}
+Set $u_S=0$ for $|S|<n-2$, $u_S=1-d_{N\setminus S}$ for $|S|=n-2$ and $u_S=1$ otherwise. Monotonicity and zero singleton scores give $\mip_i(q)=0$. Each vertex meets a zero edge, so the unrestricted and single-deletion curves jump from zero to one at size $n-2$. After deleting $ih$, the sole surviving set of size $n-2$ determines the last three scores. Hence $R_{ih}=A_n d_{ih}$ with $A_n=2/n+0.1$. The zero edges are exactly the optimal pairs, and $m_i=R^*=0$. Writing $s$ for the common row sum of $d$, each mean conditional cost is $A_ns/(n-1)$.
+
+The sum of all edge weights is $T=ns/2$. For a fixed $i$, two sizes of $S$ can give a nonzero gain $u_{S+i}-u_S$. At size $n-3$ the complements of $S+i$ are precisely the edges avoiding $i$, giving total gain $\binom{n-1}{2}-(T-s)$. At size $n-2$ the complements of $S$ are the incident edges, giving total gain $s$. Thus every size-specific mean agrees across groups. For $n=6$ the sums are 6 and 2, so the Banzhaf value is $8/32=1/4$ and the Shapley value is $(6/10+2/5)/6=1/6$ on the score table.
+
+\paragraph{Cost of observing only the summaries.}
+Permuting matched pairs and their members, or rotating the cycle, sends vertex 1 to any label $b$ while preserving the zero edges. Take one table per label. The unique best nominee $b$ has cost $A_n/2$, while all other nominees cost $A_n(1/2+\eta)$. A rule using the common summaries assigns the same probabilities $p_i$ on every table, so its excess in expectation on table $b$ is $A_n\eta(1-p_b)$. Since $\min_b p_b\le1/n$ and uniform choice attains equality, the exact minimax value on these $n$ tables is $(1-1/n)A_n\eta$. For six groups this is $13\eta/36$, giving $13/144$ at $\eta=1/4$ and $13/288$ at $\eta=1/8$. For fixed $\eta$ the limit $0.1\eta$ depends on the final weight $w_n=0.1$. We checked all 48 matching-preserving permutations at $n=6$ for $\eta\in\{1/16,1/8,1/4,1/3,49/100\}$ using rational arithmetic.

@@ -1,0 +1,40 @@
+\section{Tasks, fitted models and decision rules}\label{app:protocol}
+
+\paragraph{Benchmark construction.}
+To ensure stable per-cohort evaluation and nontrivial predictive signal across five-fold two-cohort splits, we admitted tasks with at least $350$ observations and a mean equal-share validation full-fit gain over the intercept of at least $0.02$ in at least one predictor family. Applying this pre-specified rule to the fourteen candidate tables admitted the eleven benchmark tasks in Table~\ref{tab:data} (and excluded Wine with $178$ rows, STAR98 with $303$ rows and RAND HIE with validation full-fit gain at most $0.016$; checking test gains admitted the identical eleven tasks). For Fraud we retained all $492$ positive cases and sampled $1{,}968$ negatives without replacement using seed 731 before forming folds. The ANES96 target is the vote, Fair uses the indicator that the affairs variable is positive, and Abalone predicts the ring count. Identical predictor vectors were kept in the same fold. With fold $f$ held out for testing, folds $f+1,f+2$ supplied validation and $f+3,f+4$ supplied fitting data, modulo five.
+
+\begin{table}[!htb]
+\centering\footnotesize
+\caption{Benchmark task sizes and equal-share test utility in $10^{-3}$. B, M and R denote binary, multiclass and regression tasks. $p$ counts raw variables and Range gives the minimum and maximum numbers of encoded columns per group across rotations. The intercept uses fitting class frequencies or the fitting mean. The last three columns use all eight groups.}
+\label{tab:data}
+\setlength{\tabcolsep}{2pt}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llrrrrrrr@{}}
+\toprule
+Task & Type & Rows & $p$ & Range & Intercept & Linear & CART & LightGBM\\
+\midrule
+\readrows tasks.tex
+\bottomrule
+\end{tabular*}
+\end{table}
+
+\paragraph{Grouping and covariate splits.}
+We removed constant columns and standardized the others using the fitting folds. The indicators for Abalone sex stayed together. With more than eight variables, we recursively bisected the columns three times. For the first column $a$ in a node, let $b$ minimize its absolute correlation with $a$ among the remaining columns. A stable sort by $|\mathrm{corr}(j,b)|-|\mathrm{corr}(j,a)|$ followed by a balanced split gives the two children, and each child recovers the original column order for the next split. Across the eleven tasks, the maximum canonical correlation between distinct groups averaged $0.62$ to $0.996$ (median $0.90$), confirming substantial cross-group substitute signal.
+
+We oriented the first fitting principal component so that its largest absolute loading was positive. The fitting median defined a fixed cutoff for both validation and test observations, with values at or below the cutoff forming the first cohort. For the random control we matched both cohort sizes within each split using a separate permutation for each task, rotation and sample role. All three predictor families shared these row and group assignments.
+
+\paragraph{Fitting.}
+On the fitting sample we chose $\lambda_N\in\{0.01,0.1,1,10,100\}$ by maximizing mean row utility in three-fold cross-validation, stratified for classification. For a subset with $p_S$ encoded columns, $\lambda_S=\lambda_N\sqrt{p_S/p_N}$. Linear uses multinomial logistic regression with inverse penalty $1/\lambda_S$ (L-BFGS, 500 iterations maximum) or ridge regression with penalty $\lambda_S$ and an unpenalized intercept. Regression utility uses the fitting variance with divisor equal to the fitting sample size.
+
+CART had maximum depth four. With $K$ classes, a leaf with $m$ observations and $m_k$ of class $k$ predicts $(m_k+0.5)/(m+K/2)$. LightGBM used 50 boosting rounds, depth three, at most seven leaves, learning rate 0.08 and 80\% row sampling per round. Both tree methods used a minimum leaf size of $\max(5,\lceil0.03n_{\rm fit}\rceil)$ and seed 731. At $S=\varnothing$, all three families output the fitting empirical prior.
+
+\paragraph{Joint rules.}
+Segment minimizes the worst regret over the common share $t\in[0,1]$. Endpoints minimizes the larger of the two pure-cohort regrets and Center maximizes the midpoint value. Box minimizes the worst regret over the Cartesian product of the intervals joining each model's two cohort scores, permitting different effective shares across subsets.
+
+For the ranking rules set $z_S=(A_S+D_S)/2$ and $a_i(S)=z_{S+i}-z_S$ for $S$ excluding $i$. Banzhaf averages $a_i(S)$ uniformly over sets. Shapley first averages within each size and then across sizes. Minimum marginal takes the minimum over sets, and Threshold MinPI applies that minimum to binary scores $\ind\{z_S\ge0.95z_N\}$. Singleton uses the one-deletion Segment risk. Each ranking deletes the pair with the smallest sum. Robust Banzhaf computes pair sums separately on $A,D$ and minimizes the larger excess over the best sum for the respective cohort. Uniform gives each pair equal probability.
+
+\paragraph{Advance nominations and uncertainty.}
+For a matrix of pair losses $M$, define
+\[
+ D_{hi}(M)=M_{ih}-\min_{j\ne h}M_{jh},\qquad C_i(M)=\max_{h\ne i}D_{hi}(M).
+\]
+For $R_u$, $L$, Fixed and $R_v$, each entry takes its own worst share before subtraction. Initial uses the set $I$ of members of optimal validation pairs. Restricted and All minimize $C_i(R_u)$ on $I$ and $N$, respectively. Mean minimizes the average of $D_{hi}(R_u)$ over $h\ne i$, and Center minimizes $C_i$ computed from midpoint regrets. Banzhaf in $I$ chooses the smallest Banzhaf value in $I$, while Banzhaf and Singleton choose their lowest value across $N$. Uniform gives each group equal probability. We average $C_i(M)$ over tied nominees using tolerance $10^{-12}$. For each paired interval we resampled the eleven tasks with replacement $50{,}000$ times, preserving all rotations and both methods within each resampled task, and report the 2.5th and 97.5th percentiles.

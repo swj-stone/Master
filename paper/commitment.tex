@@ -1,0 +1,78 @@
+\section{What a prior withdrawal changes}
+
+Let $N$ contain $n$ groups of variables. A wrapper supplies a utility $u_S\in[0,1]$ for the model fitted to each subset $S\subseteq N$, including the intercept model. Each group costs one unit. We write $S+i=S\cup\{i\}$ and allow a larger model to score below a smaller one.
+
+\subsection{The value of keeping a choice of models}
+
+Suppose that the groups in $B$ are unavailable. At a limit of $j$ groups the best surviving model attains $F_B^u(j)$. We aggregate these scores with nonnegative weights $w_j$,
+\begin{equation}
+ F_B^u(j)=\max_{S\cap B=\varnothing,\ |S|\le j}u_S,
+ \qquad \Phi_B(u)=\sum_{j=0}^n w_j F_B^u(j).
+ \label{eq:front}
+\end{equation}
+A service with a fixed cap of three groups can place all weight on $j=3$. For a range of size limits we take $w_j=1/n$ for $j<n$ and $w_n=0.1$. In the plane of normalized size $|S|/n$ and loss $1-u_S$, the dominated hypervolume at reference $(1.1,1.1)$ is then $0.11+\Phi_B(u)$. Each strip of width $1/n$ has height $0.1+F_B^u(j)$ and the final strip has width $0.1$. Thus differences in hypervolume measure utility lost across size limits. Write $W=\sum_{j=1}^n w_j$.
+
+A threshold $q\in(0,1]$ turns the table into the binary game $v_q(S)=\ind\{u_S\ge q\}$. Its min-marginal power index is
+\begin{equation}
+ \mip_i(q)=\min_{S\subseteq N\setminus\{i\}}[v_q(S+i)-v_q(S)] .
+ \label{eq:minimum}
+\end{equation}
+For a deletion, the relevant question is whether \emph{any} model can meet the threshold after $i$ goes. With $g_B(j,q)=\ind\{F_B^u(j)\ge q\}$ we have
+\begin{equation}
+ \Phi_B(u)-\Phi_{B+i}(u)
+ =\sum_{j=0}^n w_j\int_0^1 [g_B(j,q)-g_{B+i}(j,q)]\,dq.
+ \label{eq:quota}
+\end{equation}
+The integrand selects precisely the thresholds in $(F_{B+i}^u(j),F_B^u(j)]$. Its integral measures the cost of losing the last feasible model at each of those thresholds.
+
+The decision maker removes $r$ groups before learning which table in a nonempty compact set $\mathcal U$ will apply. Write $\mathcal D_r=\{B\subseteq N:|B|=r\}$, $1\le r\le n$. The worst regret is
+\begin{equation}
+ R(B)=\max_{u\in\mathcal U}\left[\max_{C\in\mathcal D_r}\Phi_C(u)-\Phi_B(u)\right],
+ \qquad R^*=\min_{B\in\mathcal D_r}R(B).
+ \label{eq:commit}
+\end{equation}
+The challenger observes $u$ before choosing $C$. Each decision fixes one surviving panel across all size limits. The best model within those groups can change with $j$.
+
+\subsection{Conditional min-marginals}
+
+For a partial deletion $T$ with $|T|\le r$, let $V(T)$ be the negative risk of its best completion. When $|T|<r$ and $i\notin T$, the change $d_i(T)$ records the effect of committing to $i$. The minimum over prior withdrawals of a given size defines the conditional index for $0\le k<r$,
+\begin{equation}
+ V(T)=-\min_{\substack{B\in\mathcal D_r\\B\supseteq T}}R(B),\qquad
+ d_i(T)=V(T+i)-V(T),\qquad
+ P_i^{(k)}=\min_{\substack{|T|=k\\i\notin T}}d_i(T).
+ \label{eq:power}
+\end{equation}
+The cost $-P_i^{(k)}$ is the largest price of insisting on $i$ after $k$ other groups have gone. At later stages the realized cost depends on which groups went first.
+
+\begin{theorem}\label{thm:prefix}
+For each $i$, $-P_i^{(k)}$ is nondecreasing for $0\le k<r$. For any ordering $(i_1,\ldots,i_r)$ of $B\in\mathcal D_r$, put $T_s=\{i_1,\ldots,i_s\}$ and $T_0=\varnothing$. Then
+\[
+ \max_{i\in B}(-P_i^{(0)})\le R(B)-R^*
+ =-\sum_{s=1}^r d_{i_s}(T_{s-1})
+ \le -\sum_{s=1}^r P_{i_s}^{(s-1)} .
+\]
+A deletion is optimal if and only if every step costs zero in one ordering, in which case every step costs zero in every ordering.
+\end{theorem}
+\begin{proof}
+Choose $T$ attaining $P_i^{(k)}$ for $k<r-1$. Its best completion adds at least two groups. For one of them, $h\ne i$, we have $V(T+h)=V(T)$ and $V(T+h+i)\le V(T+i)$. Thus $P_i^{(k+1)}\le d_i(T+h)\le d_i(T)$.
+
+For $i\in B$, nested feasible sets give $V(\varnothing)\ge V(\{i\})\ge V(B)$. The difference $V(\varnothing)-V(B)$ gives the lower bound and telescopes along the ordering. Each step costs at most its stage maximum. Nonnegativity makes the sum zero exactly when every term vanishes.
+\end{proof}
+
+\subsection{Choosing one member of a pair in advance}
+
+For $r=2$, write $R_{ih}=R(\{i,h\})$ and $m_i=\min_{h\ne i}R_{ih}$. The two stages have a direct interpretation,
+\begin{equation}
+ -P_i^{(0)}=m_i-R^*,\qquad C_i(R)=-P_i^{(1)}=\max_{h\ne i}(R_{ih}-m_h).
+ \label{eq:pair}
+\end{equation}
+A laboratory that learns the withdrawal $h$ before choosing its partner can attain $m_h$. Naming $i$ earlier commits it to $R_{ih}$. Each risk takes its own worst environment before subtraction. Both use the service target in Eq.~\eqref{eq:commit}, which allows the challenger to retain $h$. Supplement~F considers a challenger that must also lose $h$.
+
+Let $I=\{i:m_i=R^*\}$, $c_I=\min_{i\in I} C_i(R)$ and $g=\min_{i\notin I}(m_i-R^*)$, with $g=+\infty$ if $I=N$. By Theorem~\ref{thm:prefix}, every outside nominee costs at least $g$. Consequently,
+\begin{equation}
+ 0\le c_I-\min_i C_i(R)\le \max\{0,c_I-g\}.
+ \label{eq:stop}
+\end{equation}
+If $g\ge c_I$, choosing the safest member of $I$ attains the global minimum. When $g<c_I$, we compare the remaining groups to determine whether the search can improve on $c_I$.
+
+\input{identification}

@@ -1,0 +1,7 @@
+# The experiment manifests and decision locks verify exact bytes on every OS.
+* -text
+*.pdf binary
+*.zip binary
+*.png binary
+*.bin binary
+*.npy binary

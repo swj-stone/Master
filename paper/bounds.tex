@@ -1,0 +1,51 @@
+\section{Computation and sharpness of the transfer bounds}
+
+\paragraph{Envelope scan in Algorithm 1.}
+For each size limit, keep a stack of active lines and the shares at which they start to win. Process the eligible lines in decreasing lexicographic order of their endpoints, favoring smaller models and then smaller subset masks for identical scores. Suppose the top line has endpoints $(a,b)$ and the next has $(x,y)$. Discard the new line when $x=a$ or $y\le b$. Otherwise its crossing with the top line is $(a-x)/[(a-x)+(y-b)]$. If the crossing is at or before the top line's start, pop that line and repeat. Push the new line with the surviving crossing as its start, using zero on an empty stack. Each eligible line enters and leaves the stack at most once. Storing switches as rational numbers preserves ties in the supplied scores.
+
+\subsection{An error bound for the endpoint rule}
+
+\emph{Endpoints} uses the same two tables and checks $t=0,1$. Let $e_t$ denote the regret of $B$ at weight $t$, and let $E_B=\max(e_0,e_1)$. At size limit $j$, let $S_0$ and $S_1$ be the models optimal under $B$ at the two endpoints, breaking ties by the score at the other end. Put $\alpha_j=A_{S_0}-A_{S_1}$ and $\beta_j=D_{S_1}-D_{S_0}$.
+
+\begin{theorem}\label{thm:audit}
+For each deletion $B$,
+\begin{equation}
+ E_B\le R(B)\le U_B=\max_{0\le t\le1}
+ \left[(1-t)e_0+te_1+\sum_j w_j\min\{(1-t)\alpha_j,t\beta_j\}\right].
+ \label{eq:chord}
+\end{equation}
+It suffices to check the endpoints and the weights $\alpha_j/(\alpha_j+\beta_j)$ with positive denominator.
+\end{theorem}
+\begin{proof}
+The best challenger value is convex, so its endpoint chord bounds it from above. The incumbent's envelope at size limit $j$ lies above both lines corresponding to $S_0,S_1$. The distance from its chord to the larger of the two lines is the smaller of their two deficits, $t\beta_j$ and $(1-t)\alpha_j$. Subtracting the incumbent lower bound from the challenger chord gives Eq.~\eqref{eq:chord}. The resulting function is affine between the stated switches.
+\end{proof}
+
+An endpoint decision $B$ has excess at most $U_B-\min_C E_C$. For $r<n$, if $U_B\le\min_{C\ne B}E_C$, then $B$ minimizes the exact risk. Advance nomination uses the full matrix of pair risks.
+
+\paragraph{Cost of exact evaluation.}
+Each predictor has 55 covariate splits across the eleven benchmark tasks, with 28 candidate pairs per split. Interior shares increased validation risk above endpoint risk for 302 of 1,540 Linear candidates, 432 for CART and 313 for LightGBM. The minimizing sets changed in 11, 15 and 10 splits, respectively, and the locked test losses differed in 7, 11 and 6 splits. Across the 165 predictor--split combinations the median times were 0.183\,ms for the endpoint bounds, 2.004\,ms for the exact risks and 0.044\,ms for the conditional indices, given the fitted tables.
+
+\subsection{Sharp examples for the deployment bounds}
+Let $\delta$ be the largest absolute change of any score at either endpoint. As in the main text, let $W=\sum_{j=1}^n w_j>0$. For $e_B=L(B)-R_u(B)$ and $\omega=\max_B e_B-\min_B e_B$, the excess loss of an optimal validation deletion is at most $\omega\le4W\delta$. For $r=2$, the excess cost of an optimal validation nominee is at most $2\omega\le8W\delta$. The following examples attain these bounds for individual minimizers.
+
+\paragraph{Deletion.}
+Let $n=3$, $r=2$. All scores except those of singletons 1 and 2 are zero. The validation endpoints of singleton 1 are $(3/4,1/4)$ and those of singleton 2 are $(1/4,3/4)$. Either singleton minimizes risk if retained. Raise both scores of the first by $\delta$ and lower both scores of the second by $\delta$, where $0<\delta<1/4$. The respective menu losses divided by $W$ are $1/2-2\delta$ and $1/2+2\delta$. Retaining singleton 2 therefore attains excess $4W\delta$. Adding $\epsilon$ to both validation scores of singleton 2 before applying the same changes makes it uniquely optimal on validation. For $0<\epsilon<\min(1/4,2\delta)$ the excess is $W(4\delta-2\epsilon)$.
+
+\paragraph{Nomination.}
+Let $n=4$, $r=2$, $\delta=1/200$ and give the four singleton models the following validation and test endpoints. All other scores vanish.
+\[
+\begin{array}{ll}
+ A=(.9,.2,.8,.6),&A'=A+\delta(1,-1,-1,-1),\\
+ D=(.2,.9,.6,.8),&D'=D+\delta(1,-1,1,1).
+\end{array}
+\]
+Each deletion leaves two positive singleton lines. At all positive size limits the menu switches at their validation crossing. In deletion order $12,13,14,23,24,34$ the crossings are $1/2,4/5,2/3,1/3,1/5,1/2$. At each endpoint and each inward limit at the crossing, subtract the prescribed line from the best of the four lines, using the same table for both scores. The respective maxima are
+\[
+ \frac{R_u}{W}=(.10,.30,.10,.10,.30,.15),\qquad
+ \frac{L}{W}=(.11,.31,.11,.09,.29,.155).
+\]
+Subtracting each withdrawal's minimum pair risk and then maximizing over withdrawals gives
+\[
+ C(R_u)/W=(.20,.20,.20,.20),\qquad C(L)/W=(.22,.18,.20,.20).
+\]
+Nominee 1 minimizes the validation cost and incurs $.04W=8W\delta$ more than nominee 2 on deployment.

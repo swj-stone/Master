@@ -1,0 +1,89 @@
+\section{Extended benchmark comparisons}
+
+\begin{table}[!htb]
+\centering\footnotesize
+\caption{Joint deletion across all eleven rules on the eleven benchmark tasks, in $10^{-3}$. Mean and median summarize locked losses $L$. W/T/L counts tasks where Segment has lower, tied or higher loss than the row rule. Fixed uses midpoint models $S_{Bj}(1/2)$ evaluated across $t\in[0,1]$, $R_v$ reselects surviving models on the test table, and Random uses size-matched random cohorts. The final column gives the paired 95\% bootstrap interval for Segment minus the row rule on $L$.}
+\label{tab:alljoint}
+\setlength{\tabcolsep}{2pt}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrrr@{}}
+\toprule
+Rule & Mean & Median & W/T/L & Fixed & $R_v$ & Random & 95\% interval \\
+\readrows detail-joint.tex
+\bottomrule
+\end{tabular*}
+\end{table}
+
+\paragraph{Reading the comparisons.}
+For each rule we average the worst loss of each tied decision before averaging rotations within each task. For example, Linear Segment has a lower locked loss than Center on seven tasks and a higher loss on four; the positive difference of their means reflects the magnitudes on those tasks. Every comparison in Table~\ref{tab:alljoint} pairs the same observations, groups and predictor family.
+
+\clearpage
+\begin{table}[!htb]
+\centering\footnotesize
+\caption{Advance nomination across all nine strategies on the eleven benchmark tasks, in $10^{-3}$. W/T/L compares All to each row on $C_i(L)$, and the 95\% interval is for All minus the row rule. The deployment columns apply $C_i$ to the indicated matrix of pair losses.}
+\label{tab:allnom}
+\setlength{\tabcolsep}{2pt}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrrr@{}}
+\toprule
+Rule & Mean & Median & W/T/L & Fixed & $R_v$ & Random & 95\% interval \\
+\readrows detail-nomination.tex
+\bottomrule
+\end{tabular*}
+\end{table}
+
+\paragraph{When restricting the nominees suffices.}
+The validation certificate $g\ge c_I$ in Eq.~(7) held in 30 of 55 Linear rotations, 37 CART rotations and 25 LightGBM rotations. All selected a nominee outside $I$ in 3, 7 and 11 rotations, respectively. A small $g$ motivates checking outside nominees even when an initial member remains optimal: in the first Breast Cancer LightGBM rotation, $I=\{4,7\}$, $g=0.091$ and $c_I=0.299$ in table units, and group 4 remained the global minimizer after checking the other six groups.
+
+\begin{table}[!htb]
+\centering\footnotesize
+\caption{Components of locked loss $L$ at the same worst share and side across all eleven rules, in $10^{-3}$. $\mathrm{Delete}$ measures the restriction on attainable utility and $\mathrm{Choose}$ measures validation menu selection loss; unrounded components sum to $L$.}
+\label{tab:parts}
+\setlength{\tabcolsep}{2pt}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrr@{}}
+\toprule
+&\multicolumn{2}{c}{Linear}&\multicolumn{2}{c}{CART}&\multicolumn{2}{c}{LightGBM}\\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(l){6-7}
+Rule & Delete & Choose & Delete & Choose & Delete & Choose\\
+\midrule
+\readrows parts.tex
+\bottomrule
+\end{tabular*}
+\end{table}
+
+\FloatBarrier
+\subsection{Thresholds and a third deletion}
+
+\begin{table}[!htb]
+\centering\footnotesize
+\caption{Threshold MinPI at fraction $\alpha$ of the full model's midpoint validation score, in $10^{-3}$. Ties counts rotations (out of 55) in which all 28 pairs tie.}
+\label{tab:quotas}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrr@{}}
+\toprule
+&\multicolumn{2}{c}{Linear}&\multicolumn{2}{c}{CART}&\multicolumn{2}{c}{LightGBM}\\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(l){6-7}
+$\alpha$ & $L$ & Ties & $L$ & Ties & $L$ & Ties\\
+\midrule
+\readrows quotas.tex
+\bottomrule
+\end{tabular*}
+\end{table}
+
+Table~\ref{tab:quotas} varies the quota $\alpha$ with all fitted models held fixed. Even at each predictor's best quota ($\alpha=1$ for Linear and LightGBM, $\alpha=0.975$ for CART), threshold MinPI incurred higher mean loss than Segment ($14.72$, $21.61$ and $14.86$).
+
+\paragraph{Three withdrawals.}
+Reusing the cached 256-subset score tables, we ran Algorithm~1 with $r=3$ across all $\binom{8}{3}=56$ triples. Stage $k=1$ evaluates worst excess cost after one external withdrawal (with one completion remaining), and stage $k=2$ evaluates worst excess cost across all $\binom{7}{2}=21$ pairs of prior withdrawals. Averaging over groups and rotations, validation conditional costs $-P_i^{(k)}$ at stages $k=0,1,2$ rose monotonically from $(4.30,10.84,20.64)$ for Linear, $(5.48,12.82,20.87)$ for CART and $(4.29,10.54,18.70)$ for LightGBM in units of $10^{-3}$, confirming Theorem~1 on every group and rotation.
+
+\begin{table}[!htb]
+\centering\footnotesize
+\caption{Three deletions ($r=3$) on the eleven benchmark tasks, in $10^{-3}$. Entries report mean external locked conditional costs at stages $k=1,2$. Proxy reuses the stage-one All nominee at stage two.}
+\label{tab:triple}
+\setlength{\tabcolsep}{2pt}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llrrrrrr@{}}
+\toprule
+Predictor & $k$ & Initial & Restricted & All & Mean & Center & Proxy\\
+\midrule
+\readrows triple.tex
+\bottomrule
+\end{tabular*}
+\end{table}
+
+In Table~\ref{tab:triple}, conditioning substantially lowered external cost relative to Initial at both stages, and recomputing the stage-two index ($-P_i^{(2)}$) improved over the stage-one Proxy across all three predictor families.

@@ -1,0 +1,25 @@
+\subsection{What a ranking can recover}
+
+The two summaries discard different information. A threshold profile can hide which models survive, and averaging over withdrawals can hide the most expensive partner.
+
+For a single score table with $u_N=1$, let $h_i$ be the length of the set of thresholds for which $\mip_i(q)=-1$. The normalization ensures that a set witnessing a decrease when $i$ enters leaves room for one further deletion. With the hypervolume weights, $W=(n-1)/n+0.1$.
+
+\begin{theorem}\label{thm:sharp-interval}
+For $n\ge4$, $\mathcal U=\{u\}$, $u_N=1$ and the hypervolume weights,
+\begin{equation}
+ 0\le -P_i^{(0)}\le
+ \begin{cases}
+ W-(2/n+0.1)h_i,& r=1,2,\\
+ W,&3\le r<n,\\
+ 0,&r=n .
+ \end{cases}
+ \label{eq:sharp}
+\end{equation}
+For each $h_i\in[0,1]$ and fixed $r$, a family of tables attains every value in this interval while preserving every group's index at every threshold and the entire unrestricted curve $F_\varnothing^u$.
+\end{theorem}
+
+The change at $r=3$ has a simple cause. A model witnessing a negative marginal can require $n-2$ groups, more than survive three withdrawals. Supplement~A gives the construction. Even on monotone tables, observing optimal pairs and average insertion gains leaves a second ambiguity.
+
+\noindent\textbf{Proposition 1.} \emph{For $r=2$ and $0<\eta<1/2$, six monotone tables on six groups with the hypervolume weights agree on every threshold MinPI, all unrestricted and single-deletion curves, the optimal pairs, the initial and mean conditional costs and each group's mean insertion gain at every size. Each group is the unique optimal nominee on one table. Among randomized rules using these summaries, the minimax expected excess cost on this family equals $13\eta/36$.}
+
+The construction keeps every row sum of the pairwise risk matrix fixed while changing which row has the smallest maximum. In particular, the summaries determine both Shapley and Banzhaf values. Supplement~A proves the result and extends it to $n\ge6$.

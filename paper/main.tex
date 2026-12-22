@@ -1,0 +1,63 @@
+\documentclass{article}
+\usepackage{icomp2026_conference,times}
+\icompfinalcopy
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,booktabs,graphicx,microtype}
+\usepackage{amsthm}
+\usepackage{algorithm,algpseudocode}
+\newtheorem{theorem}{Theorem}
+\usepackage[hidelinks]{hyperref}
+\usepackage{placeins}
+\makeatletter
+\let\readrows\@@input
+\makeatother
+\newcommand{\ind}{\mathbf{1}}
+\newcommand{\mip}{\operatorname{MinPI}}
+\newcommand{\HV}{\operatorname{HV}}
+\newcommand{\clip}{\operatorname{clip}}
+\newcommand{\ud}{U_{\mathrm D}}
+\newcommand{\ug}{U_{\mathrm G}}
+\newcommand{\ut}{U_{\mathrm T}}
+
+\title{Min-Marginal Power Indices for \\ Multi-Objective Feature Selection}
+
+\author{Wenjie Shi \& Chi Zhao\thanks{Corresponding author.} \\
+Saint Petersburg State University \\
+7/9 Universitetskaya nab., \\
+Saint Petersburg, 199034, Russia \\
+\texttt{st147487@student.spbu.ru}, \texttt{chi.zhao@spbu.ru}}
+
+\begin{document}
+\maketitle
+\lhead{}
+\renewcommand{\headrulewidth}{0pt}
+\raggedbottom
+\begin{abstract}
+\input{abstract}
+\end{abstract}
+
+\section{Introduction}
+
+A laboratory serves two clinics. It must retire two assays, and the clinics can request panels of different sizes. If the laboratory controls both retirements, it can evaluate every pair. If it must name one assay before learning which other assay a supplier will withdraw, the two members of the best pair may be far from interchangeable. An assay that is easy to replace today can become expensive to lose once its substitute disappears.
+
+A wrapper fits predictors on subsets of variables \citep{kohavi1997wrappers,xue2016survey}. Removing one group rules out every predictor that uses it. Even a model dominated in both size and accuracy may become the best surviving choice. Related work selects points on a given front \citep{kuhn2016} or under unknown preferences \citep{agarwal2017}, measures hypervolume regret \citep{pianosi2019} and studies coverage with uncertain benefits \citep{covering2022}. Our decision constrains a whole family of models through a single choice of unavailable groups.
+
+Shapley and Banzhaf values average insertion gains across coalitions \citep{shapley1953value,banzhaf1965weighted}. MinShap studies informativeness across conditioning sets \citep{zheng2026minshap}. Criticality in a voting game concerns the withdrawals that make a member decisive \citep{criticality}. We fix the number of withdrawals and ask how much a commitment raises the risk of the best remaining plan.
+
+To answer this question, we evaluate restrictions on the model class \citep{williamson2023general} by minimax regret \citep{wang2003,viappiani2009} over the clinics' unknown workload shares. A conditional min-marginal index translates the resulting pair risks into the cost of an advance nomination. We show why the optimal pairs and average contributions can leave that nomination undetermined, give an exact algorithm for the full interval of shares, and separate the cost of losing models from the cost of selecting among those that survive.
+
+\input{commitment}
+\input{solvers}
+\input{regret-study}
+
+\FloatBarrier
+\clearpage
+\input{declarations}
+\begingroup
+\small
+\setlength{\bibsep}{2pt plus .5pt}
+\bibliographystyle{icomp2026_conference}
+\bibliography{icomp2026_conference,baselines,availability,regret}
+\endgroup
+\end{document}
+

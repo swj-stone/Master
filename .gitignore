@@ -1,0 +1,67 @@
+# Raw datasets, intermediate tables, experiment results and logs stay local.
+data/
+result/
+results/
+output/
+outputs/
+logs/
+/analysis/
+/MASTER.sha256
+
+# Local Python environments and caches
+.venv/
+venv/
+env/
+ENV/
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.pytest-tmp/
+.t*/
+.ruff_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+
+# Python build products
+build/
+dist/
+*.egg-info/
+.eggs/
+
+# Local agent/work files
+.superpowers/
+.implementation-plan.md
+
+# Scratch outputs and local history
+tmp/
+/_old/
+/paper-v2/
+/packages/*
+!/packages/MinPI-code-v2-final(1).zip
+!/packages/MinPI-paper-final(1).zip
+
+# Keep the manuscript, figures, bibliography, templates and final PDFs.
+/paper/*.aux
+/paper/*.bbl
+/paper/*.blg
+/paper/*.fdb_latexmk
+/paper/*.fls
+/paper/*.log
+/paper/*.out
+/paper/*.synctex.gz
+
+# Editors
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# Operating systems
+.DS_Store
+._*
+Thumbs.db
+[Dd]esktop.ini
+$RECYCLE.BIN/

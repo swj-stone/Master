@@ -1,0 +1,88 @@
+\section{Exact regret over a common cohort share}
+
+Let $A$ and $D$ be tables of mean utility computed in two validation cohorts. If the second supplies a share $t$ of future observations, every candidate faces the same mixture $u(t)=(1-t)A+tD$. The Segment rule minimizes Eq.~\eqref{eq:commit} over $0\le t\le1$. The tables may be nonmonotone.
+
+Endpoint comparisons can miss an interior maximum. Let $n=3$, $r=1$, with singleton scores $1-t,t,0.8$ and all other scores zero. Keeping the first two costs nothing at either endpoint but loses $0.3$ at each positive size limit at $t=1/2$. Keeping the third with either of the others limits this loss to $0.2$.
+
+For deletion $B$, the best surviving utility at each size limit traces the upper envelope of affine functions of $t$. Let $K_B$ consist of $0$, $1$ and the slope changes of these envelopes.
+
+\begin{theorem}\label{thm:segment}
+If $m_B$ models survive deletion $B$, then $|K_B|\le2m_B$ and
+\[
+ R(B)=\max_{t\in K_B}\bigl[\max_{C\in\mathcal D_r}\Phi_C(u(t))-\Phi_B(u(t))\bigr].
+\]
+\end{theorem}
+\begin{proof}
+Each envelope is convex, so the maximum over competing weighted sums is convex. Between successive points of $K_B$, the proposed deletion's sum is affine. Subtracting it leaves a convex function whose maximum occurs at an endpoint.
+
+Insert the surviving lines in order of increasing model size, starting with the empty model. Each size limit corresponds to the envelope after some prefix of insertions. A new line exceeds the previous convex envelope on at most one interval. Each insertion after the first thus adds at most two new breakpoints, giving the stated bound.
+\end{proof}
+
+For $s=n-r$, each deletion leaves $m=2^s$ candidate models. Algorithm~\ref{alg:segment} pools the breakpoints across $p=\binom nr$ deletions. The model menu records which subset to use as $t$ varies. For $|T|<r$, every completion of $T$ contains a next group, giving the backward recursion for $V$.
+
+\begin{algorithm}[!htb]
+\caption{Segment regret, model menus and conditional power indices}\label{alg:segment}
+\small
+\begin{algorithmic}[1]
+\Require Tables $A,D$, number of deletions $r$, size weights $w_0,\ldots,w_n$
+\ForAll{$B\in\mathcal D_r$}
+  \State Sort surviving subsets by decreasing $(A_S,D_S)$ lexicographically. Set $K_B\gets\{0,1\}$
+  \For{$j=0,\ldots,n-r$}
+    \State Scan eligible lines with $|S|\le j$ and store the winner on each envelope interval
+    \State Add the interior switch points to $K_B$
+  \EndFor
+  \State Reuse the last menu at all larger limits
+\EndFor
+\ForAll{$t\in\bigcup_B K_B$}
+  \State Compute $\phi_B=\Phi_B(u(t))$ for all $B$ using running maxima by size
+  \State Set $G_B(t)\gets \max_C \phi_C-\phi_B$ for each $B$
+\EndFor
+\State For each $B$, set $R(B)\gets\max_{t\in K_B}G_B(t)$ and $V(B)\gets-R(B)$
+\For{$k=r-1,\ldots,0$}
+  \State For each $|T|=k$, set $V(T)\gets\max_{i\notin T}V(T+i)$
+  \State For each $i$, set $P_i^{(k)}\gets\min_{|T|=k,\,i\notin T}\{V(T+i)-V(T)\}$
+\EndFor
+\State \Return minimizers of $R$, all deletion risks, conditional indices and menus
+\end{algorithmic}
+\end{algorithm}
+
+Given the surviving lists and $Q=|\bigcup_B K_B|\le 2+2p(m-1)$, sorting and scanning take $O(pm(s+1))$ operations. Sorting and evaluating the pooled shares costs $O(Q\log Q+Qpm)$. The recursion examines $\sum_{k=0}^{r-1}(n-k)\binom nk$ marginals, or $n^2$ when $r=2$. These costs follow construction of the $2^n$ subset scores. Supplement~B describes the scan.
+
+The Endpoints rule minimizes the larger of the two endpoint regrets. Supplement~B bounds its excess using the endpoint winners and reports how often interior shares changed the decision.
+
+\subsection{Evaluating the chosen models}
+
+When site counts or referrals reveal $t$ after deletion, the validation menu specifies a model $S_{Bj}(t)$ for each size limit. At zero and each interior switch we take the winner immediately to the right. At one we take the left limit. Coincident lines favor the smallest model, then the smallest mask. For an unobserved share we evaluate fixed midpoint models at both endpoints.
+
+Let $v(t)=(1-t)A'+tD'$ denote the test table. The hindsight benchmark $g_v(t)=\max_C\Phi_C(v(t))$ can choose both the deletion and the surviving models. Our menu earns $H_B(t)=\sum_j w_j v_{S_{Bj}(t)}(t)$. Its loss has two components,
+\begin{equation}
+ g_v(t)-H_B(t)=
+ \underbrace{g_v(t)-\Phi_B(v(t))}_{\text{loss of attainable performance}}+
+ \underbrace{\Phi_B(v(t))-H_B(t)}_{\text{loss from model choice}} .
+ \label{eq:parts}
+\end{equation}
+Write $R_v$ and $R_u$ for Eq.~\eqref{eq:commit} on the test and validation segments, respectively.
+
+\begin{theorem}\label{thm:menu}
+For the share-dependent menu, $L(B)=\sup_t[g_v(t)-H_B(t)]$ is the largest inward limit at the ends of the intervals defined by $K_B$. For $\delta=\max(\|A'-A\|_\infty,\|D'-D\|_\infty)$,
+\[
+ R_v(B)\le L(B),\qquad |L(B)-R_u(B)|\le 2W\delta .
+\]
+\end{theorem}
+\begin{proof}
+Between switches $H_B$ is affine and $g_v$ is convex. Both inward limits matter since the adjacent models can differ in test score. Equation~\eqref{eq:parts} gives the first inequality. At a fixed share and side the validation menu attains the validation envelope. The empty model cancels at size zero. Each score at a positive size limit changes by at most $\delta$, both for the prescribed model and under maximization. The two pointwise losses differ by at most $2W\delta$, so their suprema do too.
+\end{proof}
+
+\paragraph{Effect on the decision.}
+Let $e_B=L(B)-R_u(B)$ and $\omega=\max_B e_B-\min_B e_B$. For a minimizer $\widehat B$ of $R_u$ and a minimizer $B_L^\star$ of $L$,
+\[
+ L(\widehat B)-L(B_L^\star)\le e_{\widehat B}-e_{B_L^\star}\le\omega\le4W\delta .
+\]
+For $r=2$, the best partner risk $m_h$ changes by an amount between the smallest and largest errors. Each difference in Eq.~\eqref{eq:pair} therefore changes by at most $\omega$, as does its maximum. Applying this bound to a validation nominee and a test minimizer gives
+\begin{equation}
+ |C_i(L)-C_i(R_u)|\le\omega,\qquad
+ C_{\hat\imath}(L)-\min_i C_i(L)\le2\omega
+ \quad\text{for }\hat\imath\in\arg\min_i C_i(R_u).
+ \label{eq:stable}
+\end{equation}
+Supplement~B gives examples attaining $4W\delta$ for deletion and $8W\delta$ for nomination.

@@ -1,0 +1,85 @@
+\section{Experiments}
+
+\subsection{Comparisons across predictors and tasks}
+
+We fitted three families of predictors to all subsets of eight feature groups on eleven tabular benchmark tasks (nine classification and two regression, with $442$ to $7{,}797$ observations; Supplement~C). Linear uses $\ell_2$-penalized logistic regression for classification and ridge regression with a free intercept for continuous responses. We also fitted a depth-four classification or regression tree (CART) and a shallow boosted tree ensemble (LightGBM). The three families shared the same groups, sample splits and empty-set intercept predictions. In each of five rotations we used two folds for fitting, two for validation and one for testing. Variables were grouped by recursive correlation bisection on the fitting folds, and observations were split into two cohorts at the fitting median of the first principal component. Size-matched random cohort splits provide a control (Supplement~D).
+
+Classification utility was $1-\|p-e_y\|^2/2$ for class probabilities $p$ and class indicator vector $e_y$. Regression utility was $1-\min\{1,(y-\hat y)^2/\sigma^2_{\rm fit}\}$, where $\sigma^2_{\rm fit}$ is the response variance on the fitting folds. Both are per-observation scores, so their cohort means mix linearly. Across the eleven tasks, equal-share test utility averaged $674.8$ for the intercept model and $871.5$, $807.8$ and $875.2$ for the full eight-group Linear, CART and LightGBM fits, in units of $10^{-3}$ (Supplement~C).
+
+We locked all pair deletions, advance nominations and model menus on the validation tables before evaluating test tables. At test time every rule used the same validation menu for a given deletion. We recorded the worst loss for each decision, averaged uniformly over ties, averaged the five rotations within each task and weighted the eleven tasks equally. Confidence intervals for paired mean differences use $50{,}000$ bootstrap resamples of whole tasks. All losses are reported in units of $10^{-3}$.
+
+\begin{table}[!htb]
+\centering\small
+\caption{Joint deletion of two groups on the eleven tasks, in $10^{-3}$. $L$ is worst locked menu loss and $\mathrm{Delete}$ is the attainable-performance loss in Eq.~\eqref{eq:parts} at the same worst share and side; their difference $\mathrm{Choose}=L-\mathrm{Delete}$ is the model-choice loss. Bold marks the lowest mean in each column.}
+\label{tab:study}
+\setlength{\tabcolsep}{4pt}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrr@{}}
+\toprule
+&\multicolumn{2}{c}{Linear}&\multicolumn{2}{c}{CART}&\multicolumn{2}{c}{LightGBM}\\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(l){6-7}
+Rule & $L\downarrow$ & $\mathrm{Delete}\downarrow$ & $L\downarrow$ & $\mathrm{Delete}\downarrow$ & $L\downarrow$ & $\mathrm{Delete}\downarrow$\\
+\midrule
+\readrows rows-joint.tex
+\bottomrule
+\end{tabular*}
+\end{table}
+
+\subsection{Joint deletion and model choice}
+
+Segment reduced mean locked loss relative to threshold MinPI by 30\% for Linear, 17\% for CART and 29\% for LightGBM (Table~\ref{tab:study}), achieving lower loss on every task in all three families. At a threshold of 95\% of full-model validation utility, threshold MinPI assigned equal rank to all 28 pairs in 42, 19 and 38 of the 55 rotations, respectively, and Segment maintained lower mean loss across all six threshold levels tested in Supplement~D.
+
+Among cohort-aware and game-theoretic baselines, Segment achieved the lowest mean locked loss on CART ($21.61$), whereas Linear favored Center ($13.04$) and LightGBM slightly favored Box ($14.70$) and Endpoints ($14.73$). Paired task-bootstrap intervals for Segment against Center, Endpoints, Banzhaf and Box included zero across the three families, except on CART where Segment improved over Endpoints (Figure~\ref{fig:cohort}a; full rules in Supplement~D).
+
+\begin{figure}[!htb]
+\centering\includegraphics[width=\linewidth]{paired-risk}
+\caption{Paired differences in (a) locked loss $L$ and (b) advance nomination cost $C_i(L)$ across the eleven tasks, in $10^{-3}$. Points show mean paired differences from the named comparator; horizontal bars show 95\% task-bootstrap intervals. Negative values favor Segment in (a) and All in (b).}
+\label{fig:cohort}
+\end{figure}
+
+Equation~\eqref{eq:parts} explains how surviving-panel quality interacts with deployment variance. Under Segment, the attainable-performance loss $\mathrm{Delete}$ averaged only $2.73$, $2.22$ and $3.13$, whereas selecting models from the validation menu ($\mathrm{Choose}=L-\mathrm{Delete}$) accounted for 81\%, 90\% and 79\% of mean locked loss ($11.98$, $19.39$ and $11.74$; Supplement~D). High-variance single trees (CART) incurred roughly 60\% more model-choice loss than regularized Linear or boosted LightGBM fits, even though Segment achieved its smallest deletion loss ($2.22$) on CART. On Linear, Segment lowered $\mathrm{Delete}$ relative to Center from $2.90$ to $2.73$, while $\mathrm{Choose}$ rose from $10.14$ to $11.98$.
+
+\subsection{Which group should be named in advance?}
+
+The first Breast Cancer rotation illustrates how an external withdrawal alters the risk of an early commitment. Under Linear, groups 7 and 8 form an optimal pair. If group 2 or 5 disappears, insisting on group 7 costs $0.452$ more than choosing the best surviving partner, whereas group 8 attains the best partner risk for every withdrawal. Because $c_I=0<g=0.178$, every outside candidate costs more by Eq.~\eqref{eq:stop}, making group 8 the unique global optimum. Across all three predictor families, groups 1 and 2 act as each other's most costly withdrawal (Figure~\ref{fig:conditional}).
+
+\begin{figure}[!htb]
+\centering\includegraphics[width=\linewidth]{withdrawals}
+\caption{First Breast Cancer rotation. Each line connects a group's initial cost $-P_i^{(0)}$ to its worst conditional cost $-P_i^{(1)}$ on the validation table. All panels use the same eight groups and square-root scale. Labels name one measurement per group (SE denotes standard error).}
+\label{fig:conditional}
+\end{figure}
+
+We compared five core nomination strategies by applying Eq.~\eqref{eq:pair} to both the attainable test regret matrix $R_v$ and the locked-menu loss matrix $L$ (Table~\ref{tab:nom}). Initial draws uniformly from the members $I$ of optimal validation pairs. Restricted minimizes $C_i(R_u)$ within $I$, and All minimizes it over all eight groups. Mean replaces the maximum over withdrawals by their average during selection, and Center computes $C_i$ from midpoint regrets.
+
+\begin{table}[!htb]
+\centering\small
+\caption{Advance nomination on the eleven tasks, in $10^{-3}$. Columns report worst excess nomination cost across withdrawals under test reselection, $C_i(R_v)$, and under locked validation menus, $C_i(L)$. Bold marks the lowest mean in each column.}
+\label{tab:nom}
+\setlength{\tabcolsep}{4pt}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrr@{}}
+\toprule
+&\multicolumn{2}{c}{Linear}&\multicolumn{2}{c}{CART}&\multicolumn{2}{c}{LightGBM}\\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(l){6-7}
+Rule & $C_i(R_v)\downarrow$ & $C_i(L)\downarrow$ & $C_i(R_v)\downarrow$ & $C_i(L)\downarrow$ & $C_i(R_v)\downarrow$ & $C_i(L)\downarrow$\\
+\midrule
+\readrows rows-nomination.tex
+\bottomrule
+\end{tabular*}
+\end{table}
+
+On attainable performance $C_i(R_v)$, All reduced mean nomination cost relative to Initial by 39\% on Linear, 61\% on CART and 20\% on LightGBM. Resolving ties within $I$ (Restricted) captured nearly all of this reduction on Linear and LightGBM, while searching outside $I$ further lowered CART cost from $2.94$ to $2.34$. Under locked deployment menus $C_i(L)$, All reduced mean cost relative to Initial across all three families---by 6\% on Linear (7\% for Restricted), 9\% on CART and 7\% on LightGBM ($9.27$ to $8.62$, paired 95\% interval $[-1.35,-0.04]$, the lowest cost among all strategies; Figure~\ref{fig:cohort}b). On CART, All also improved on Center by $-1.22$ ($[-2.51,-0.29]$). Paired intervals against Mean included zero in each family (additional baselines and three-withdrawal results appear in Supplement~D).
+
+\subsection{Substitutes and nonlinear responses}
+
+To vary substitute quality while holding the response mechanism fixed, we paired four Gaussian signals with four proxies across 500 paired seeds at twelve correlations $\rho\in[0,0.99]$ (Supplement~E). Under a linear response, the full fit maintained a nearly constant gain of 157--158 units over the intercept between $\rho=0$ and $\rho=0.95$, whereas the mean locked nomination cost difference All minus Initial shifted from $+0.23$ to $-11.79$ (paired change $-12.02$, 95\% interval $[-13.41,-10.64]$).
+
+\begin{figure}[!htb]
+\centering\includegraphics[width=\linewidth]{substitution}
+\caption{Cost of advance nomination under locked menus, in $10^{-3}$. Each contrast subtracts the comparator from All. Bands and whiskers give pointwise 95\% paired $t$ intervals over 500 seeds. (a) Gaussian linear response with increasing proxy correlation. (b) Two-sided thresholds and sign interactions at $\rho=0.90$.}
+\label{fig:sweep}
+\end{figure}
+
+At $\rho=0.95$, breaking ties within $I$ reduced mean cost from $62.38$ to $54.89$, and searching outside $I$ reduced it further to $50.59$ (Figure~\ref{fig:sweep}a). Under a nonlinear threshold-and-interaction response at $\rho=0.90$, the full linear fit scored $2.49$ units below the intercept and showed negligible nomination differences, whereas CART and LightGBM gained $69.44$ and $214.37$ units over the intercept and All cut nomination cost relative to Initial by 34\% and 29\%, respectively (Figure~\ref{fig:sweep}b), outperforming Mean by $1.20$ and $1.26$ units.
+
+\section{Discussion}
+
+A joint deletion preserves a choice of models. An advance nomination commits the decision maker to a partner for every possible withdrawal. The distinction matters most when one group can stand in for another and the predictor can exploit that substitution. A practical selection procedure starts with the optimal pairs, compares their members by worst conditional cost, and expands the search when Eq.~\eqref{eq:stop} leaves room for improvement. After selection, the largest component of loss in these experiments arose from deciding which surviving model to use. The loss decomposition makes the validation evidence at each model switch a natural target for improving the menu.
