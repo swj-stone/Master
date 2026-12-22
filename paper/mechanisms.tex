@@ -4,7 +4,7 @@
 Each seed from 900000 to 900499 generates four independent standard normal signals $X_g$, four independent standard normal draws $Z_g$ and independent standard normal noise $\epsilon$. Signal $X_g$ has proxy $\rho X_g+\sqrt{1-\rho^2}Z_g$. A random permutation assigns the eight variables to the eight groups. Each cohort contributes 128 rows for fitting and 128 for validation. We pool the fitting rows and construct separate cohort score tables. Within each seed, comparisons reuse the same underlying draws.
 
 \paragraph{A. Linear response.}
-Cohort A uses $Y=(1,0.75,0.5,0.25)^\top X+\epsilon$ and cohort D reverses the coefficients. We use the Gaussian coordinates on their original scale, tune the linear penalty as in Supplement~C and evaluate $\rho=0,0.1,\ldots,0.9,0.95,0.99$. Conditional on the fitted coefficients, each prediction error $E$ has a normal distribution with mean equal to the negative fitted intercept and variance determined by the signal and proxy covariance and the unit noise variance. With fitting response standard deviation $s$, the population utility is
+Cohort A uses $Y=(1,0.75,0.5,0.25)^\top X+\epsilon$ and cohort D reverses the coefficients. We use the Gaussian coordinates on their original scale, tune the linear penalty as in Appendix~\ref{app:protocol} and evaluate $\rho=0,0.1,\ldots,0.9,0.95,0.99$. Conditional on the fitted coefficients, each prediction error $E$ has a normal distribution with mean equal to the negative fitted intercept and variance determined by the signal and proxy covariance and the unit noise variance. With fitting response standard deviation $s$, the population utility is
 \[
  \Pr(|E|\le s)-s^{-2}\mathbb E[E^2\ind\{|E|\le s\}].
 \]
@@ -16,7 +16,7 @@ Set $\rho=0.90$ and $z_g=2\ind\{|X_g|>0.67448975\}-1$, where the cutoff is the u
  Y_A&=(1.6,1.2,0.8,0.4)^\top z+0.6\,\mathrm{sgn}(X_1X_2)+0.5\epsilon,\\
  Y_D&=(0.4,0.8,1.2,1.6)^\top z-0.6\,\mathrm{sgn}(X_3X_4)+0.5\epsilon .
 \end{align*}
-The two-sided thresholds and sign interactions have zero covariance with each individual predictor. For each seed the three families use common fitting standardization and 5,000 additional observations per cohort for external evaluation. Table~\ref{tab:simulation} reports the five rules used in both simulations. The pointwise intervals in Figure~3 use paired differences across seeds and a $t$ quantile with 499 degrees of freedom.
+The two-sided thresholds and sign interactions have zero covariance with each individual predictor. For each seed the three families use common fitting standardization and 5,000 additional observations per cohort for external evaluation. Table~\ref{tab:simulation} reports the five rules used in both simulations. The pointwise intervals in Figure~\ref{fig:sweep} use paired differences across seeds and a $t$ quantile with 499 degrees of freedom.
 
 \begin{table}[!htb]
 \centering\footnotesize
@@ -32,10 +32,10 @@ Study & Loss & Initial & Restricted & All & Mean & Center\\
 \end{tabular*}
 \end{table}
 
-\clearpage
+\FloatBarrier
 \section{The reference after a withdrawal}\label{app:reference}
 
-Suppose an external decision removes $h$. One service target retains every plan that was available before this event. A second compares the laboratory with a planner facing the same withdrawal. For a given share $t$, write
+Suppose an external decision removes $h$. One service target retains every plan that was available before this event. A second compares the decision maker with a planner facing the same withdrawal. For a given share $t$, write
 \[
  g(t)=\max_{|B|=2}\Phi_B(v(t)),\qquad
  g_h(t)=\max_{\substack{|B|=2\\h\in B}}\Phi_B(v(t)).
@@ -66,6 +66,3 @@ Study & Evaluate & Select $G$ & Select $H$ & $H-G$ & Changed \\
 \end{table}
 
 Table~\ref{tab:ref} shows how much a change of reference affects the selected group and its cost. Under strong linear substitution, the validation nominee sets changed in 86 of 500 draws. Selecting with $G$ gave a lower mean cost under either evaluation. At $\rho=0.95$ the paired 95\% interval for $H$ minus $G$ was $[0.16,1.18]$ under $G$ and $[0.03,1.05]$ under $H$, in table units.
-
-\paragraph{Interpretation of a stage increase.}
-Conditional costs also rise with additive scores. Suppose three groups contribute $0.1,0.3,0.6$ additively on one table. Removing two leaves one group at every positive size limit. The risks $(R_{12},R_{13},R_{23})$ equal $W(0,0.3,0.5)$. Group 2 costs zero initially but costs $0.2W$ more than group 1 once group 3 goes. The stage increase measures exposure to prior withdrawals. The simulations specify the substitute structure separately through the signal--proxy correlations.

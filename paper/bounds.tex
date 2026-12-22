@@ -1,4 +1,4 @@
-\section{Computation and sharpness of the transfer bounds}
+\section{Computation and sharpness of the transfer bounds}\label{app:bounds}
 
 \paragraph{Envelope scan in Algorithm 1.}
 For each size limit, keep a stack of active lines and the shares at which they start to win. Process the eligible lines in decreasing lexicographic order of their endpoints, favoring smaller models and then smaller subset masks for identical scores. Suppose the top line has endpoints $(a,b)$ and the next has $(x,y)$. Discard the new line when $x=a$ or $y\le b$. Otherwise its crossing with the top line is $(a-x)/[(a-x)+(y-b)]$. If the crossing is at or before the top line's start, pop that line and repeat. Push the new line with the surviving crossing as its start, using zero on an empty stack. Each eligible line enters and leaves the stack at most once. Storing switches as rational numbers preserves ties in the supplied scores.
@@ -23,7 +23,7 @@ The best challenger value is convex, so its endpoint chord bounds it from above.
 An endpoint decision $B$ has excess at most $U_B-\min_C E_C$. For $r<n$, if $U_B\le\min_{C\ne B}E_C$, then $B$ minimizes the exact risk. Advance nomination uses the full matrix of pair risks.
 
 \paragraph{Cost of exact evaluation.}
-Each predictor has 55 covariate splits across the eleven benchmark tasks, with 28 candidate pairs per split. Interior shares increased validation risk above endpoint risk for 302 of 1,540 Linear candidates, 432 for CART and 313 for LightGBM. The minimizing sets changed in 11, 15 and 10 splits, respectively, and the locked test losses differed in 7, 11 and 6 splits. Across the 165 predictor--split combinations the median times were 0.183\,ms for the endpoint bounds, 2.004\,ms for the exact risks and 0.044\,ms for the conditional indices, given the fitted tables.
+Each predictor has 55 covariate splits across the eleven benchmark tasks, with 28 candidate pairs per split. Interior shares increased validation risk above endpoint risk for 302 of 1,540 Linear candidates, 432 for CART and 313 for LightGBM. The minimizing sets changed in 11, 15 and 10 splits, respectively, and the locked test losses differed in 7, 11 and 6 splits. Across the 165 fitted panels the median times were 0.183\,ms for the endpoint bounds, 2.004\,ms for the exact risks and 0.044\,ms for the conditional indices, given the fitted tables.
 
 \subsection{Sharp examples for the deployment bounds}
 Let $\delta$ be the largest absolute change of any score at either endpoint. As in the main text, let $W=\sum_{j=1}^n w_j>0$. For $e_B=L(B)-R_u(B)$ and $\omega=\max_B e_B-\min_B e_B$, the excess loss of an optimal validation deletion is at most $\omega\le4W\delta$. For $r=2$, the excess cost of an optimal validation nominee is at most $2\omega\le8W\delta$. The following examples attain these bounds for individual minimizers.

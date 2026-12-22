@@ -1,4 +1,4 @@
-\section{Extended benchmark comparisons}
+\section{Extended benchmark comparisons}\label{app:extended}
 
 \begin{table}[!htb]
 \centering\footnotesize
@@ -12,9 +12,6 @@ Rule & Mean & Median & W/T/L & Fixed & $R_v$ & Random & 95\% interval \\
 \bottomrule
 \end{tabular*}
 \end{table}
-
-\paragraph{Reading the comparisons.}
-For each rule we average the worst loss of each tied decision before averaging rotations within each task. For example, Linear Segment has a lower locked loss than Center on seven tasks and a higher loss on four; the positive difference of their means reflects the magnitudes on those tasks. Every comparison in Table~\ref{tab:alljoint} pairs the same observations, groups and predictor family.
 
 \clearpage
 \begin{table}[!htb]
@@ -30,8 +27,8 @@ Rule & Mean & Median & W/T/L & Fixed & $R_v$ & Random & 95\% interval \\
 \end{tabular*}
 \end{table}
 
-\paragraph{When restricting the nominees suffices.}
-The validation certificate $g\ge c_I$ in Eq.~(7) held in 30 of 55 Linear rotations, 37 CART rotations and 25 LightGBM rotations. All selected a nominee outside $I$ in 3, 7 and 11 rotations, respectively. A small $g$ motivates checking outside nominees even when an initial member remains optimal: in the first Breast Cancer LightGBM rotation, $I=\{4,7\}$, $g=0.091$ and $c_I=0.299$ in table units, and group 4 remained the global minimizer after checking the other six groups.
+\paragraph{Certificate frequency.}
+The sufficient condition $g\ge c_I$ in Eq.~\eqref{eq:stop} certified an optimal nominee inside $I$ without outside search in 30 of 55 Linear rotations, 37 CART rotations and 25 LightGBM rotations; All selected a nominee outside $I$ in 3, 7 and 11 rotations, respectively.
 
 \begin{table}[!htb]
 \centering\footnotesize
@@ -70,7 +67,7 @@ $\alpha$ & $L$ & Ties & $L$ & Ties & $L$ & Ties\\
 Table~\ref{tab:quotas} varies the quota $\alpha$ with all fitted models held fixed. Even at each predictor's best quota ($\alpha=1$ for Linear and LightGBM, $\alpha=0.975$ for CART), threshold MinPI incurred higher mean loss than Segment ($14.72$, $21.61$ and $14.86$).
 
 \paragraph{Three withdrawals.}
-Reusing the cached 256-subset score tables, we ran Algorithm~1 with $r=3$ across all $\binom{8}{3}=56$ triples. Stage $k=1$ evaluates worst excess cost after one external withdrawal (with one completion remaining), and stage $k=2$ evaluates worst excess cost across all $\binom{7}{2}=21$ pairs of prior withdrawals. Averaging over groups and rotations, validation conditional costs $-P_i^{(k)}$ at stages $k=0,1,2$ rose monotonically from $(4.30,10.84,20.64)$ for Linear, $(5.48,12.82,20.87)$ for CART and $(4.29,10.54,18.70)$ for LightGBM in units of $10^{-3}$, confirming Theorem~1 on every group and rotation.
+Reusing the cached 256-subset score tables, we ran Algorithm~\ref{alg:segment} with $r=3$ across all $\binom{8}{3}=56$ triples. Stage $k=1$ evaluates worst excess cost after one external withdrawal (with one completion remaining), and stage $k=2$ evaluates worst excess cost across all $\binom{7}{2}=21$ pairs of prior withdrawals. Averaging over groups and rotations, validation conditional costs $-P_i^{(k)}$ at stages $k=0,1,2$ rose monotonically from $(4.30,10.84,20.64)$ for Linear, $(5.48,12.82,20.87)$ for CART and $(4.29,10.54,18.70)$ for LightGBM in units of $10^{-3}$, confirming Theorem~\ref{thm:prefix} on every group and rotation.
 
 \begin{table}[!htb]
 \centering\footnotesize
@@ -87,3 +84,23 @@ Predictor & $k$ & Initial & Restricted & All & Mean & Center & Proxy\\
 \end{table}
 
 In Table~\ref{tab:triple}, conditioning substantially lowered external cost relative to Initial at both stages, and recomputing the stage-two index ($-P_i^{(2)}$) improved over the stage-one Proxy across all three predictor families.
+
+\FloatBarrier
+\subsection{Greedy and single-model baselines without subset retraining}
+
+To compare exhaustive subset tables against lower-cost feature-selection and post-hoc attribution pipelines, we evaluated three external baselines on the same eleven benchmark tasks and locked deployment menus (Table~\ref{tab:external}). Sequential backward elimination \citep[SBE;][]{kohavi1997wrappers} starts from the full eight-group fit and greedily drops one group at a time by equal-share validation utility ($1+8+7=16$ subset fits for joint deletion; $1+8=9$ fits for one-step advance nomination). Grouped permutation feature importance \citep[PFI;][]{breiman2001random} and no-retraining ShapG \citep{zhao2025shapg,zhao2025complete} fit only the single full model $S=N$ per panel: PFI averages the validation utility drop over $20$ joint permutations of each group's columns, whereas ShapG constructs an eight-node complete-to-sparse group graph on the fitting fold and evaluates depth-one local neighborhoods under interventional group-permutation masking ($10$ background draws, zero subset refits), deleting or nominating the lowest-attributed groups.
+
+\begin{table}[!htb]
+\centering\footnotesize
+\caption{Comparison with greedy wrapper and single-model no-retraining baselines on the eleven benchmark tasks, in $10^{-3}$. Fits counts distinct subset models trained per panel (joint / nomination when different). The final column gives the paired 95\% task-bootstrap interval for All minus the row method on deployed nomination cost $C_i(L)$.}
+\label{tab:external}
+\setlength{\tabcolsep}{2.5pt}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lcrrrrr@{}}
+\toprule
+Method & Fits & Joint $L\downarrow$ & $\mathrm{Delete}\downarrow$ & $C_i(R_v)\downarrow$ & $C_i(L)\downarrow$ & 95\% interval \\
+\readrows external-baselines.tex
+\bottomrule
+\end{tabular*}
+\end{table}
+
+On both tree families, single-model ShapG achieved lower pure deletion loss ($\mathrm{Delete}$) than $16$-fit SBE ($4.15$ vs.\ $5.40$ on CART and $3.87$ vs.\ $5.92$ on LightGBM), while PFI matched or slightly lowered $\mathrm{Delete}$ on Linear and LightGBM. For advance nomination, All achieved the lowest attainable cost $C_i(R_v)$ and deployed cost $C_i(L)$ across all three predictor families, since single-model attributions measure reliance within the fixed full fit rather than substitute recovery after refitting.

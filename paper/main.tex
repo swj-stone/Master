@@ -38,20 +38,19 @@ Saint Petersburg, 199034, Russia \\
 
 \section{Introduction}
 
-A laboratory serves two clinics. It must retire two assays, and the clinics can request panels of different sizes. If the laboratory controls both retirements, it can evaluate every pair. If it must name one assay before learning which other assay a supplier will withdraw, the two members of the best pair may be far from interchangeable. An assay that is easy to replace today can become expensive to lose once its substitute disappears.
+Deploying machine learning under resource constraints often requires maintaining a menu of predictors across feature-budget limits rather than a single fixed model. Across clinical sites, sensor tiers, or regional populations, feature groups may need to be retired to reduce acquisition cost while the surviving menu continues to serve shifting cohort mixtures. Retiring features sequentially under external disruption, however, differs fundamentally from deleting a fixed set at once: two correlated groups can form the safest pair to drop together, yet carry asymmetric risks when one must be retired before an upstream withdrawal removes its substitute.
 
-A wrapper fits predictors on subsets of variables \citep{kohavi1997wrappers,xue2016survey}. Removing one group rules out every predictor that uses it. Even a model dominated in both size and accuracy may become the best surviving choice. Related work selects points on a given front \citep{kuhn2016} or under unknown preferences \citep{agarwal2017}, measures hypervolume regret \citep{pianosi2019} and studies coverage with uncertain benefits \citep{covering2022}. Our decision constrains a whole family of models through a single choice of unavailable groups.
+Standard feature selection searches for a single subset or ranks variables for recursive pruning \citep{kohavi1997wrappers,guyon2002gene,guyon2003introduction,chandrashekar2014survey}. When deployment budgets vary, multi-objective wrappers instead trace a Pareto front trading panel size against predictive loss \citep{zitzler1999multiobjective,deb2002fast,hamdani2007multi,xue2016survey}. Removing a variable group excludes every predictor using it across all budgets, so a model once dominated in both size and accuracy can become the best surviving choice. Related formulations select points on a fixed front \citep{kuhn2016} or under unknown linear preferences \citep{agarwal2017}, evaluate hypervolume regret \citep{pianosi2019} and solve robust covering problems with uncertain weights \citep{covering2022}. Here a single availability decision constrains a whole model family.
 
-Shapley and Banzhaf values average insertion gains across coalitions \citep{shapley1953value,banzhaf1965weighted}. MinShap studies informativeness across conditioning sets \citep{zheng2026minshap}. Criticality in a voting game concerns the withdrawals that make a member decisive \citep{criticality}. We fix the number of withdrawals and ask how much a commitment raises the risk of the best remaining plan.
+Cooperative game theory summarizes marginal contributions through the Shapley value and classical power indices \citep{shapley1953value,shapley1954method,banzhaf1965weighted,straffin1988shapley}. These indices underpin coalitional feature selection and removal-based model explanations \citep{cohen2007feature,lundberg2017unified,kulynych2017feature,covert2021explaining,verhaeghe2022powershap}, while graph-based methods such as ShapG and its complete-to-sparse construction exploit feature-correlation networks to scale Shapley attribution \citep{zhao2025shapg,zhao2025complete}. Averaging gains across coalitions, however, dilutes worst-case exposure when correlated substitutes interact \citep{grabisch1999axiomatic,kumar2020problems}. MinShap instead examines minimal informativeness across conditioning sets \citep{zheng2026minshap}, and voting criticality counts withdrawals that render a player decisive \citep{criticality}.
 
-To answer this question, we evaluate restrictions on the model class \citep{williamson2023general} by minimax regret \citep{wang2003,viappiani2009} over the clinics' unknown workload shares. A conditional min-marginal index translates the resulting pair risks into the cost of an advance nomination. We show why the optimal pairs and average contributions can leave that nomination undetermined, give an exact algorithm for the full interval of shares, and separate the cost of losing models from the cost of selecting among those that survive.
+We model feature deletions as restrictions on the surviving predictor class \citep{williamson2023general} and evaluate them by minimax regret \citep{savage1951theory,wang2003,viappiani2009} over unknown cohort mixture shares. Our main contributions are threefold. First, we define a conditional min-marginal power index for advance feature nomination, prove that optimal pairs, threshold profiles, and Shapley or Banzhaf averages cannot identify the safest nominee, and derive a validation certificate that prunes outside candidates. Second, we develop an exact upper-envelope scanning algorithm over two-cohort mixtures that jointly computes worst-case regrets, conditional indices, and budget-specific deployment menus, while decomposing deployment loss into attainable-performance loss and model-selection error. Third, across tabular benchmarks and controlled linear and nonlinear substitution experiments with Linear, CART, and LightGBM predictors, we show that exact segment menus and conditional min-marginal nomination consistently outperform threshold rules, coalitional averages, greedy elimination, and single-model post-hoc attributions.
 
 \input{commitment}
 \input{solvers}
 \input{regret-study}
 
 \FloatBarrier
-\clearpage
 \input{declarations}
 \begingroup
 \small
@@ -59,5 +58,28 @@ To answer this question, we evaluate restrictions on the model class \citep{will
 \bibliographystyle{icomp2026_conference}
 \bibliography{icomp2026_conference,baselines,availability,regret}
 \endgroup
-\end{document}
 
+\clearpage
+\appendix
+\setcounter{equation}{0}
+\setcounter{theorem}{0}
+\setcounter{table}{0}
+\setcounter{figure}{0}
+\renewcommand{\theHequation}{app.\arabic{equation}}
+\renewcommand{\theHtheorem}{app.\arabic{theorem}}
+\renewcommand{\theHtable}{app.\arabic{table}}
+\renewcommand{\theHfigure}{app.\arabic{figure}}
+\renewcommand{\thetheorem}{A\arabic{theorem}}
+\renewcommand{\theequation}{A\arabic{equation}}
+\renewcommand{\thetable}{A\arabic{table}}
+
+\input{proofs}
+\input{bounds}
+\clearpage
+\input{design}
+\clearpage
+\input{results-extra}
+\FloatBarrier
+\input{mechanisms}
+\FloatBarrier
+\end{document}

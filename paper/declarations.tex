@@ -1,5 +1,8 @@
+\section*{Limitations}
+Exact score-table construction fits $2^n$ group-subset predictors per rotation ($n=8$ in our experiments), so larger group counts require graph-sparse or adaptive coalition approximations rather than exhaustive enumeration. Our exact envelope scan models deployment shift along mixtures of two cohorts; extending exact regret evaluation to $m>2$ cohorts replaces the one-dimensional scan with upper-envelope evaluation over an $(m-1)$-simplex. Finally, our experiments assign uniform unit cost to pre-specified feature groups, whereas heterogeneous acquisition costs or overlapping group constraints require weighted budget limits in Eq.~\eqref{eq:front}.
+
 \section*{Impact Statement}
-The laboratory example illustrates how a change in feature availability affects model choice. Our experiments use equal-cost statistical groups and constructed population shifts. A small average loss can conceal a large loss for a less frequent patient group. Assessing whether a clinical test can safely be withdrawn requires clinical review, actual measurement costs and separate estimates of performance and uncertainty for each affected population.
+Multi-site diagnostic and resource-constrained applications motivate evaluating how feature availability affects model choice. Our experiments use equal-cost statistical groups and constructed population shifts. A small average loss can conceal a large loss for a less frequent patient group. Assessing whether a clinical test can safely be withdrawn requires clinical review, actual measurement costs and separate estimates of performance and uncertainty for each affected population.
 
 \section*{AI Disclosure Statement}
 We used OpenAI GPT-6.3-Astra and Google Gemini Carbon to polish text and write code; we verified all code and results and take full responsibility for them.

@@ -8,3 +8,5 @@ matplotlib>=3.8
 PyYAML>=6.0
 joblib>=1.4
 threadpoolctl>=3.5
+networkx>=3.0
+shapG>=0.16

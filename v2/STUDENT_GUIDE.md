@@ -1,94 +1,97 @@
-# MinPI 第二版两阶段解耦实验 —— 学生运行指南
+# MinPI 第二版两阶段解耦实验 —— 学生运行与论文修改指南
 
-本目录（`v2/`）已完整实现论文第 4 节重构所需的**两阶段解耦实验流水线**（三类基模型 `Linear` / `CART` / `LightGBM`、14 个候选真实任务统一体检与准入、上游 $r=2$ 成对风险与菜单损失分解、下游 $r=2$ / $r=3$ 提前提名及 $g \ge c_I$ 判据统计、500 配对种子仿真 A & 仿真 B、以及全部 LaTeX 表格和 PDF/PNG 图表生成）。
+## 〇、 放置位置（重要！）
 
-所有新增脚本与输出均隔离在 `v2/` 内，**不会改动原始仓库的任何封存文件**。
+将收到的 **`v2` 文件夹**直接放进你本地原有的 **`MinPI` 项目根目录**下，使其与原有的 `code/`、`data/`、`configs/`、`paper/`、`icml/` 处于同一级目录：
+
+```text
+MinPI/
+├── code/
+├── configs/
+├── data/
+├── icml/
+├── paper/
+├── reproduce.py
+└── v2/                         <-- 放在这里
+    ├── STUDENT_GUIDE.md        <-- 本运行说明
+    ├── AGENT_PAPER_REVISION_GUIDE.md  <-- 跑完实验后交给你的 AI Agent 改论文的完整指令书
+    ├── requirements-v2.txt
+    ├── run_v2.py
+    ├── protocol.py
+    ├── menus_and_eval.py
+    ├── stage1_build_tables.py
+    ├── stage2_evaluate_rules.py
+    ├── stage3_simulations.py
+    └── stage4_tables_figures.py
+```
 
 ---
 
-## 一、 使用上级共享环境
+## 一、 环境准备（约 1 分钟）
 
-本工作区的实验目录是 `Icomp`，解释器统一使用上级 `Paper/venv`。在 `Icomp` 中运行以下命令。已安装的依赖可以复用，运行前确认四项追加任务的原始文件位于 `data/statsmodels/datasets/`。
+建议使用 **Python 3.11–3.13**，在 `MinPI` 根目录下安装依赖（比旧版仅多了一个 `lightgbm`）：
 
-### Windows PowerShell
-
-```powershell
-$py = (Resolve-Path ..\venv\Scripts\python.exe).Path
-& $py -m pip install -r v2/requirements-v2.txt
+### Linux / macOS (bash / zsh)
+```bash
+cd MinPI
+python3 -m venv .venv_v2
+source .venv_v2/bin/activate
+pip install -U pip
+pip install -r v2/requirements-v2.txt
 ```
 
-### Linux / macOS
-
-```bash
-source ../venv/bin/activate
+### Windows (PowerShell)
+```powershell
+cd MinPI
+py -3 -m venv .venv_v2
+.\.venv_v2\Scripts\Activate.ps1
+python -m pip install -U pip
 python -m pip install -r v2/requirements-v2.txt
 ```
 
-后续示例中的 `python` 代表上级共享环境的解释器。在 PowerShell 中使用 `& $py`，例如 `& $py -B v2/run_v2.py all --workers 8`。
-
 ---
 
-## 二、 运行前快速自检（强烈建议先跑这两条，共约 30 秒）
+## 二、 运行前 30 秒快速自检
 
-1. **检查环境与 14 个本地数据集 SHA-256 完整性（约 2 秒）**：
+1. **检查目录位置、Python 依赖与 14 个本地数据集 SHA-256 完整性（约 2 秒）**：
    ```bash
    python -B v2/run_v2.py check
    ```
-2. **冒烟测试（约 15 秒，在小数据单折 + 6 个仿真种子上跑通 Stage 1 → 4 全链路及画图）**：
+2. **全链路冒烟测试（约 15 秒，在小数据单折 + 6 个仿真种子上跑通 Stage 1 → 4 并生成测试表图）**：
    ```bash
    python -B v2/run_v2.py smoke --workers 4
    ```
-   看到 `Smoke test passed!` 表示三个小任务和六个仿真种子的四阶段试运行通过。
+   看到 `Smoke test passed!` 即代表环境完全正常。
 
-*(可选)* 若想在跑全量 256 子集前先花 ~30 秒查看 14 个任务在三类基模型下的空模型 $u_\emptyset$ 与全模型 $u_N$ 体检表：
+*(可选)* 若想在跑全量 256 子集前先花 ~30 秒查看 14 个任务在三类模型下的空模型 $u_\emptyset$ 与全模型 $u_N$ 信号体检表：
 ```bash
 python -B v2/run_v2.py audit --workers 8
 ```
 
 ---
 
-## 三、 正式运行全量实验并打包结果（一键命令）
+## 三、 一键跑完全量实验
 
-将 `--workers 8` 改为你机器的**物理 CPU 核心数**（例如 8 核设 `8`、16 核服务器设 `16`；脚本内部已自动将每个进程的 BLAS/OpenMP/LightGBM 线程锁为 `1`，不会发生线程争抢）：
+将 `--workers 8` 替换为你机器的**物理 CPU 核数**（例如 8 核设 `8`、16 核服务器设 `16`；代码内部已自动把每个子进程的 BLAS / OpenMP / LightGBM 线程数锁为 `1`，不会发生多线程争抢）：
 
 ```bash
 python -B v2/run_v2.py all --workers 8
 ```
 
-### 各阶段说明与断点续跑机制
-`all` 会依次自动执行以下 5 步（也可单独把 `all` 换成对应子命令分步执行）：
-
-| 子命令 | 作用 | 8–16 核预计耗时 |
-|---|---|---|
-| `stage1` | 训练并缓存 14 个任务 × 5 折 × 3 类基模型 × 256 子集得分向量（Fraud 已固定 1:4 分层欠采样）。**支持断点续跑**：每跑完一个 `(task, fold)` 立即原子落盘到 `v2/outputs/stage1/`，中途断电重跑会自动跳过已完成面板（`Gisette` 与 `ISOLET` 维度/类别最高，耗时占大头，属正常现象）。 | 约 15–35 分钟 |
-| `stage2` | 读取 Stage 1 缓存的 `(256,)` 向量：先严格锁定验证集决策与有理数菜单（生成 `lock.json` / `lock.sha256`），再按测试集信号做准入筛选（$N\ge 350$ 且 $\max\Delta u \ge 0.02$）、$r=2$ 上下游评估、50,000 次配对任务级 Bootstrap、$g\ge c_I$ 触发率、参照目标 $H$ 及零成本 $r=3$ 序列扩展。 | 约 5–15 秒 |
-| `stage3` | 运行统一 500 配对种子的两组受控仿真：**仿真 A**（高斯线性信号-代理对，12 个 $\rho\in[0,0.99]$，解析总体风险）与 **仿真 B**（非线性参考区间阈值+交互替代对，$\rho=0.90$，Linear / CART / LightGBM 同数据对比）。 | 约 2–6 分钟 |
-| `stage4` | 从 Stage 2/3 汇总表自动生成正文 Table 1–2、Figure 1–3（同时输出矢量 `.pdf` 与 300 DPI `.png`）及 4 张附录 LaTeX 表，保存在 `v2/outputs/paper_assets/`。 | 约 3 秒 |
-| `package` | 自动将 `stage1`、`stage2`、`stage3`、`paper_assets` 打包为单个压缩包 `v2/outputs/v2_results_for_paper.zip` 并打印其 SHA-256。 | 约 2 秒 |
+- **自动断点续跑**：`stage1` 每算完一个 `(task, fold)` 面板就会立即原子落盘到 `v2/outputs/stage1/`。如果中途关机或中断，重新运行上面的命令会自动跳过已算完的面板继续跑（`gisette` 5,000 维与 `isolet` 26 分类最耗时，属正常现象）。
+- 全部完成后，结果会自动输出到：
+  - `v2/outputs/stage1/`：14 个任务 × 5 折 × 3 类基模型的 `(256,)` 验证与测试得分表
+  - `v2/outputs/stage2/`：准入体检表、严格验证集决策锁 `lock.json`、$r=2$ 上下游统计表、50,000 次 Bootstrap 置信区间、$g \ge c_I$ 触发率、参照目标 $H$ 及 $r=3$ 序列提名汇总 CSV
+  - `v2/outputs/stage3/`：500 配对种子仿真 A（线性替代 $\rho$ 扫描）与仿真 B（非线性替代三模型对比）汇总 CSV
+  - `v2/outputs/paper_assets/`：自动渲染好的正文 Table 1–2、Figure 1–3（`.pdf` + `.png`）及 4 张附录 LaTeX 表
+  - `v2/outputs/v2_results_for_paper.zip`：上述全部成果的打包备份
 
 ---
 
-## 四、 原流程的结果包
+## 四、 实验跑完后：让你的 AI Agent 自动修改并编译论文
 
-实验全部跑完后，控制台末尾会打印：
-```text
-Packaged ... result files -> .../v2/outputs/v2_results_for_paper.zip
-  Size   : ... MB
-  SHA-256: ...
-```
-**`v2/outputs/v2_results_for_paper.zip`** 包含缓存的 256 维得分表、验证集决策锁、CSV 统计汇总、LaTeX 表格源码及 PDF/PNG 图表。单独执行 `& $py -B v2/run_v2.py package` 可重建该文件。计时字段和 ZIP 时间戳会影响文件摘要。
+本文件夹内已经为你写好了一份精确到每个文件、每张表图、每个公式编号和版面页数限制的 Agent 改稿规范：**`v2/AGENT_PAPER_REVISION_GUIDE.md`**。
 
-## 五、 复核旧实验、重建交互结果页
+等 `python -B v2/run_v2.py all --workers ...` 跑完后，在 `MinPI` 根目录下打开你的 Coding Agent（Claude Code / Codex / Cursor / Antigravity 等），**直接把下面这段话发给你的 Agent 即可**：
 
-沿用上级共享解释器和原项目里的 `code/`、`data/`、`configs/` 与 `analysis/`。在 `Icomp` 或已解压的上一版完整复现目录中执行。若使用增量包，直接浏览其中的 `v2/outputs/results.html` 即可查看结果。复算时在原项目的副本中解压增量包，保留原始实验档案。
-
-```powershell
-$py = (Resolve-Path ..\venv\Scripts\python.exe).Path
-& $py -B -X utf8 v2/replay_reference.py --workers 2
-& $py -B -X utf8 v2/extend_v2.py
-& $py -B -X utf8 v2/build_view.py
-```
-
-首条命令复算仿真 A 的 G/H 参照对照。第二条命令核对主实验和补充实验，生成 `outputs/extended/`。若重跑 Stage 2–4，请先更新原流程结果包，再执行补充复核。重跑计时会更新决策锁。若验证选择发生变化，脚本会停止，此时保留旧结果，在没有 `v2/outputs/` 的工作副本中复算。已有 Stage 1 缓存可被 `all` 复用，独立从头训练也应使用空输出目录。第三条命令重建结果页。
-
-本地兼容修改位于 `stage3_simulations.py`。在 Windows 多进程下通过 `scipy.special` 模块调用 `ndtr`，沿用原来的高斯积分公式。补充分析口径见 [复核方案](SUPPLEMENT_PROTOCOL.md)。
+> 实验已经全部跑完，结果和生成的表图都在 `v2/outputs/` 目录下。请先完整阅读 `v2/AGENT_PAPER_REVISION_GUIDE.md` 以及 `v2/outputs/stage2/`、`v2/outputs/stage3/`、`v2/outputs/paper_assets/` 中的真实实验数据，然后严格按照 `v2/AGENT_PAPER_REVISION_GUIDE.md` 的要求，同步更新 `paper/`（单栏署名版正文与补充材料）和 `icml/`（双栏匿名合订版）两套 LaTeX 源码，并用 `latexmk -pdf` 编译验证：确保两套正文均严格不超过 8 页、所有正文数字与 CSV 完全一致、无任何编译错误或引用缺失。

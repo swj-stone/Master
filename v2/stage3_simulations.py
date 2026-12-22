@@ -45,7 +45,7 @@ from typing import Any
 
 from joblib import Parallel, delayed
 import numpy as np
-from scipy import special
+from scipy.special import ndtr
 from scipy.stats import t as student_t
 from threadpoolctl import threadpool_limits
 
@@ -178,8 +178,7 @@ def _analytic_clipped_gaussian_utility(
     b = (s - mu) / sigma_z
     phi_a = np.exp(-0.5 * a * a) / math.sqrt(2.0 * math.pi)
     phi_b = np.exp(-0.5 * b * b) / math.sqrt(2.0 * math.pi)
-    # Import the module so loky workers resolve the ufunc by its module name.
-    prob = special.ndtr(b) - special.ndtr(a)
+    prob = ndtr(b) - ndtr(a)
 
     val = (
         (1.0 - (mu * mu + v) / fit_variance) * prob

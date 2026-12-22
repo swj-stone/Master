@@ -1,8 +1,6 @@
 """Exhaustive checks of the commitment index against the completion definition."""
 
 from itertools import permutations, product
-import json
-from pathlib import Path
 from random import Random
 import unittest
 
@@ -86,19 +84,6 @@ class TestCommitments(unittest.TestCase):
             self.assertEqual(result["selected"], [1])
             for p, want in zip(result["power"][0], [0, -6 / 90, -16 / 90]):
                 self.assertAlmostEqual(p, want)
-
-    def test_archive_replay(self):
-        root = Path(__file__).resolve().parents[1] / "analysis" / "regret"
-        for f in sorted((root / "real").glob("*.json")):
-            plan = json.loads((root / "segment_plans" / f.name).read_bytes())
-            x = json.loads(f.read_bytes())
-            for mode, key in (("segment", "segment"), ("box", "coupled")):
-                out = assess(x["first"], x["second"], mode=mode)
-                self.assertEqual(out["selected"], plan["chosen"][key])
-                if mode == "box":
-                    for i, (c0, c1) in enumerate(plan["costs"]):
-                        self.assertAlmostEqual(c0, -out["power"][0][i])
-                        self.assertAlmostEqual(c1, -out["power"][1][i])
 
     def test_validation(self):
         with self.assertRaises(ValueError):

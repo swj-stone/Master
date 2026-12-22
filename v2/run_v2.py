@@ -57,7 +57,25 @@ def _run_py(script_name: str, *extra_args: str) -> None:
     subprocess.run(cmd, cwd=ROOT, env=env, check=True)
 
 
+def _verify_repo_placement() -> None:
+    """Ensure `v2/` was placed directly inside the original MinPI repository root."""
+    required = [
+        ROOT / "code" / "segment.py",
+        ROOT / "code" / "commitment.py",
+        ROOT / "data" / "raw",
+        ROOT / "configs",
+    ]
+    missing = [str(p.relative_to(ROOT)) for p in required if not p.exists()]
+    if missing:
+        raise FileNotFoundError(
+            "目录位置错误 (Incorrect directory placement)!\n"
+            f"当前 v2 所在父目录 {ROOT} 缺少原始仓库文件: {missing}\n"
+            "请将收到的 `v2` 文件夹直接放入原始 `MinPI` 项目根目录下（即 `MinPI/v2/`，与 `code/`、`data/`、`configs/`、`paper/`、`icml/` 同级）后再运行。"
+        )
+
+
 def check_environment() -> None:
+    _verify_repo_placement()
     print("=== Checking Python interpreter & required packages ===", flush=True)
     print("Python:", sys.version.replace("\n", " "), flush=True)
     missing = []
@@ -115,6 +133,34 @@ def package_results(out_root: Path, zip_path: Path) -> None:
     )
 
 
+def sync_paper_assets(assets_dir: Path) -> None:
+    """Copy Stage 4 `.tex`/`.pdf` assets to `paper/` and `.tex`/`.png` assets to `icml/`."""
+    _verify_repo_placement()
+    if not assets_dir.exists():
+        raise FileNotFoundError(
+            f"Assets directory not found: {assets_dir}. Run `stage4` or `all` first."
+        )
+    paper_dir = ROOT / "paper"
+    icml_dir = ROOT / "icml"
+    import shutil
+
+    copied_paper, copied_icml = 0, 0
+    for f in sorted(assets_dir.iterdir()):
+        if not f.is_file():
+            continue
+        if f.suffix in (".tex", ".pdf") and paper_dir.exists():
+            shutil.copy2(f, paper_dir / f.name)
+            copied_paper += 1
+        if f.suffix in (".tex", ".png") and icml_dir.exists():
+            shutil.copy2(f, icml_dir / f.name)
+            copied_icml += 1
+    print(
+        f"Synced {copied_paper} files (.tex/.pdf) -> {paper_dir}\n"
+        f"Synced {copied_icml} files (.tex/.png) -> {icml_dir}",
+        flush=True,
+    )
+
+
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument(
@@ -127,6 +173,9 @@ def main() -> None:
             "stage2",
             "stage3",
             "stage4",
+            "external",
+            "paper-assets",
+            "sync-assets",
             "package",
             "all",
         ),
@@ -163,6 +212,7 @@ def main() -> None:
     )
     args = ap.parse_args()
 
+    _verify_repo_placement()
     t0 = perf_counter()
     w_str = str(max(1, args.workers))
     out_root = V2_DIR / "outputs"
@@ -257,6 +307,15 @@ def main() -> None:
     elif args.mode == "stage4":
         _run_py("stage4_tables_figures.py")
 
+    elif args.mode == "external":
+        _run_py("build_external_table.py")
+
+    elif args.mode == "paper-assets":
+        _run_py("build_paper_v2_assets.py")
+
+    elif args.mode == "sync-assets":
+        sync_paper_assets(out_root / "paper_assets")
+
     elif args.mode == "package":
         package_results(out_root, out_root / "v2_results_for_paper.zip")
 
@@ -280,6 +339,8 @@ def main() -> None:
         )
         _run_py("stage3_simulations.py", "--workers", w_str)
         _run_py("stage4_tables_figures.py")
+        _run_py("build_external_table.py")
+        _run_py("build_paper_v2_assets.py")
         package_results(out_root, out_root / "v2_results_for_paper.zip")
 
     print(f"\n[{args.mode}] finished in {perf_counter() - t0:.2f}s.", flush=True)

@@ -46,9 +46,9 @@ For $s=n-r$, each deletion leaves $m=2^s$ candidate models. Algorithm~\ref{alg:s
 \end{algorithmic}
 \end{algorithm}
 
-Given the surviving lists and $Q=|\bigcup_B K_B|\le 2+2p(m-1)$, sorting and scanning take $O(pm(s+1))$ operations. Sorting and evaluating the pooled shares costs $O(Q\log Q+Qpm)$. The recursion examines $\sum_{k=0}^{r-1}(n-k)\binom nk$ marginals, or $n^2$ when $r=2$. These costs follow construction of the $2^n$ subset scores. Supplement~B describes the scan.
+Given the surviving lists and $Q=|\bigcup_B K_B|\le 2+2p(m-1)$, sorting and scanning take $O(pm(s+1))$ operations. Sorting and evaluating the pooled shares costs $O(Q\log Q+Qpm)$. The recursion examines $\sum_{k=0}^{r-1}(n-k)\binom nk$ marginals, or $n^2$ when $r=2$. These costs follow construction of the $2^n$ subset scores. Appendix~\ref{app:bounds} describes the scan.
 
-The Endpoints rule minimizes the larger of the two endpoint regrets. Supplement~B bounds its excess using the endpoint winners and reports how often interior shares changed the decision.
+The Endpoints rule minimizes the larger of the two endpoint regrets. Appendix~\ref{app:bounds} bounds its excess using the endpoint winners and reports how often interior shares changed the decision.
 
 \subsection{Evaluating the chosen models}
 
@@ -85,4 +85,4 @@ For $r=2$, the best partner risk $m_h$ changes by an amount between the smallest
  \quad\text{for }\hat\imath\in\arg\min_i C_i(R_u).
  \label{eq:stable}
 \end{equation}
-Supplement~B gives examples attaining $4W\delta$ for deletion and $8W\delta$ for nomination.
+Appendix~\ref{app:bounds} gives examples attaining $4W\delta$ for deletion and $8W\delta$ for nomination.
