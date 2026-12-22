@@ -41,6 +41,34 @@ def fmt_ci(lo: float, hi: float) -> str:
     return f"[{fmt_num(lo)}, {fmt_num(hi)}]"
 
 
+def simulation_table(linear: pd.DataFrame, nonlinear: pd.DataFrame) -> str:
+    """Render Table A8, determining minima before rounding to paper units."""
+    methods = ["initial", "restricted", "all", "mean", "center"]
+    rows = []
+    for title, frame, family, rho in (
+        ("A, 0", linear, "linear", 0.0),
+        ("A, .95", linear, "linear", 0.95),
+        ("B, Linear", nonlinear, "linear", 0.9),
+        ("B, CART", nonlinear, "cart", 0.9),
+        ("B, LightGBM", nonlinear, "lgbm", 0.9),
+    ):
+        if rows:
+            rows.append(r"\addlinespace[2pt]")
+        sample = frame[(frame["family"] == family) & np.isclose(frame["rho"], rho)]
+        means = sample.pivot(index="metric", columns="method", values="mean")
+        for metric, label in (("L", "$L$"), ("Fixed", "Fixed"), ("Rv", "$R_v$")):
+            costs = means.loc[metric, methods] * 1000
+            if not np.isfinite(costs).all():
+                raise ValueError(f"Missing simulation cost for {title}, {metric}")
+            cells = [title if metric == "L" else "", label]
+            best = costs.min()
+            for value in costs:
+                text = f"{value:.2f}"
+                cells.append(r"\textbf{" + text + "}" if value == best else text)
+            rows.append(" & ".join(cells) + r" \\")
+    return "\n".join(rows) + "\n"
+
+
 def apply_gnuplot_rc() -> None:
     """Configure Matplotlib to match classic Gnuplot pdfcairo border, inward ticks, and serif type."""
     plt.rcParams.update(
@@ -357,8 +385,19 @@ def main() -> None:
             )
     (PAPER_ASSETS_DIR / "triple.tex").write_text("\n".join(tr_lines) + "\n", encoding="utf-8")
 
-    # 6. compare-ref.tex
-    if (SUPPLEMENTARY_DIR / "cross_reference_panels.csv").exists() and (SUPPLEMENTARY_DIR / "simA_reference_summary.csv").exists():
+    # Simulation A and B are summarized independently of the benchmark pool.
+    sim_a = SIMULATIONS_DIR / "simA_summary.csv"
+    sim_b = SIMULATIONS_DIR / "simB_summary.csv"
+    if sim_a.is_file() and sim_b.is_file():
+        (PAPER_ASSETS_DIR / "simulation.tex").write_text(
+            simulation_table(pd.read_csv(sim_a), pd.read_csv(sim_b)), encoding="utf-8"
+        )
+
+    # Earlier releases stored the simulation reference in supplementary/.
+    sim_reference = SIMULATIONS_DIR / "simA_reference_summary.csv"
+    if not sim_reference.is_file():
+        sim_reference = SUPPLEMENTARY_DIR / sim_reference.name
+    if (SUPPLEMENTARY_DIR / "cross_reference_panels.csv").exists() and sim_reference.is_file():
         cr = pd.read_csv(SUPPLEMENTARY_DIR / "cross_reference_panels.csv")
         cr11 = cr[cr["task_id"].isin(main_ids) & (cr["regime"] == "pc") & (cr["metric"] == "L")]
         cref_lines = []
@@ -377,7 +416,7 @@ def main() -> None:
                 else:
                     cref_lines.append(f" & ${tgt}$ & {sg:.2f} & {sh:.2f} & {fmt_num(hm_g)} & \\\\")
 
-        sim_ref = pd.read_csv(SUPPLEMENTARY_DIR / "simA_reference_summary.csv")
+        sim_ref = pd.read_csv(sim_reference)
         sr95 = sim_ref[(np.isclose(sim_ref["rho"], 0.95)) & (sim_ref["metric"] == "L")]
         for idx_t, tgt in enumerate(["G", "H"]):
             rt = sr95[sr95["target"] == tgt].iloc[0]
@@ -385,7 +424,7 @@ def main() -> None:
             sh = rt["H_all"] * 1000
             hm_g = rt["H_minus_G"] * 1000
             if idx_t == 0:
-                chg = int(round(rt["changed"] * 500)) if rt["changed"] <= 1.0 else int(rt["changed"])
+                chg = int(rt["changed"])
                 cref_lines.append(
                     f"A, $\\rho=0.95$ & ${tgt}$ & {sg:.2f} & {sh:.2f} & {fmt_num(hm_g)} & {chg} \\\\"
                 )

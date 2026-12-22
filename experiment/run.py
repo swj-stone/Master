@@ -29,16 +29,19 @@ from experiment.paths import (
 )
 
 COMMANDS = {
+    "prepare-data": "Acquire the ten local CSVs and verify their checksums",
     "check": "Verify Python dependencies and the 14 datasets",
     "smoke": "Run three small tasks and six seeds in result/smoke",
     "audit": "Fit just the empty and full models to check task suitability",
     "fit": "Fit and cache subset scores",
     "evaluate": "Lock validation decisions and evaluate deletion and nomination rules",
+    "supplementary": "Compute threshold sensitivity and alternative withdrawal references",
     "simulate": "Run the paired simulations",
     "diagnostics": "Render diagnostic plots and tables",
     "external": "Compare SBE, PFI and ShapG with the proposed rules",
     "paper-assets": "Rebuild manuscript figures and tables in result/paper_assets",
     "package": "Bundle the available results, excluding smoke tests",
+    "verify": "Check ten paper tables and the external baselines on matching folds",
     "all": "Run the full pipeline including external baselines and reports",
 }
 STAGE_ALIASES = {
@@ -67,6 +70,10 @@ RESULT_FOLDERS = (
     BASELINES_DIR,
     DIAGNOSTICS_DIR,
     PAPER_ASSETS_DIR,
+)
+PUBLISHED_TABLES = (
+    "rows-joint", "rows-nomination", "tasks", "detail-joint", "detail-nomination",
+    "parts", "quotas", "triple", "external-baselines", "simulation", "compare-ref",
 )
 
 
@@ -142,6 +149,32 @@ def package_results() -> Path:
     return archive
 
 
+def verify_results(*, published: bool = False) -> None:
+    """Compare table rows at publication precision, independent of line endings."""
+    archive = RESULT_DIR / "experiment_results.zip"
+    if not archive.is_file():
+        raise SystemExit(f"Missing {archive}. Run python -m experiment all first.")
+    errors = []
+    with zipfile.ZipFile(archive) as bundle:
+        for table in PUBLISHED_TABLES:
+            filename = f"{table}.tex"
+            key = f"{PAPER_ASSETS_DIR.name}/{filename}"
+            if key not in bundle.namelist():
+                errors.append(f"Missing {key} in the archive")
+                continue
+            reference = ROOT / "paper" / filename
+            if table == "external-baselines" and not published:
+                reference = ROOT / "experiment" / "tests" / "fixtures" / filename
+                print("Table A7 uses the same-fold reference. PFI and ShapG differ from the paper.")
+            expected = reference.read_text(encoding="utf-8")
+            actual = bundle.read(key).decode("utf-8")
+            if actual.split() != expected.split():
+                errors.append(f"{key} differs from {reference.relative_to(ROOT).as_posix()}")
+    if errors:
+        raise SystemExit("\n".join(errors))
+    print(f"Verified {len(PUBLISHED_TABLES)} tables in {archive}.")
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(
         prog="python -m experiment",
@@ -178,7 +211,13 @@ def main() -> None:
     parser.add_argument(
         "--overwrite", action="store_true", help="Recompute cached subset scores"
     )
+    parser.add_argument(
+        "--published", action="store_true",
+        help="For verify, compare Table A7 with the paper's original rows as well",
+    )
     args = parser.parse_args()
+    if args.published and args.command != "verify":
+        parser.error("--published applies to verify")
     if args.workers < 1:
         parser.error("--workers must be positive")
     start = perf_counter()
@@ -187,6 +226,8 @@ def main() -> None:
     fraud = ("--fraud-neg-ratio", str(args.fraud_neg_ratio))
     cutoffs = ("--min-n", str(args.min_n), "--min-delta-u", str(args.min_delta_u))
 
+    if command == "prepare-data":
+        run_module("benchmarks.prepare_data")
     if command in {"external", "all", "check"}:
         check_imports(BASELINE_IMPORTS, required=command != "check")
     if command in {"check", "all"}:
@@ -227,6 +268,8 @@ def main() -> None:
         run_module("fit_subsets", *workers, *fraud, *extra)
     if command in {"evaluate", "all"}:
         run_module("evaluate_rules", *cutoffs)
+    if command in {"supplementary", "all"}:
+        run_module("reports.supplementary")
     if command in {"simulate", "all"}:
         run_module("simulations", *workers)
     if command in {"diagnostics", "all"}:
@@ -237,6 +280,8 @@ def main() -> None:
         run_module("reports.paper_assets")
     if command in {"package", "all"}:
         package_results()
+    if command == "verify":
+        verify_results(published=args.published)
     print(f"{command} finished in {perf_counter() - start:.2f}s.")
 
 

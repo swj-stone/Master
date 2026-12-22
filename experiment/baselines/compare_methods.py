@@ -15,6 +15,7 @@ for _k in (
     os.environ[_k] = "1"
 
 import json
+from hashlib import sha256
 from statistics import fmean
 from time import perf_counter
 from typing import Any
@@ -40,6 +41,7 @@ from experiment.algorithms.decision_rules import decompose_menus_exact, score_r2
 from experiment.benchmarks.protocol import (
     FAMILIES,
     N_GROUPS,
+    check_panel_alignment,
     SEED,
     load_unified_task,
     prepare_panel,
@@ -110,14 +112,22 @@ def eval_panel(
     with threadpool_limits(limits=1):
         X_df, y_all, folds, _ = load_unified_task(task_id, fraud_neg_ratio=fraud_neg_ratio)
         panel = prepare_panel(task_id, X_df, y_all, folds, fold_id)
+        stem = f"{task_id}-{fold_id}.json"
+        validation = (SCORES_DIR / "validation" / stem).read_bytes()
+        v_obj = json.loads(validation)
+        e_obj = json.loads((SCORES_DIR / "external" / stem).read_bytes())
+        digest = sha256(validation).hexdigest()
+        if any(record["validation_sha256"] != digest for record in (lk, e_obj)):
+            raise ValueError(f"Validation, lock and test tables disagree for {stem}")
+        if any((record["task_id"], record["fold_id"]) != (task_id, fold_id)
+               for record in (lk, v_obj, e_obj)):
+            raise ValueError(f"Unexpected task or fold for {stem}")
+        check_panel_alignment(panel, v_obj["meta"])
         lam = tune_linear_penalty(
             panel.X_fit, panel.y_fit, panel.is_clf, panel.classes, panel.fit_variance
         )
         G_cts = build_group_complete_to_sparse_graph(panel)
 
-        stem = f"{task_id}-{fold_id}.json"
-        v_obj = json.loads((SCORES_DIR / "validation" / stem).read_bytes())
-        e_obj = json.loads((SCORES_DIR / "external" / stem).read_bytes())
         pairs = [(i, j) for i in range(N_GROUPS) for j in range(i + 1, N_GROUPS)]
 
         out_rows: list[dict[str, Any]] = []
@@ -240,7 +250,10 @@ def main() -> None:
     t0 = perf_counter()
     hc = pd.read_csv(EVALUATION_DIR / "health_check_tasks.csv")
     main_ids = sorted(hc[hc["admitted_main"] == 1]["task_id"].tolist())
-    lock = json.loads((EVALUATION_DIR / "lock.json").read_text(encoding="utf-8"))
+    lock_bytes = (EVALUATION_DIR / "lock.json").read_bytes()
+    if sha256(lock_bytes).hexdigest() != (EVALUATION_DIR / "lock.sha256").read_text().strip():
+        raise ValueError("Validation lock checksum mismatch")
+    lock = json.loads(lock_bytes)
 
     jobs = [(tid, fid, lock[f"{tid}-{fid}.json"]) for tid in main_ids for fid in range(5)]
     nested = Parallel(n_jobs=max(1, args.workers))(

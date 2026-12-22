@@ -34,6 +34,8 @@ for _env_key in (
 
 import argparse
 import csv
+from collections import defaultdict
+from collections.abc import Iterable
 from hashlib import sha256
 from itertools import combinations
 import json
@@ -66,6 +68,7 @@ from experiment.benchmarks.protocol import (
     tune_linear_penalty,
 )
 from experiment.algorithms.segment_regret import EPS, solve_segment
+from experiment.reports.cross_reference import compare_references
 
 
 SEED_START = 900_000
@@ -187,8 +190,13 @@ def _analytic_clipped_gaussian_utility(
     return np.clip(val, 0.0, 1.0)
 
 
-def run_sim_a_seed(seed: int, rhos: tuple[float, ...] = RHO_GRID) -> list[dict[str, Any]]:
-    """Run one paired seed across all 12 correlations in Simulation A."""
+def run_sim_a_seed(
+    seed: int,
+    rhos: tuple[float, ...] = RHO_GRID,
+    *,
+    reference_rows: list[dict[str, Any]] | None = None,
+) -> list[dict[str, Any]]:
+    """Run one paired seed, optionally retaining the Table A9 cross-reference scores."""
     with threadpool_limits(limits=1):
         out_rows = []
         for rho in rhos:
@@ -247,6 +255,12 @@ def run_sim_a_seed(seed: int, rhos: tuple[float, ...] = RHO_GRID) -> list[dict[s
                 b0, slopes, beta[1], cov, noise_var=1.0, fit_variance=fit_var
             )
 
+            if reference_rows is not None:
+                reference_rows.extend(
+                    {"rho": rho, **row}
+                    for row in compare_references(A_val, D_val, A_pop, D_pop, menus)
+                )
+
             pop_eval = evaluate_menus_fast(menus, A_pop, D_pop, n=N_GROUPS, r=2)
             pop_matrices = {
                 "Rv": {d: r["oracle"] for d, r in pop_eval.items()},
@@ -275,6 +289,42 @@ def run_sim_a_seed(seed: int, rhos: tuple[float, ...] = RHO_GRID) -> list[dict[s
                     }
                 )
         return out_rows
+
+
+def _sim_a_with_references(seed: int) -> tuple[list[dict[str, Any]], list[dict[str, Any]]]:
+    """Return both outputs from one fit so each comparison shares the same draw."""
+    references: list[dict[str, Any]] = []
+    rows = run_sim_a_seed(seed, reference_rows=references)
+    return rows, references
+
+
+def summarize_references(rows: Iterable[dict[str, Any]]) -> list[dict[str, Any]]:
+    """Summarize paired H-minus-G differences with one observation per seed."""
+    groups = defaultdict(list)
+    for row in rows:
+        groups[row["rho"], row["metric"], row["target"]].append(row)
+    summary = []
+    for (rho, metric, target), group in sorted(groups.items()):
+        diffs = [row["H_minus_G"] for row in group]
+        ci = _student_ci(diffs)
+        summary.append(
+            {
+                "rho": rho,
+                "metric": metric,
+                "target": target,
+                "n": len(group),
+                "changed": sum(row["changed"] for row in group),
+                "G_all": fmean(row["G_all"] for row in group),
+                "H_all": fmean(row["H_all"] for row in group),
+                "H_minus_G": ci["mean"],
+                "low": ci["low"],
+                "high": ci["high"],
+                "wins": sum(x < -EPS for x in diffs),
+                "ties": sum(abs(x) <= EPS for x in diffs),
+                "losses": sum(x > EPS for x in diffs),
+            }
+        )
+    return summary
 
 
 def _nonlinear_response(
@@ -601,10 +651,12 @@ def main() -> None:
             flush=True,
         )
         nested_a = Parallel(n_jobs=args.workers, prefer="processes")(
-            delayed(run_sim_a_seed)(s, RHO_GRID) for s in seeds
+            delayed(_sim_a_with_references)(s) for s in seeds
         )
-        rows_a = [r for sub in nested_a for r in sub]
+        rows_a = [r for sub, _ in nested_a for r in sub]
         summarize_simulation(rows_a, args.out, "simA")
+        references = summarize_references(r for _, sub in nested_a for r in sub)
+        _write_csv(args.out / "simA_reference_summary.csv", references)
         print(f"Simulation A finished in {perf_counter() - t0:.2f}s.", flush=True)
 
     if args.which in ("all", "simB"):

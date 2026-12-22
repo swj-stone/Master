@@ -146,6 +146,23 @@ class PreparedPanel:
     folds_sha256: str
 
 
+def check_panel_alignment(panel: PreparedPanel, meta: dict[str, Any]) -> None:
+    """Prevent attribution on a different training split or group-to-bit mapping."""
+    mismatches = []
+    if panel.folds_sha256 != meta["folds_sha256"]:
+        mismatches.append("fold assignments")
+    if panel.group_names != meta["group_names"]:
+        mismatches.append("feature groups")
+    if not np.isclose(panel.fit_median, meta["fit_median"], rtol=1e-9, atol=1e-8):
+        mismatches.append("cohort cutoff")
+    if mismatches:
+        raise ValueError(
+            f"{panel.task_id} fold {panel.fold_id} differs from cached scores in "
+            f"{', '.join(mismatches)}. Check requirements.txt and the input data, "
+            "then run python -m experiment all --overwrite to refresh the scores."
+        )
+
+
 def _sha256_bytes(data: bytes) -> str:
     return sha256(data).hexdigest()
 
