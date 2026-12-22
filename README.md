@@ -2,6 +2,8 @@
 
 **Wenjie Shi and Chi Zhao** · Saint Petersburg State University
 
+[How it works](#how-it-works) · [Results](#results) · [Repository guide](#repository-guide) · [Reproduce the results](#reproduce-the-results)
+
 **MinPI** helps you decide which feature groups to remove. You can choose two groups together or commit to one before you know which other group will become unavailable.
 
 On the first Breast Cancer split, the linear model favored dropping **groups 7 and 8** together. But if group 2 or 5 disappeared first, dropping **group 8** was still optimal and dropping group 7 cost more.
